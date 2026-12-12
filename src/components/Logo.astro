@@ -1,0 +1,12 @@
+---
+const { size = 28 } = Astro.props;
+---
+<a href="/" class="inline-flex items-center gap-2.5 group" aria-label="Rendelab, página inicial">
+  <svg width={size} height={size} viewBox="0 0 10 10" aria-hidden="true">
+    <rect x="0" y="2" width="1.6" height="1.6" fill="#2BE38A"/>
+    <rect x="1.2" y="4.2" width="1.6" height="1.6" fill="#2BE38A" opacity=".75"/>
+    <rect x="0" y="6.4" width="1.6" height="1.6" fill="#2BE38A" opacity=".5"/>
+    <path d="M3.2 1h3.4a2.6 2.6 0 0 1 .9 5.04L9.6 9H7.5L5.7 6.3H5V9H3.2V1Zm1.8 1.6v2.2h1.5a1.1 1.1 0 0 0 0-2.2H5Z" fill="#F4F4EF"/>
+  </svg>
+  <span class="font-titulo font-bold text-[1.35rem] tracking-tight leading-none">rende<span class="text-verde">lab</span><span class="inline-block w-[.32em] h-[.32em] bg-verde ml-[.08em] -translate-y-[.55em]"></span></span>
+</a>

@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import Topo from '../../components/Topo.astro';
+import CtaFinal from '../../components/CtaFinal.astro';
+import { servicos } from '../../data/servicos';
+---
+<Base title="Serviços" description="Sites em código, anúncios no Meta e Google, Google Maps, automação de WhatsApp e social media para pequenos negócios.">
+  <Topo trilha="Serviços" titulo="Tudo o que seu negócio precisa para ser encontrado e chamado" texto="Cinco serviços que se encaixam. Você pode começar por um e ir somando conforme o negócio cresce." />
+  <section>
+    <div class="mx-auto max-w-6xl px-5 py-16 md:py-24">
+      <ul class="divide-y divide-white/[.08] border-y border-white/[.08]">
+        {servicos.map((s, i) => (
+          <li data-reveal style={`--i:${i % 3}`}>
+            <a href={`/servicos/${s.slug}/`} class="group grid md:grid-cols-[220px_1fr_auto] gap-x-10 gap-y-3 py-10 items-start">
+              <p class="font-titulo font-bold text-4xl md:text-5xl tracking-tight text-verde">{s.nome}</p>
+              <div>
+                <h2 class="font-titulo font-medium text-xl md:text-2xl group-hover:text-verde transition-colors">{s.titulo}</h2>
+                <p class="mt-2 text-cinza leading-relaxed max-w-[60ch]">{s.resumo}</p>
+                <p class="mt-4 text-sm text-cinza"><span class="text-branco">Prazo:</span> {s.prazo} <span class="text-grafite mx-2">|</span> <span class="text-branco">Formato:</span> {s.formato}</p>
+              </div>
+              <span class="hidden md:inline-flex w-11 h-11 rounded-full border border-white/15 group-hover:border-verde group-hover:bg-verde group-hover:text-preto items-center justify-center transition-colors" aria-hidden="true">›</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <CtaFinal titulo="Não sabe por onde começar?" texto="Normal. No diagnóstico grátis a gente olha o seu caso e diz qual serviço vai trazer resultado mais rápido." />
+</Base>

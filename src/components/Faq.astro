@@ -1,0 +1,13 @@
+---
+const { itens = [] } = Astro.props;
+---
+<div class="divide-y divide-white/[.08] border-y border-white/[.08]">
+  {itens.map((f) => (
+    <details class="group py-5">
+      <summary class="flex items-start justify-between gap-6 font-titulo font-medium text-lg">
+        <span>{f.p}</span><span class="faq-sinal text-verde text-2xl leading-none" aria-hidden="true">+</span>
+      </summary>
+      <p class="mt-3 text-cinza leading-relaxed max-w-[65ch]">{f.r}</p>
+    </details>
+  ))}
+</div>

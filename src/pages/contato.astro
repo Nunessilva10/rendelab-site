@@ -1,0 +1,63 @@
+---
+import Base from '../layouts/Base.astro';
+import Topo from '../components/Topo.astro';
+import { WHATSAPP, INSTAGRAM, LINK_CONTATO, CIDADE } from '../config';
+import { servicos } from '../data/servicos';
+---
+<Base title="Contato" description="Fale com a Rendelab pelo WhatsApp e peça o diagnóstico grátis do seu negócio.">
+  <Topo trilha="Contato" titulo="Vamos conversar sobre o seu negócio" texto="Preenche rapidinho e a mensagem já abre pronta no WhatsApp. A gente responde no mesmo dia útil." />
+  <section>
+    <div class="mx-auto max-w-6xl px-5 py-16 md:py-24 grid lg:grid-cols-[1.2fr_.8fr] gap-12">
+      <form id="form-contato" class="grid gap-5" data-reveal>
+        <div class="grid sm:grid-cols-2 gap-5">
+          <label class="grid gap-2"><span class="text-sm font-medium">Seu nome</span>
+            <input name="nome" required autocomplete="name" placeholder="Ex.: Maria" class="h-12 rounded-md bg-superficie border border-white/10 px-4 placeholder:text-grafite focus:border-verde outline-none" /></label>
+          <label class="grid gap-2"><span class="text-sm font-medium">Nome do negócio</span>
+            <input name="negocio" required placeholder="Ex.: Clínica Sorriso" class="h-12 rounded-md bg-superficie border border-white/10 px-4 placeholder:text-grafite focus:border-verde outline-none" /></label>
+        </div>
+        <fieldset class="grid gap-3">
+          <legend class="text-sm font-medium mb-2">O que você precisa? (pode marcar mais de um)</legend>
+          <div class="flex flex-wrap gap-2">
+            {servicos.map((s) => (
+              <label class="cursor-pointer">
+                <input type="checkbox" name="servico" value={s.nome} class="peer sr-only" />
+                <span class="inline-flex items-center h-10 px-4 rounded-full border border-white/15 peer-checked:bg-verde peer-checked:text-preto peer-checked:border-verde peer-focus-visible:outline-2 peer-focus-visible:outline-verde transition-colors">{s.nome}</span>
+              </label>
+            ))}
+            <label class="cursor-pointer"><input type="checkbox" name="servico" value="Ainda não sei" class="peer sr-only" /><span class="inline-flex items-center h-10 px-4 rounded-full border border-white/15 peer-checked:bg-verde peer-checked:text-preto peer-checked:border-verde transition-colors">Ainda não sei</span></label>
+          </div>
+        </fieldset>
+        <label class="grid gap-2"><span class="text-sm font-medium">Conta um pouco (opcional)</span>
+          <textarea name="msg" rows="4" placeholder="Ex.: Tenho uma clínica em Olinda e quero mais pacientes pelo Instagram." class="rounded-md bg-superficie border border-white/10 px-4 py-3 placeholder:text-grafite focus:border-verde outline-none"></textarea></label>
+        <button type="submit" class="justify-self-start inline-flex items-center rounded-md bg-verde hover:bg-verde-hover text-preto font-semibold px-7 h-12 transition-colors">Enviar pelo WhatsApp</button>
+      </form>
+      <aside class="space-y-4" data-reveal style="--i:1">
+        <a href={LINK_CONTATO} target="_blank" rel="noopener" class="block rounded-xl bg-superficie border border-white/[.07] hover:border-verde/50 p-6 transition-colors">
+          <p class="text-sm text-cinza">WhatsApp</p>
+          <p class="mt-1 font-titulo font-medium text-xl">{WHATSAPP ? `(${WHATSAPP.slice(2,4)}) ${WHATSAPP.slice(4,9)}-${WHATSAPP.slice(9)}` : 'Em breve'}</p>
+        </a>
+        <a href={`https://instagram.com/${INSTAGRAM}`} target="_blank" rel="noopener" class="block rounded-xl bg-superficie border border-white/[.07] hover:border-verde/50 p-6 transition-colors">
+          <p class="text-sm text-cinza">Instagram</p>
+          <p class="mt-1 font-titulo font-medium text-xl">@{INSTAGRAM}</p>
+        </a>
+        <div class="rounded-xl border border-white/[.07] p-6">
+          <p class="text-sm text-cinza">Onde estamos</p>
+          <p class="mt-1 font-titulo font-medium text-xl">{CIDADE}</p>
+          <p class="mt-1 text-sm text-cinza">Atendimento online para todo o Brasil.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+  <script define:vars={{ WHATSAPP }}>
+    document.getElementById('form-contato').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var f = new FormData(e.target);
+      var serv = f.getAll('servico');
+      var texto = 'Oi! Sou ' + f.get('nome') + ', do negócio ' + f.get('negocio') + '.';
+      if (serv.length) texto += '\nTenho interesse em: ' + serv.join(', ') + '.';
+      if (f.get('msg')) texto += '\n' + f.get('msg');
+      texto += '\n(Vim pelo site da Rendelab)';
+      window.open('https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(texto), '_blank', 'noopener');
+    });
+  </script>
+</Base>

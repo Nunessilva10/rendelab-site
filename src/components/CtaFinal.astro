@@ -1,0 +1,13 @@
+---
+import { LINK_CONTATO, CONTATO_LABEL } from '../config';
+const { titulo = 'Crie. Otimize. Renda.', texto = 'Chama a gente e conta um pouco do seu negócio. Em 15 minutos você sai com 3 melhorias que dá para fazer já, contratando ou não.' } = Astro.props;
+---
+<section class="border-t border-white/[.06] relative overflow-hidden">
+  <div class="absolute -right-24 -bottom-24 w-[420px] h-[420px] pointer-events-none opacity-[.12]" aria-hidden="true"
+       style="background-image:radial-gradient(#2BE38A 1.5px,transparent 1.5px);background-size:22px 22px;mask-image:radial-gradient(circle,#000,transparent 70%)"></div>
+  <div class="relative mx-auto max-w-6xl px-5 py-24 md:py-32" data-reveal>
+    <h2 class="font-titulo font-bold text-4xl md:text-6xl tracking-[-0.03em] leading-[1.05] max-w-[16ch]">{titulo}</h2>
+    <p class="mt-6 text-lg text-cinza max-w-[50ch] leading-relaxed">{texto}</p>
+    <a href={LINK_CONTATO} target="_blank" rel="noopener" class="mt-9 inline-flex items-center rounded-md bg-verde hover:bg-verde-hover text-preto font-semibold px-7 py-3.5 transition-colors">{CONTATO_LABEL}</a>
+  </div>
+</section>

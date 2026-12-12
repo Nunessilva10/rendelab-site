@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import Topo from '../components/Topo.astro';
+import Faq from '../components/Faq.astro';
+import CtaFinal from '../components/CtaFinal.astro';
+import { passos } from '../data/servicos';
+const detalhes = [
+  ['Você chama no WhatsApp ou no Instagram', 'A gente marca 15 minutos (pode ser por chamada de vídeo ou áudio).', 'Olhamos seu site, seu perfil no Google e seus anúncios, se tiver.', 'Você recebe 3 melhorias práticas, contratando ou não.'],
+  ['Você responde um briefing curto com botões, sem termos técnicos.', 'Em poucos dias a página inicial do seu site fica no ar num link de teste.', 'Você abre no celular, mostra para quem quiser e pede ajustes.', 'Gostou? Fechamos o projeto. Não gostou? Não paga.'],
+  ['O site vai para o seu domínio e os anúncios começam a rodar.', 'Todo mês você recebe um relatório simples: visitas, contatos e custo de cada contato.', 'A cada mês testamos uma melhoria nova (o "lab").', 'Sem fidelidade escondida: as regras ficam no contrato desde o começo.'],
+];
+const faq = [
+  { p: 'O diagnóstico é grátis mesmo?', r: 'Sim. São 15 minutos e você sai com 3 sugestões que pode aplicar sozinho se quiser.' },
+  { p: 'Como funciona o site-demo antes de pagar?', r: 'Montamos a página inicial do seu site com a sua marca e colocamos num link de teste. Você só fecha se gostar do resultado.' },
+  { p: 'Atendem fora de Pernambuco?', r: 'Sim. Tudo é feito online, então atendemos qualquer cidade do Brasil.' },
+  { p: 'Preciso entender de internet?', r: 'Não. A gente explica tudo sem termo técnico e cuida da parte chata.' },
+];
+---
+<Base title="Como funciona" description="Diagnóstico grátis, site-demo antes de pagar e plano mensal com relatório. Veja como a Rendelab trabalha.">
+  <Topo trilha="Como funciona" titulo="Você vê o resultado antes de pagar" texto="Três etapas simples. Nenhuma surpresa no caminho." />
+  <section>
+    <div class="mx-auto max-w-6xl px-5 py-16 md:py-24 space-y-6">
+      {passos.map((p, i) => (
+        <article data-reveal class="grid md:grid-cols-[180px_1fr_1fr] gap-x-10 gap-y-4 rounded-xl bg-superficie border border-white/[.07] p-7 md:p-10">
+          <p class="font-titulo font-bold text-6xl md:text-7xl text-verde leading-none" data-conta={i + 1}>{i + 1}</p>
+          <div>
+            <h2 class="font-titulo font-bold text-2xl md:text-3xl tracking-tight">{p.titulo}</h2>
+            <p class="mt-3 text-cinza leading-relaxed">{p.texto}</p>
+          </div>
+          <ul class="space-y-3">
+            {detalhes[i].map((d) => (<li class="flex gap-3"><span class="mt-[.55em] w-1.5 h-1.5 bg-verde shrink-0"></span><span>{d}</span></li>))}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </section>
+  <section class="border-t border-white/[.06]">
+    <div class="mx-auto max-w-3xl px-5 py-16 md:py-24" data-reveal>
+      <h2 class="font-titulo font-bold text-2xl md:text-3xl tracking-tight mb-8">Perguntas frequentes</h2>
+      <Faq itens={faq} />
+    </div>
+  </section>
+  <CtaFinal titulo="Bora começar pelo diagnóstico?" />
+</Base>

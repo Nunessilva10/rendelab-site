@@ -1,0 +1,171 @@
+---
+import Base from '../layouts/Base.astro';
+import CtaFinal from '../components/CtaFinal.astro';
+import { LINK_CONTATO } from '../config';
+import Mockups from '../components/Mockups.astro';
+import { servicos, passos, planos, nichos } from '../data/servicos';
+
+const principais = servicos.filter((s) => s.slug !== 'social');
+---
+<Base description="Agência de crescimento para pequenos negócios em Paulista-PE: anúncios, Google Maps, sites rápidos e automação de WhatsApp trabalhando juntos. Diagnóstico grátis.">
+  <section id="hero" class="relative overflow-hidden">
+    <div class="absolute inset-0 pointer-events-none opacity-[.06]" style="background-image:linear-gradient(#F4F4EF 1px,transparent 1px),linear-gradient(90deg,#F4F4EF 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse at 70% 40%,#000 20%,transparent 70%)"></div>
+    <div class="relative mx-auto max-w-6xl px-5 pt-10 pb-14 md:pt-20 md:pb-24 grid lg:grid-cols-[1.05fr_.95fr] gap-10 lg:gap-12 items-center">
+      <div class="hero-copy">
+        <p style="--i:0" class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-superficie/70 px-3 py-1.5 text-sm text-cinza mb-6"><span class="w-1.5 h-1.5 rounded-full bg-verde"></span>Agência de crescimento para pequenos negócios</p>
+        <h1 style="--i:1" class="font-titulo font-bold text-[2.5rem] leading-[1.03] sm:text-6xl lg:text-[4.1rem] tracking-[-0.035em] max-w-[14ch]">Mais gente vendo, chamando e comprando de você.</h1>
+        <p style="--i:2" class="mt-6 text-lg text-cinza max-w-[48ch] leading-relaxed">Anúncios, Google, site e WhatsApp trabalhando juntos para o seu negócio ser encontrado e escolhido. A gente cuida de tudo e mostra os números todo mês.</p>
+        <div style="--i:3" class="mt-9 flex flex-wrap items-center gap-3">
+          <a href={LINK_CONTATO} target="_blank" rel="noopener" class="inline-flex items-center rounded-md bg-verde hover:bg-verde-hover text-preto font-semibold px-6 h-12 transition-colors">Quero o diagnóstico grátis</a>
+          <a href="/servicos/" class="inline-flex items-center rounded-md border border-white/15 hover:border-white/40 px-6 h-12 transition-colors">Ver os serviços</a>
+        </div>
+        <ul style="--i:4" class="mt-9 flex flex-wrap gap-x-6 gap-y-2 text-sm text-cinza">
+          <li class="flex items-center gap-2"><span class="text-verde">✓</span> Diagnóstico grátis</li>
+          <li class="flex items-center gap-2"><span class="text-verde">✓</span> Site-demo antes de pagar</li>
+          <li class="flex items-center gap-2"><span class="text-verde">✓</span> Relatório todo mês</li>
+        </ul>
+      </div>
+      <Mockups tipo="hero" />
+    </div>
+  </section>
+
+  <section class="border-y border-white/[.06] py-5 overflow-hidden" aria-label="Para quem a gente trabalha">
+    <div class="faixa">
+      {[...nichos, ...nichos].map((n) => (<span class="font-titulo font-medium text-xl md:text-2xl text-cinza/80 px-6 flex items-center gap-6 whitespace-nowrap">{n}<span class="w-2 h-2 bg-verde/70"></span></span>))}
+    </div>
+  </section>
+
+  <section>
+    <div class="mx-auto max-w-6xl px-5 py-20 md:py-28">
+      <div class="max-w-2xl" data-reveal>
+        <h2 class="font-titulo font-bold text-3xl md:text-[2.6rem] leading-tight tracking-tight">Crescer é ser visto, ser chamado e saber vender</h2>
+        <p class="mt-4 text-cinza text-lg leading-relaxed">A maioria das agências cuida de uma parte só. A gente liga as três, porque não adianta ter anúncio se o site não convence, nem ter contato se ninguém responde.</p>
+      </div>
+      <div class="mt-14 grid md:grid-cols-3 gap-5">
+        {[
+          { t: 'Ser visto', d: 'Anúncios no Instagram, Facebook e Google, e seu negócio no topo do Google Maps.', s: [['Ads','ads'],['Local','local']], m: 'visto' },
+          { t: 'Ser chamado', d: 'Um site rápido e um perfil bonito que fazem a pessoa clicar no WhatsApp.', s: [['Sites','sites'],['Social','social']], m: 'chamado' },
+          { t: 'Atender e vender', d: 'Resposta na hora, contatos organizados e lembretes para ninguém esfriar.', s: [['Flow','flow']], m: 'vende' },
+        ].map((e, i) => (
+          <article data-reveal style={`--i:${i}`} class="rounded-2xl bg-superficie border border-white/[.07] p-5 flex flex-col">
+            <div class="h-48"><Mockups tipo={e.m} /></div>
+            <h3 class="mt-6 font-titulo font-bold text-2xl tracking-tight">{e.t}</h3>
+            <p class="mt-2 text-cinza leading-relaxed flex-1">{e.d}</p>
+            <div class="mt-5 flex flex-wrap gap-2">
+              {e.s.map(([n, slug]) => (<a href={`/servicos/${slug}/`} class="rounded-full border border-white/15 hover:border-verde hover:text-verde px-4 h-9 inline-flex items-center text-sm transition-colors">Rendelab {n}</a>))}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="mx-auto max-w-6xl px-5 py-20 md:py-28">
+      <div class="flex flex-wrap items-end justify-between gap-6" data-reveal>
+        <div class="max-w-2xl">
+          <h2 class="font-titulo font-bold text-3xl md:text-[2.6rem] leading-tight tracking-tight">O que a gente faz</h2>
+          <p class="mt-4 text-cinza text-lg leading-relaxed">Começamos pelo site e pelos anúncios, que é o que traz cliente. O resto entra quando fizer sentido para o seu negócio.</p>
+        </div>
+        <a href="/servicos/" class="text-verde font-medium hover:underline underline-offset-4">Ver todos os serviços</a>
+      </div>
+      <div class="mt-12 grid sm:grid-cols-2 gap-4">
+        {principais.map((s, i) => (
+          <a href={`/servicos/${s.slug}/`} data-reveal style={`--i:${i}`} class="group rounded-xl bg-superficie border border-white/[.07] hover:border-verde/50 p-7 md:p-8 transition-colors flex flex-col">
+            <div class="flex items-baseline justify-between gap-4">
+              <p class="font-titulo font-bold text-4xl md:text-5xl tracking-tight text-verde">{s.nome}</p>
+              <span class="text-sm text-cinza">{s.prazo}</span>
+            </div>
+            <h3 class="mt-5 font-titulo font-medium text-xl">{s.titulo}</h3>
+            <p class="mt-2 text-cinza leading-relaxed flex-1">{s.resumo}</p>
+            <div class="barra mt-7"></div>
+            <p class="mt-4 text-sm font-medium group-hover:text-verde transition-colors">Saiba mais sobre {s.nome}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-superficie/60 border-y border-white/[.06]">
+    <div class="mx-auto max-w-6xl px-5 py-20 md:py-28">
+      <h2 data-reveal class="font-titulo font-bold text-3xl md:text-[2.6rem] leading-tight tracking-tight max-w-xl">Do primeiro papo ao site no ar, sem surpresa</h2>
+      <ol class="mt-14 grid md:grid-cols-3 gap-10 md:gap-8">
+        {passos.map((p, i) => (
+          <li data-reveal style={`--i:${i}`} class="relative pt-8">
+            <div class="barra absolute top-0 inset-x-0" data-reveal style={`--i:${i}`}></div>
+            <span class="font-titulo font-bold text-verde text-lg">Passo {i + 1}</span>
+            <h3 class="mt-3 font-titulo font-medium text-2xl">{p.titulo}</h3>
+            <p class="mt-3 text-cinza leading-relaxed">{p.texto}</p>
+          </li>
+        ))}
+      </ol>
+      <a href="/como-funciona/" data-reveal class="mt-12 inline-flex text-verde font-medium hover:underline underline-offset-4">Entender o processo completo</a>
+    </div>
+  </section>
+
+  <section>
+    <div class="mx-auto max-w-6xl px-5 py-20 md:py-28 grid lg:grid-cols-[.9fr_1.1fr] gap-12 items-center">
+      <div data-reveal>
+        <h2 class="font-titulo font-bold text-3xl md:text-[2.6rem] leading-tight tracking-tight">Planos que crescem junto com você</h2>
+        <p class="mt-4 text-cinza text-lg leading-relaxed">Como em todo bom software, cada versão traz tudo da anterior e mais um pouco.</p>
+        <a href="/planos/" class="mt-8 inline-flex items-center rounded-md border border-white/15 hover:border-verde hover:text-verde px-6 h-12 transition-colors">Comparar os planos</a>
+      </div>
+      <div class="grid gap-3">
+        {planos.map((p, i) => (
+          <a href="/planos/" data-reveal style={`--i:${i}`} class={`rounded-xl px-6 py-5 flex items-center gap-6 transition-colors ${p.destaque ? 'bg-verde text-preto' : 'bg-superficie border border-white/[.07] hover:border-verde/50'}`}>
+            <span class={`font-code text-sm ${p.destaque ? 'text-preto/70' : 'text-verde'}`}>{p.v}</span>
+            <span class="font-titulo font-bold text-2xl tracking-tight w-36 shrink-0">{p.nome}</span>
+            <span class={`text-sm hidden sm:block ${p.destaque ? 'text-preto/75' : 'text-cinza'}`}>{p.para}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-white/[.06]">
+    <div class="mx-auto max-w-6xl px-5 py-20 grid md:grid-cols-2 gap-10 items-center">
+      <div data-reveal>
+        <h2 class="font-titulo font-bold text-3xl md:text-[2.6rem] leading-tight tracking-tight">Ferramentas grátis do lab</h2>
+        <p class="mt-4 text-cinza text-lg leading-relaxed max-w-[48ch]">Tudo que a gente cria para uso próprio e pode ajudar outros negócios vira ferramenta gratuita, com tutorial em vídeo.</p>
+        <a href="/lab/" class="mt-6 inline-flex text-verde font-medium hover:underline underline-offset-4">Conhecer o lab</a>
+      </div>
+      <div data-reveal style="--i:1" class="rounded-xl border border-dashed border-white/15 p-7">
+        <p class="font-code text-sm text-cinza">em breve</p>
+        <h3 class="mt-2 font-titulo font-medium text-xl">Buscador de nomes e domínios</h3>
+        <p class="mt-2 text-cinza leading-relaxed">Gera ideias de nome para a sua marca e já confere se o .com, o .com.br e o registro no INPI estão livres.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-white/[.06]">
+    <div class="mx-auto max-w-6xl px-5 py-20 md:py-28 grid lg:grid-cols-2 gap-12 items-center">
+      <div data-reveal>
+        <h2 class="font-titulo font-bold text-3xl md:text-[2.6rem] leading-tight tracking-tight">Por que a Rendelab</h2>
+        <ul class="mt-8 space-y-6">
+          <li><p class="font-titulo font-medium text-xl">Você vê antes de pagar</p><p class="mt-1 text-cinza leading-relaxed">A página inicial do seu site fica pronta num link de teste antes de fechar.</p></li>
+          <li><p class="font-titulo font-medium text-xl">Números, não achismo</p><p class="mt-1 text-cinza leading-relaxed">Relatório simples todo mês: quanto investiu, quantos chamaram e quanto custou cada contato.</p></li>
+          <li><p class="font-titulo font-medium text-xl">Feito em código, não em template</p><p class="mt-1 text-cinza leading-relaxed">Sites leves que abrem rápido no celular e vão bem no Google.</p></li>
+          <li><p class="font-titulo font-medium text-xl">Perto de você</p><p class="mt-1 text-cinza leading-relaxed">Atendimento direto pelo WhatsApp, sem linguagem difícil e sem sumir depois de entregar.</p></li>
+        </ul>
+      </div>
+      <div data-reveal style="--i:1" class="rounded-2xl bg-superficie border border-white/[.07] p-8 md:p-10">
+        <p class="text-cinza">Este site abriu no seu aparelho em</p>
+        <p id="tempo" class="mt-2 font-titulo font-bold text-7xl md:text-8xl tracking-tight text-verde">…</p>
+        <div class="barra mt-6" data-reveal></div>
+        <p class="mt-6 text-cinza leading-relaxed">Site lento perde cliente antes mesmo de mostrar o que você vende. Todo site que a gente entrega é feito para abrir assim, rápido.</p>
+      </div>
+    </div>
+  </section>
+
+  <CtaFinal />
+
+  <script is:inline>
+        window.addEventListener('load', function () {
+      setTimeout(function () {
+        var n = performance.getEntriesByType('navigation')[0];
+        var ms = n && n.loadEventEnd > 0 ? n.loadEventEnd : performance.now();
+        document.getElementById('tempo').textContent = (ms / 1000).toFixed(2).replace('.', ',') + ' s';
+      }, 0);
+    });
+  </script>
+</Base>

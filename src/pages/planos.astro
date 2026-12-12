@@ -1,0 +1,70 @@
+---
+import Base from '../layouts/Base.astro';
+import Topo from '../components/Topo.astro';
+import Faq from '../components/Faq.astro';
+import CtaFinal from '../components/CtaFinal.astro';
+import { planos } from '../data/servicos';
+import { LINK_CONTATO } from '../config';
+const linhas = [
+  ['Site no ar (hospedagem, SSL, manutenção)', true, true, true],
+  ['Alterações no site', '1 por mês', '2 por mês', '4 por mês'],
+  ['Perfil no Google Maps cuidado', true, true, true],
+  ['Anúncios (Meta ou Google)', false, '1 canal', '2 canais'],
+  ['Landing pages de campanha', false, false, true],
+  ['Automação Flow', false, false, '1 automação'],
+  ['Relatório mensal', 'Simples', 'Com reunião', 'Com reunião'],
+];
+const faq = [
+  { p: 'Quanto custa?', r: 'Depende do tamanho do negócio e do que você já tem pronto. No diagnóstico grátis a gente passa o valor certinho, sem enrolação.' },
+  { p: 'A criação do site entra no plano?', r: 'A criação é cobrada à parte e pode ser parcelada dentro do plano com fidelidade de 12 meses.' },
+  { p: 'Posso trocar de plano?', r: 'Pode subir de versão a qualquer momento. Descer também, respeitando o que está no contrato.' },
+];
+---
+<Base title="Planos" description="Planos mensais v1 Presença, v2 Crescimento e v3 Escala: site, Google Maps, anúncios e automação.">
+  <Topo trilha="Planos" titulo="Escolha a versão do seu crescimento" texto="Cada versão traz tudo da anterior e mais um pouco. O valor depende do tamanho do seu negócio, por isso a gente conversa antes." />
+  <section>
+    <div class="mx-auto max-w-6xl px-5 py-16 md:py-24">
+      <div class="grid md:grid-cols-3 gap-5">
+        {planos.map((p, i) => (
+          <article data-reveal style={`--i:${i}`} class={`rounded-xl p-7 flex flex-col ${p.destaque ? 'bg-verde text-preto md:-translate-y-3' : 'bg-superficie border border-white/[.07]'}`}>
+            <div class="flex items-center justify-between">
+              <p class={`font-code text-sm ${p.destaque ? 'text-preto/70' : 'text-verde'}`}>{p.v}</p>
+              {p.destaque && <span class="text-xs font-semibold bg-preto text-verde rounded-full px-3 py-1">Mais escolhido</span>}
+            </div>
+            <h2 class="mt-2 font-titulo font-bold text-3xl tracking-tight">{p.nome}</h2>
+            <p class={`mt-2 ${p.destaque ? 'text-preto/75' : 'text-cinza'}`}>{p.para}</p>
+            <ul class="mt-7 space-y-3 text-[.95rem] flex-1">
+              {p.itens.map((it) => (<li class="flex gap-3"><span class={`mt-[.55em] w-1.5 h-1.5 shrink-0 ${p.destaque ? 'bg-preto' : 'bg-verde'}`}></span><span>{it}</span></li>))}
+            </ul>
+            <a href={LINK_CONTATO} target="_blank" rel="noopener" class={`mt-8 inline-flex justify-center items-center rounded-md font-semibold h-11 transition-colors ${p.destaque ? 'bg-preto text-branco hover:bg-black' : 'border border-white/15 hover:border-verde hover:text-verde'}`}>Quero o {p.v}</a>
+          </article>
+        ))}
+      </div>
+
+      <div class="mt-20" data-reveal>
+        <h2 class="font-titulo font-bold text-2xl md:text-3xl tracking-tight">Comparando lado a lado</h2>
+        <div class="mt-8 overflow-x-auto -mx-5 px-5">
+          <table class="w-full min-w-[560px] text-left">
+            <thead><tr class="border-b border-white/[.12]"><th class="py-4 pr-4 font-medium text-cinza">Inclui</th>{planos.map((p) => (<th class="py-4 px-3 font-titulo font-bold"><span class="text-verde font-code text-sm font-medium">{p.v}</span> {p.nome}</th>))}</tr></thead>
+            <tbody>
+              {linhas.map(([nome, ...vals]) => (
+                <tr class="border-b border-white/[.06]">
+                  <td class="py-4 pr-4">{nome}</td>
+                  {vals.map((v) => (<td class="py-4 px-3 text-cinza">{v === true ? <span class="text-verde" aria-label="Incluso">✓</span> : v === false ? <span class="text-grafite" aria-label="Não incluso">–</span> : v}</td>))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="mt-6 text-sm text-cinza">A criação do site é cobrada à parte e pode ser parcelada no plano com fidelidade de 12 meses. A verba de anúncios é paga direto às plataformas.</p>
+      </div>
+    </div>
+  </section>
+  <section class="border-t border-white/[.06]">
+    <div class="mx-auto max-w-3xl px-5 py-16 md:py-24" data-reveal>
+      <h2 class="font-titulo font-bold text-2xl md:text-3xl tracking-tight mb-8">Perguntas sobre os planos</h2>
+      <Faq itens={faq} />
+    </div>
+  </section>
+  <CtaFinal titulo="Qual versão é a sua?" texto="Conta pra gente como está o seu negócio hoje. Em 15 minutos você sabe qual plano faz sentido e quanto custa." />
+</Base>

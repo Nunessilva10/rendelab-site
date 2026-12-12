@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import Topo from '../components/Topo.astro';
+import { INSTAGRAM } from '../config';
+const ferramentas = [
+  { nome: 'Buscador de nomes e domínios', texto: 'Gera ideias de nome para a sua marca e confere se o .com, o .com.br e o registro no INPI estão livres.', status: 'em breve' },
+  { nome: 'Checklist do site que vende', texto: 'Uma lista simples para você conferir se o seu site tem o básico para virar contato no WhatsApp.', status: 'em breve' },
+  { nome: 'Gerador de link de WhatsApp', texto: 'Cria o link com mensagem pronta para colocar na bio, no site e nos anúncios.', status: 'em breve' },
+];
+---
+<Base title="Lab" description="Ferramentas grátis da Rendelab para pequenos negócios, com tutorial em vídeo.">
+  <Topo trilha="Lab" titulo="Ferramentas grátis para quem empreende" texto="O que a gente cria para usar no dia a dia da agência e pode ajudar outros negócios vira ferramenta gratuita aqui, com tutorial em vídeo no nosso canal." />
+  <section>
+    <div class="mx-auto max-w-6xl px-5 py-16 md:py-24 grid md:grid-cols-3 gap-5">
+      {ferramentas.map((f, i) => (
+        <article data-reveal style={`--i:${i}`} class="rounded-xl bg-superficie border border-white/[.07] p-7 flex flex-col">
+          <p class="font-code text-sm text-verde">{f.status}</p>
+          <h2 class="mt-3 font-titulo font-medium text-xl">{f.nome}</h2>
+          <p class="mt-2 text-cinza leading-relaxed flex-1">{f.texto}</p>
+          <div class="barra mt-7"></div>
+        </article>
+      ))}
+    </div>
+    <div class="mx-auto max-w-6xl px-5 pb-24" data-reveal>
+      <p class="text-cinza">Quer ser avisado quando sair? Segue a gente no Instagram <a href={`https://instagram.com/${INSTAGRAM}`} target="_blank" rel="noopener" class="text-verde hover:underline underline-offset-4">@{INSTAGRAM}</a>.</p>
+    </div>
+  </section>
+</Base>
