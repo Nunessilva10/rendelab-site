@@ -1,0 +1,47 @@
+---
+// Seção "como o cliente chega até você": no computador o celular fica parado e a tela muda conforme a rolagem;
+// no celular (ou com animação desligada) os passos aparecem em lista, cada um com a sua tela.
+import Tela from './TelaHistoria.astro';
+const passos = [
+  { t: 'Ser visto', d: 'Anúncios no Instagram, Facebook e Google, e seu negócio no topo do Google Maps.', s: [['Rendelab Ads', '/servicos/ads/'], ['Rendelab Local', '/servicos/local/']] },
+  { t: 'Ser chamado', d: 'Um site rápido e um perfil bonito que fazem a pessoa clicar no WhatsApp.', s: [['Rendelab Sites', '/servicos/sites/'], ['Rendelab Social', '/servicos/social/']] },
+  { t: 'Atender e vender', d: 'Resposta na hora, contatos organizados e lembretes para ninguém esfriar.', s: [['Rendelab Flow', '/servicos/flow/']] },
+  { t: 'Ver o resultado', d: 'Todo mês você recebe os números: quanto investiu, quantos chamaram e quanto custou cada contato.', s: [['Ver os planos', '/planos/']] },
+];
+---
+<section id="historia" class="st">
+  <div class="st-sticky">
+    <div class="st-grid mx-auto max-w-6xl px-5">
+      <div class="st-esq">
+        <div data-reveal class="max-w-2xl">
+          <p class="font-code text-sm text-verde">&gt; como o cliente chega até você</p>
+          <h2 class="mt-3 font-titulo font-bold text-3xl md:text-[2.6rem] leading-tight tracking-tight">Crescer é ser visto, ser chamado e saber vender</h2>
+          <p class="st-intro mt-4 text-cinza text-lg leading-relaxed">A maioria das agências cuida de uma parte só. A gente liga tudo, porque não adianta ter anúncio se o site não convence, nem ter contato se ninguém responde.</p>
+        </div>
+        <ol class="st-passos">
+          {passos.map((p, i) => (
+            <li class="st-passo">
+              <div class="st-txt" data-reveal>
+                <p class="font-code text-sm text-verde">0{i + 1} <span class="text-grafite">/ 04</span></p>
+                <h3 class="mt-2 font-titulo font-bold text-3xl md:text-4xl tracking-tight">{p.t}</h3>
+                <p class="mt-3 text-cinza text-lg leading-relaxed max-w-[42ch]">{p.d}</p>
+                <div class="mt-5 flex flex-wrap gap-2">
+                  {p.s.map(([n, href]) => (<a href={href} class="rounded-full border border-white/15 hover:border-verde hover:text-verde px-4 h-9 inline-flex items-center text-sm transition-colors">{n}</a>))}
+                </div>
+              </div>
+              <div class="st-mini" data-reveal style="--i:1" aria-hidden="true"><div class="st-mini-fone"><Tela n={i} /></div></div>
+            </li>
+          ))}
+        </ol>
+        <div class="st-prog" aria-hidden="true">{passos.map(() => (<span class="st-seg"><i></i></span>))}</div>
+      </div>
+      <div class="st-dir" aria-hidden="true">
+        <div class="st-brilho"></div>
+        <div class="st-fone">
+          <div class="st-notch"><span></span></div>
+          <div class="st-telas">{passos.map((_, i) => (<div class="st-tela"><Tela n={i} /></div>))}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

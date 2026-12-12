@@ -1,0 +1,89 @@
+---
+// Telas do celular da seção "como o cliente chega até você" (ilustrações em código)
+const { n = 0 } = Astro.props;
+const barras = [26, 34, 31, 45, 52, 61, 74, 92];
+---
+<div class="h-full w-full bg-[#05070a] text-branco flex flex-col overflow-hidden text-left">
+  {n === 0 && (<>
+    <div class="px-4 pt-4 flex items-center gap-2">
+      <span class="w-8 h-8 rounded-full bg-gradient-to-br from-verde to-verde-escuro"></span>
+      <div class="leading-tight"><p class="text-[12px] font-semibold">Clínica Sorriso</p><p class="text-[10px] text-cinza">Patrocinado</p></div>
+      <span class="ml-auto text-cinza text-sm">···</span>
+    </div>
+    <div class="mt-3 aspect-[6/5] relative overflow-hidden bg-[linear-gradient(160deg,#1f3b30,#0e1116_72%)]">
+      <div class="absolute inset-0 opacity-30" style="background-image:radial-gradient(#2BE38A 1px,transparent 1px);background-size:16px 16px"></div>
+      <svg viewBox="0 0 100 60" class="absolute right-3 top-4 w-1/2"><path d="M5 50 Q30 45 45 30 T95 8" fill="none" stroke="#2BE38A" stroke-width="3" stroke-linecap="round"/><circle cx="95" cy="8" r="4" fill="#2BE38A"/></svg>
+      <div class="absolute left-4 right-4 bottom-4">
+        <p class="font-titulo font-bold text-[20px] leading-tight">Clareamento com avaliação grátis</p>
+        <p class="text-[11px] text-cinza mt-1">Paulista e Olinda</p>
+      </div>
+    </div>
+    <div class="mx-4 mt-3 rounded-lg bg-verde text-preto text-center text-[12px] font-semibold py-2.5">Enviar mensagem</div>
+    <div class="px-4 mt-2 flex gap-4 text-cinza text-[11px]"><span>♥ 248</span><span>💬 31</span></div>
+    <div class="t0-maps mx-3 mt-auto mb-4 rounded-xl bg-branco text-preto p-3 shadow-xl shadow-black/50">
+      <div class="flex items-center gap-2">
+        <svg viewBox="0 0 24 24" class="st-pin w-5 h-5 shrink-0"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Z" fill="#e94235"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg>
+        <p class="text-[12px] font-semibold">Clínica Sorriso</p><span class="ml-auto text-[9px] font-semibold text-[#188038]">Aberto agora</span>
+      </div>
+      <p class="mt-1 text-[10px]"><span class="text-[#e8a400]">★★★★★</span> <span class="text-grafite">4,9 · Dentista · 1,2 km</span></p>
+      <div class="mt-2 grid grid-cols-3 gap-1 text-[9px] text-center font-medium text-[#1a73e8]"><span class="border rounded py-1">Rotas</span><span class="border rounded py-1">Ligar</span><span class="border rounded py-1">Site</span></div>
+    </div>
+  </>)}
+
+  {n === 1 && (<>
+    <div class="px-3 pt-3"><div class="rounded-full bg-superficie px-3 py-1.5 text-[10px] text-cinza flex items-center gap-1.5"><span>🔒</span>clinicasorriso.com.br</div></div>
+    <div class="px-4 pt-4 flex items-center justify-between"><p class="font-titulo font-bold text-[14px]">Sorriso<span class="text-verde">.</span></p><span class="grid gap-[3px]"><i class="block w-4 h-[2px] bg-branco/70"></i><i class="block w-4 h-[2px] bg-branco/70"></i></span></div>
+    <div class="px-4 pt-5">
+      <p class="t1-bloco inline-flex rounded-full border border-white/10 px-2.5 py-1 text-[9px] text-cinza">Paulista · PE</p>
+      <p class="t1-bloco mt-3 font-titulo font-bold text-[23px] leading-[1.05] tracking-tight">Seu sorriso mais bonito já na primeira consulta.</p>
+      <p class="t1-bloco mt-2 text-[11px] text-cinza leading-snug">Avaliação grátis, parcelamento e horários à noite.</p>
+    </div>
+    <div class="px-4 mt-4 grid grid-cols-2 gap-2">
+      <div class="t1-bloco aspect-[4/3] rounded-lg bg-[linear-gradient(140deg,#1f3b30,#12161c)] flex items-end p-2 text-[9px]">Clareamento</div>
+      <div class="t1-bloco aspect-[4/3] rounded-lg bg-[linear-gradient(140deg,#243040,#12161c)] flex items-end p-2 text-[9px]">Aparelho</div>
+    </div>
+    <p class="t1-bloco px-4 mt-3 text-[10px] text-cinza"><span class="text-[#e8a400]">★ 4,9</span> no Google · 320 avaliações</p>
+    <div class="mt-auto px-4 pb-4">
+      <p class="t1-bloco mb-2 inline-flex items-center gap-1.5 rounded-full bg-verde/10 text-verde px-2.5 py-1 text-[10px] font-code">⚡ abriu em 0,4 s</p>
+      <div class="st-pulse rounded-xl bg-verde text-preto text-center text-[13px] font-semibold py-3">Chamar no WhatsApp</div>
+    </div>
+  </>)}
+
+  {n === 2 && (<>
+    <div class="px-4 pt-4 pb-3 flex items-center gap-2 bg-superficie">
+      <span class="w-8 h-8 rounded-full bg-[#2a3540] flex items-center justify-center text-[11px] font-semibold">AM</span>
+      <div class="leading-tight"><p class="text-[12px] font-semibold">Ana Maria</p><p class="text-[10px] text-verde">online</p></div>
+      <span class="ml-auto text-[9px] text-cinza">via anúncio</span>
+    </div>
+    <div class="flex-1 px-3 py-4 flex flex-col gap-2 text-[11px] leading-snug" style="background-image:radial-gradient(rgba(244,244,239,.04) 1px,transparent 1px);background-size:12px 12px">
+      <p class="st-msg max-w-[80%] rounded-lg rounded-tl-none bg-superficie p-2.5">Oi! Vi o anúncio, queria marcar uma avaliação 😊</p>
+      <p class="st-msg ml-auto max-w-[85%] rounded-lg rounded-tr-none bg-[#1f3b30] p-2.5">Olá, Ana! 👋 Escolha uma opção:<br/><span class="text-verde">1</span> Agendar · <span class="text-verde">2</span> Preços · <span class="text-verde">3</span> Atendente</p>
+      <p class="st-msg max-w-[30%] rounded-lg rounded-tl-none bg-superficie p-2.5 text-center">1</p>
+      <p class="st-msg ml-auto max-w-[85%] rounded-lg rounded-tr-none bg-[#1f3b30] p-2.5">Temos amanhã às 9h ou às 14h. Qual fica melhor?</p>
+      <p class="st-msg max-w-[40%] rounded-lg rounded-tl-none bg-superficie p-2.5">14h 🙌</p>
+      <p class="st-msg mx-auto mt-1 rounded-full bg-verde/10 text-verde px-3 py-1 text-[10px]">✓ Agendado e salvo na planilha</p>
+    </div>
+    <div class="px-3 pb-4"><div class="rounded-full bg-superficie px-4 py-2.5 text-[11px] text-cinza">Mensagem</div></div>
+  </>)}
+
+  {n === 3 && (<>
+    <div class="px-4 pt-5">
+      <p class="font-code text-[10px] text-verde">&gt; relatorio_novembro</p>
+      <p class="mt-1 font-titulo font-bold text-[17px]">Clínica Sorriso</p>
+    </div>
+    <div class="mx-3 mt-4 rounded-xl bg-superficie border border-white/[.07] p-4">
+      <p class="text-[10px] text-cinza">Contatos no WhatsApp</p>
+      <div class="flex items-end gap-2"><p class="st-num font-titulo font-bold text-[42px] leading-none mt-1">128</p><span class="mb-1 rounded-full bg-verde/15 text-verde px-2 py-0.5 text-[10px] font-semibold">+42%</span></div>
+      <div class="mt-4 flex items-end gap-1.5 h-24">
+        {barras.map((h, k) => (<span class="st-bar flex-1 rounded-sm bg-verde" style={`height:${h}%;opacity:${0.35 + k * 0.08}`}></span>))}
+      </div>
+    </div>
+    <div class="mx-3 mt-3 grid grid-cols-2 gap-2 text-[10px]">
+      <div class="st-kpi rounded-lg bg-superficie p-3"><p class="text-cinza">Investido</p><p class="mt-1 font-titulo font-bold text-[15px]">R$ 600</p></div>
+      <div class="st-kpi rounded-lg bg-superficie p-3"><p class="text-cinza">Custo por contato</p><p class="mt-1 font-titulo font-bold text-[15px]">R$ 4,69</p></div>
+      <div class="st-kpi rounded-lg bg-superficie p-3"><p class="text-cinza">Agendamentos</p><p class="mt-1 font-titulo font-bold text-[15px]">37</p></div>
+      <div class="st-kpi rounded-lg bg-superficie p-3"><p class="text-cinza">Melhor anúncio</p><p class="mt-1 font-titulo font-bold text-[13px]">Clareamento</p></div>
+    </div>
+    <p class="mt-auto px-4 pb-4 text-[9px] text-grafite">ilustração</p>
+  </>)}
+</div>
