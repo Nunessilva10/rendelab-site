@@ -183,16 +183,6 @@ textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid #fffff
 .btn.maps{background:#fff;color:#1f1f1f;box-shadow:none}
 .btn.waze{background:#33ccff;color:#062a3a;box-shadow:none}
 /* águas-vivas no fundo */
-.aguas{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-.av{position:absolute;bottom:-160px;width:var(--w,70px);opacity:var(--o,.22);filter:drop-shadow(0 0 14px #9fe8e1aa);animation:sobeAV var(--t,38s) linear infinite;animation-delay:var(--d,0s)}
-.av svg{width:100%;height:auto;display:block;animation:balanca 4.5s ease-in-out infinite}
-.av .sino{animation:pulsaSino 2.6s ease-in-out infinite;transform-origin:50% 30%}
-.av .tent{animation:ondula 2.6s ease-in-out infinite;transform-origin:50% 0}
-@keyframes sobeAV{0%{transform:translateY(0)}100%{transform:translateY(calc(-100vh - 320px))}}
-@keyframes balanca{50%{transform:translateX(18px) rotate(4deg)}}
-@keyframes pulsaSino{50%{transform:scaleX(.88) scaleY(1.06)}}
-@keyframes ondula{50%{transform:scaleY(1.12) skewX(4deg)}}
-@media (prefers-reduced-motion:reduce){.av,.av svg,.av .sino,.av .tent{animation:none}.av{bottom:auto;top:30%}}
 .wrap,.demo,.luzes{position:relative;z-index:1}
 /* foto real */
 .fotoReal{position:relative;width:100%;aspect-ratio:640/500;overflow:hidden;border-radius:16px;margin-top:6px}
@@ -225,7 +215,6 @@ footer a{color:var(--muted)}
 </head>
 <body>
 
-<div class="aguas" aria-hidden="true"><div class="av" style="--w:64px;left:8%;--o:0.2;--t:42s;--d:0s"><svg viewBox="0 0 80 140"><g class="sino"><path d="M8 44 Q40 -6 72 44 Q62 50 40 50 Q18 50 8 44Z" fill="#ffe9c4" fill-opacity=".85"/><path d="M18 40 Q40 10 62 40" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"/></g><g class="tent" fill="none" stroke="#9fe8e1" stroke-width="2.2" stroke-linecap="round" opacity=".9"><path d="M20 50 q-6 22 3 44 q6 16 -2 34"/><path d="M32 51 q5 24 -2 46 q-4 14 3 30"/><path d="M40 51 q-3 26 3 52"/><path d="M48 51 q6 22 0 44 q-3 14 3 28"/><path d="M60 50 q4 20 -3 42 q-5 14 1 30"/></g></svg></div><div class="av" style="--w:90px;left:72%;--o:0.16;--t:55s;--d:-18s"><svg viewBox="0 0 80 140"><g class="sino"><path d="M8 44 Q40 -6 72 44 Q62 50 40 50 Q18 50 8 44Z" fill="#c9f3ee" fill-opacity=".85"/><path d="M18 40 Q40 10 62 40" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"/></g><g class="tent" fill="none" stroke="#9fe8e1" stroke-width="2.2" stroke-linecap="round" opacity=".9"><path d="M20 50 q-6 22 3 44 q6 16 -2 34"/><path d="M32 51 q5 24 -2 46 q-4 14 3 30"/><path d="M40 51 q-3 26 3 52"/><path d="M48 51 q6 22 0 44 q-3 14 3 28"/><path d="M60 50 q4 20 -3 42 q-5 14 1 30"/></g></svg></div><div class="av" style="--w:48px;left:40%;--o:0.14;--t:34s;--d:-9s"><svg viewBox="0 0 80 140"><g class="sino"><path d="M8 44 Q40 -6 72 44 Q62 50 40 50 Q18 50 8 44Z" fill="#ffd9a0" fill-opacity=".85"/><path d="M18 40 Q40 10 62 40" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"/></g><g class="tent" fill="none" stroke="#9fe8e1" stroke-width="2.2" stroke-linecap="round" opacity=".9"><path d="M20 50 q-6 22 3 44 q6 16 -2 34"/><path d="M32 51 q5 24 -2 46 q-4 14 3 30"/><path d="M40 51 q-3 26 3 52"/><path d="M48 51 q6 22 0 44 q-3 14 3 28"/><path d="M60 50 q4 20 -3 42 q-5 14 1 30"/></g></svg></div><div class="av" style="--w:70px;left:88%;--o:0.18;--t:47s;--d:-30s"><svg viewBox="0 0 80 140"><g class="sino"><path d="M8 44 Q40 -6 72 44 Q62 50 40 50 Q18 50 8 44Z" fill="#e9fff9" fill-opacity=".85"/><path d="M18 40 Q40 10 62 40" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"/></g><g class="tent" fill="none" stroke="#9fe8e1" stroke-width="2.2" stroke-linecap="round" opacity=".9"><path d="M20 50 q-6 22 3 44 q6 16 -2 34"/><path d="M32 51 q5 24 -2 46 q-4 14 3 30"/><path d="M40 51 q-3 26 3 52"/><path d="M48 51 q6 22 0 44 q-3 14 3 28"/><path d="M60 50 q4 20 -3 42 q-5 14 1 30"/></g></svg></div><div class="av" style="--w:40px;left:22%;--o:0.12;--t:38s;--d:-24s"><svg viewBox="0 0 80 140"><g class="sino"><path d="M8 44 Q40 -6 72 44 Q62 50 40 50 Q18 50 8 44Z" fill="#c9f3ee" fill-opacity=".85"/><path d="M18 40 Q40 10 62 40" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"/></g><g class="tent" fill="none" stroke="#9fe8e1" stroke-width="2.2" stroke-linecap="round" opacity=".9"><path d="M20 50 q-6 22 3 44 q6 16 -2 34"/><path d="M32 51 q5 24 -2 46 q-4 14 3 30"/><path d="M40 51 q-3 26 3 52"/><path d="M48 51 q6 22 0 44 q-3 14 3 28"/><path d="M60 50 q4 20 -3 42 q-5 14 1 30"/></g></svg></div></div>
 <div class="modo-dono">Você está no modo dono<button id="irPainel">Abrir painel</button><button id="sairDono">Sair</button></div>
 <div class="demo">Protótipo de demonstração feito pela <b>Rendelab</b> · versão ao vivo</div>
 
@@ -267,6 +256,7 @@ footer a{color:var(--muted)}
     <h2>Escolha sua mesa</h2>
     <p class="sub" id="subMesas">Toque numa mesa vermelha livre para reservar. As verdes são de quem chega na hora.</p>
 
+    <div id="minhasRes"></div>
     <div class="dias" id="dias"></div>
 
     <div class="mapa" style="margin-top:14px">
@@ -298,6 +288,7 @@ footer a{color:var(--muted)}
       <input id="fone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(81) 9 0000-0000">
       <button class="btn" id="reservar" disabled>Reservar mesa</button>
       <p class="aviso">A mesa fica guardada até 30 minutos depois do horário escolhido. Na lista pública aparece só o seu primeiro nome.</p>
+      <p class="aviso">Precisou cancelar? As reservas feitas neste aparelho aparecem no topo, com o botão de cancelar. Em outro aparelho? <a href="#" id="cancelFone" style="color:var(--ambar)">Cancelar com o telefone da reserva</a>.</p>
     </div>
   </section>
 
@@ -511,7 +502,8 @@ $("#fone").addEventListener("input",e=>{let v=e.target.value.replace(/\D/g,"").s
 $("#reservar").onclick=async()=>{
   const btn=$("#reservar"); btn.disabled=true; btn.textContent="Reservando...";
   const nomeC = $("#nome").value.trim().replace(/\s+/g," ");
-  const dados = {dia, mesa:mesaSel, nome:nomeC.charAt(0).toUpperCase()+nomeC.slice(1), pessoas:$("#pessoas").value, hora:$("#hora").value, fone:$("#fone").value};
+  const token = (window.crypto&&crypto.randomUUID)?crypto.randomUUID():"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,c=>{const r=Math.random()*16|0;return (c==="x"?r:(r&3|8)).toString(16)});
+  const dados = {dia, mesa:mesaSel, nome:nomeC.charAt(0).toUpperCase()+nomeC.slice(1), pessoas:$("#pessoas").value, hora:$("#hora").value, fone:$("#fone").value, cancel_token:token};
   try{
     await api("luau_reservas", dados, {"Prefer":"return=minimal"});
   }catch(e){
@@ -520,12 +512,13 @@ $("#reservar").onclick=async()=>{
     carregaOcup(); return;
   }
   btn.textContent="Reservar mesa";
+  minhasRes.push({dia, mesa:mesaSel, token}); store.set("res",minhasRes); renderMinhasRes();
   const d = new Date(dia+"T12:00:00");
   const quando = DIAS[d.getDay()]+", "+d.getDate()+" de "+MESES[d.getMonth()];
   const mesaTxt = String(mesaSel).padStart(2,"0");
   const reservada = {dia, mesa:mesaSel, quando, hora:dados.hora};
   abrirModal('<div class="centro"><div class="ok">✓</div><h2 style="margin-top:0">Mesa '+mesaTxt+' reservada!</h2><p class="sub">'+quando+', chegada às '+dados.hora+' · '+dados.pessoas+' pessoas</p></div>'+
-    '<p class="aviso centro">Sua reserva já está no painel do Luau. Quer deixar a comida escolhida? Ela fica separada pra quando você chegar.</p>'+
+    '<p class="aviso centro">Sua reserva já está no painel do Luau. Quer deixar a comida escolhida? Ela fica separada pra quando você chegar. Se mudar de ideia, é só cancelar na tela de mesas.</p>'+
     '<button class="btn" data-ant>🍢 Escolher a comida agora</button>'+
     '<button class="btn sec" data-foto>📷 Ver minha mesa na foto</button>'+
     '<button class="btn sec" data-fecha>Agora não</button>');
@@ -533,6 +526,45 @@ $("#reservar").onclick=async()=>{
   $("#folha [data-foto]").onclick=()=>verFoto(reservada.mesa, true);
   $("#folha [data-fecha]").onclick=fecharModal;
   mesaSel=null; $("#nome").value=""; $("#fone").value=""; atualizaForm(); carregaOcup();
+};
+
+
+/* ---------- CANCELAR RESERVA ---------- */
+let minhasRes = store.get("res", []);   // [{dia,mesa,token}] reservas feitas neste aparelho
+const dataCurta = d => { const x=new Date(d+"T12:00:00"); return DS[x.getDay()]+", "+x.getDate()+"/"+(x.getMonth()+1) };
+async function renderMinhasRes(){
+  const box=$("#minhasRes"); if(!box) return;
+  if(!minhasRes.length){ box.innerHTML=""; return }
+  let lista; try{ lista = await rpc("luau_minhas_reservas",{p_tokens:minhasRes.map(x=>x.token)}) }catch(e){ return }
+  const vivas = lista.filter(x=>x.dia>=HOJE);
+  const chaves = new Set(vivas.map(x=>x.dia+"|"+x.mesa));
+  const antes = minhasRes.length;
+  minhasRes = minhasRes.filter(x=>chaves.has(x.dia+"|"+x.mesa)); if(minhasRes.length!==antes) store.set("res",minhasRes);
+  box.innerHTML = vivas.length ? '<div class="card" style="margin-top:14px"><b>Suas reservas</b>'+vivas.map(x=>
+    '<div class="ped"><div class="top"><b>Mesa '+String(x.mesa).padStart(2,"0")+' · '+dataCurta(x.dia)+'</b><button class="mini" style="background:#ffffff14;color:var(--txt)" data-canc="'+x.dia+'|'+x.mesa+'">Cancelar</button></div>'+
+    '<p class="aviso" style="margin:2px 0 0">'+x.hora+' · '+x.pessoas+' pessoas</p></div>').join("")+'</div>' : "";
+  box.querySelectorAll("[data-canc]").forEach(b=>b.onclick=()=>{
+    if(!b.dataset.sure){ b.dataset.sure=1; b.textContent="Confirmar cancelamento"; b.style.background="#ff6b5a"; b.style.color="#2b0a05"; setTimeout(()=>{ if(b.isConnected){delete b.dataset.sure; b.textContent="Cancelar"; b.style.background="#ffffff14"; b.style.color="var(--txt)"} },4000); return }
+    const [d,m]=b.dataset.canc.split("|"); const r=minhasRes.find(y=>y.dia===d&&String(y.mesa)===m);
+    b.disabled=true; cancelarReserva(d,+m,r&&r.token,null);
+  });
+}
+async function cancelarReserva(d,m,token,fone){
+  let r; try{ r = await rpc("luau_cancelar_reserva",{p_dia:d,p_mesa:m,p_token:token||null,p_fone:fone||null}) }catch(e){ toast("Não deu pra cancelar agora. Tente de novo."); renderMinhasRes(); return }
+  if(!r.ok){ toast(r.motivo==="nao_achou" ? "Essa reserva já não existe mais." : "O telefone não confere com o da reserva dessa mesa e desse dia."); renderMinhasRes(); return }
+  minhasRes = minhasRes.filter(y=>!(y.dia===d&&y.mesa===m)); store.set("res",minhasRes);
+  toast("Reserva cancelada. A mesa já voltou a ficar livre."+(r.pedido_pago?"<br><small style='color:var(--muted)'>Você já tinha pago a comida por Pix: fale com o Luau pra combinar o estorno.</small>":""));
+  renderMinhasRes(); carregaOcup(); carregaMeus();
+}
+$("#cancelFone").onclick=e=>{ e.preventDefault();
+  const ops=[]; const d=new Date(hoje); for(let i=0;i<15;i++){ if(abreNoDia(d)) ops.push('<option value="'+iso(d)+'">'+dataCurta(iso(d))+'</option>'); d.setDate(d.getDate()+1) }
+  abrirModal('<h2 style="margin-top:0">Cancelar com o telefone</h2><p class="sub">Use o mesmo WhatsApp que você informou na reserva.</p>'+
+    '<label for="cfDia">Dia</label><select id="cfDia">'+ops.join("")+'</select>'+
+    '<label for="cfMesa">Mesa</label><select id="cfMesa">'+[1,2,3,4,5].map(n=>'<option value="'+n+'">Mesa '+String(n).padStart(2,"0")+'</option>').join("")+'</select>'+
+    '<label for="cfFone">WhatsApp da reserva</label><input id="cfFone" type="tel" inputmode="tel" placeholder="(81) 9 0000-0000">'+
+    '<button class="btn" id="cfOk">Cancelar reserva</button><button class="btn sec" data-fecha>Voltar</button>');
+  $("#folha [data-fecha]").onclick=fecharModal;
+  $("#cfOk").onclick=()=>{ const f=$("#cfFone").value; if(f.replace(/\D/g,"").length<10){ $("#cfFone").focus(); return } fecharModal(); cancelarReserva($("#cfDia").value,+$("#cfMesa").value,null,f) };
 };
 
 /* ---------- FOTO REAL ---------- */
@@ -721,7 +753,18 @@ function renderDono(){
     b.innerHTML="<b>"+String(n).padStart(2,"0")+"</b><i>"+(m.nome?m.nome:m.bloqueada?"Bloqueada":"Livre")+"</i>";
     b.onclick=async()=>{ if(m.nome && !confirmaCancel(m.nome)) return; await rpc("luau_admin_mesa",{p_pin:pin,p_dia:HOJE,p_mesa:n}).catch(()=>{}); await carregaAdmin(); carregaOcupHoje() };
     g.appendChild(b)}
-  $("#listaRes").innerHTML = r.length ? r.map(x=>"Mesa "+String(x.mesa).padStart(2,"0")+" · "+x.nome+" · "+x.pessoas+" pessoas · "+x.hora+' · <a style="color:var(--ambar)" href="https://wa.me/55'+x.fone.replace(/\D/g,"")+'" target="_blank" rel="noopener">'+x.fone+'</a>').join("<br>") : "Nenhuma reserva para hoje ainda.";
+  const linhaRes = (x,mostraDia) => '<div class="ped"><div class="top"><b>'+(mostraDia?dataCurta(x.dia)+' · ':'')+'Mesa '+String(x.mesa).padStart(2,"0")+' · '+x.nome+'</b><button class="mini" style="background:#ffffff14;color:var(--txt)" data-rc="'+x.dia+'|'+x.mesa+'">Cancelar</button></div>'+
+    '<p class="aviso" style="margin:2px 0 0">'+x.pessoas+' pessoas · '+x.hora+' · <a style="color:var(--ambar)" href="https://wa.me/55'+x.fone.replace(/\D/g,"")+'" target="_blank" rel="noopener">'+x.fone+'</a></p></div>';
+  const prox = admin.proximas||[];
+  $("#listaRes").innerHTML = '<b style="color:var(--txt)">Reservas de hoje</b>'+(r.length ? r.map(x=>linhaRes(x,false)).join("") : '<p class="aviso">Nenhuma reserva para hoje ainda.</p>')+
+    '<b style="color:var(--txt);display:block;margin-top:14px">Próximos dias</b>'+(prox.length ? prox.map(x=>linhaRes(x,true)).join("") : '<p class="aviso">Nenhuma reserva nos próximos dias.</p>');
+  document.querySelectorAll("[data-rc]").forEach(b=>b.onclick=async()=>{
+    if(!b.dataset.sure){ b.dataset.sure=1; b.textContent="Confirmar cancelamento"; b.style.background="#ff6b5a"; b.style.color="#2b0a05"; setTimeout(()=>{ if(b.isConnected){delete b.dataset.sure; b.textContent="Cancelar"; b.style.background="#ffffff14"; b.style.color="var(--txt)"} },4000); return }
+    b.disabled=true; const [d,m]=b.dataset.rc.split("|");
+    let res; try{ res = await rpc("luau_admin_cancelar_reserva",{p_pin:pin,p_dia:d,p_mesa:+m}) }catch(e){ toast("Não deu pra cancelar agora."); return }
+    if(res&&res.pedido_pago) toast("Reserva cancelada. O cliente já tinha pago a comida por Pix: ela continua em Pedidos antecipados pra você combinar o estorno.");
+    await carregaAdmin(); carregaOcupHoje();
+  });
   renderProdutos();
 }
 function tagPago(p){ return p.pago==="confirmado" ? '<span class="tagpg c">Pago ✓</span>' : p.pago==="informado" ? '<button class="mini" style="background:#33ccff;color:#062a3a" data-conf="'+p.id+'">Pix informado · confirmar</button>' : '<span class="tagpg" style="background:#ffffff14;color:var(--muted)">Paga no final</span>' }
@@ -808,13 +851,13 @@ setInterval(()=>{
   if(document.hidden) return;
   if(pin) carregaAdmin();
   if(meus.length) carregaMeus();
-  if($("#t-mesas").classList.contains("on")) carregaOcup();
+  if($("#t-mesas").classList.contains("on")){ carregaOcup(); renderMinhasRes() }
 }, 4000);
 setInterval(()=>{ if(!document.hidden) carregaMenu() }, 30000);
 
 if("serviceWorker" in navigator){ navigator.serviceWorker.register("sw.js").catch(()=>{}) }
 status(); renderDias(); renderMesas(); renderMenu(); atualizaForm(); renderMeus();
-carregaOcup(); carregaMenu(); carregaMeus();
+carregaOcup(); carregaMenu(); carregaMeus(); renderMinhasRes();
 if(pin){ rpc("luau_admin_dados",{p_pin:pin,p_dia:HOJE}).then(d=>{admin=d; entrarDono(pin)}).catch(()=>sairDono()) }
 if(location.hash==="#dono") pin ? ir("dono") : abrirLogin();
 if(params.get("mesa")) ir("cardapio");
