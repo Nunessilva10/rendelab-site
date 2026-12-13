@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Luau Vintage Espetaria · Reservas e Cardápio</title>
+<meta name="description" content="Reserve sua mesa pé na areia e veja o cardápio do Luau Vintage, na Orla do Janga.">
+<meta name="theme-color" content="#120d0a">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Cinzel:wght@600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --noite:#120d0a; --madeira:#2a1c13; --madeira2:#3a2719;
+  --papel:#f1e3c4; --papel2:#e2cfa5; --tinta:#2b1d12;
+  --ambar:#f2b04a; --brasa:#e2662b; --mar:#3fa7a0; --livre:#3fbf6b; --reservada:#d8443a;
+  --txt:#f6ead3; --muted:#bfa98a;
+  --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:"DM Sans",system-ui,sans-serif;background:var(--noite);color:var(--txt);min-height:100dvh;
+  background-image:radial-gradient(1200px 500px at 50% -120px,#3b2414 0%,transparent 70%);padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:560px;margin:0 auto;padding:0 18px}
+
+/* faixa de demo */
+.demo{background:#0a0705;border-bottom:1px solid #2b2016;font-size:12px;color:var(--muted);text-align:center;padding:7px 10px}
+.demo b{color:#2BE38A;font-weight:700}
+
+/* cordão de luz */
+.luzes{height:26px;position:relative;overflow:hidden}
+.luzes svg{width:100%;height:26px}
+.lamp{animation:pisca 2.6s infinite ease-in-out}
+@keyframes pisca{0%,100%{opacity:1}50%{opacity:.45}}
+
+/* topo */
+header{text-align:center;padding:6px 0 18px}
+.logo{width:92px;height:92px;margin:0 auto 10px;border-radius:50%;border:2px solid var(--ambar);box-shadow:0 0 0 6px #ffffff08,0 0 40px #f2b04a44;overflow:hidden;animation:flutua 5s ease-in-out infinite}
+@keyframes flutua{50%{transform:translateY(-5px)}}
+h1{font-family:"Pirata One",serif;font-weight:400;font-size:44px;line-height:.95;letter-spacing:.5px;color:var(--papel)}
+h1 small{display:block;font-size:26px;color:var(--ambar)}
+.tag{margin-top:8px;color:var(--muted);font-size:14px}
+.status{display:inline-flex;gap:8px;align-items:center;margin-top:12px;padding:7px 14px;border-radius:99px;background:#ffffff0c;border:1px solid #ffffff14;font-size:13px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--livre);box-shadow:0 0 10px var(--livre)}
+.dot.off{background:var(--reservada);box-shadow:0 0 10px var(--reservada)}
+
+/* telas */
+.tela{display:none;animation:entra .35s ease}
+.tela.on{display:block}
+@keyframes entra{from{opacity:0;transform:translateY(10px)}}
+h2{font-family:"Cinzel",serif;font-size:19px;letter-spacing:1px;color:var(--papel);margin:18px 0 4px}
+.sub{color:var(--muted);font-size:14px;margin-bottom:14px}
+
+/* mapa da orla */
+.mapa{border-radius:var(--r);overflow:hidden;border:1px solid #ffffff14;background:#1b130d;position:relative}
+.mar{height:58px;background:linear-gradient(#0d2a33,#164a52);position:relative;overflow:hidden}
+.mar::after{content:"";position:absolute;left:-50%;right:-50%;bottom:-6px;height:12px;background:radial-gradient(circle at 10px 0,transparent 8px,#e9dcc0 9px 10px,transparent 11px);background-size:20px 12px;animation:onda 4s linear infinite;opacity:.7}
+@keyframes onda{to{transform:translateX(20px)}}
+.lua{position:absolute;right:22px;top:10px;width:26px;height:26px;border-radius:50%;background:#f4ecd6;box-shadow:0 0 24px #f4ecd6aa}
+.mar span{position:absolute;left:14px;top:10px;font-size:11px;letter-spacing:2px;color:#9fd3cf;text-transform:uppercase}
+.areia{background:linear-gradient(#d9bf8c,#c9a56a);padding:16px 12px 10px;position:relative}
+.areia::before{content:"";position:absolute;inset:0;background-image:radial-gradient(#00000014 1px,transparent 1px);background-size:7px 7px}
+.fileira{position:relative;margin-bottom:12px}
+.fileira h3{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#4a3420;margin:0 0 8px 2px;font-weight:700}
+.mesas{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.mesa{aspect-ratio:1/1.08;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;position:relative;
+  background:var(--livre);color:#fff;box-shadow:0 6px 0 #0000002e,inset 0 -3px 0 #00000022;transition:transform .15s}
+.mesa:active{transform:scale(.94)}
+.mesa b{font-size:20px;line-height:1}
+.mesa i{font-style:normal;font-size:9.5px;opacity:.95;max-width:92%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mesa.res{background:var(--reservada)}
+.mesa.ocup{background:#7b6a58}
+.mesa.chegada{background:#2f8f58;cursor:default}
+.mesa.sel{outline:3px solid var(--ambar);outline-offset:2px;transform:translateY(-3px)}
+.mesa::before{content:"";position:absolute;top:-5px;width:9px;height:9px;border-radius:50%;background:#fff6d8;box-shadow:0 0 10px 3px #ffd98a}
+.orla{height:34px;background:repeating-linear-gradient(90deg,#8d8a85 0 26px,#7a7772 26px 28px);display:flex;align-items:center;justify-content:center;font-size:11px;letter-spacing:2px;color:#e9e5dd;text-transform:uppercase}
+.legenda{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:12px 2px 0}
+.legenda span{display:flex;align-items:center;gap:6px}
+.legenda span::before{content:"";width:12px;height:12px;border-radius:4px;background:var(--c)}
+
+/* cartões e formulário */
+.card{background:linear-gradient(#2b1d13,#22170f);border:1px solid #ffffff12;border-radius:var(--r);padding:16px;margin-top:14px}
+.dias{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.dia{flex:0 0 auto;min-width:62px;padding:9px 6px;border-radius:12px;border:1px solid #ffffff1c;text-align:center;font-size:12px;color:var(--muted)}
+.dia b{display:block;font-size:19px;color:var(--txt)}
+.dia.on{background:var(--ambar);border-color:var(--ambar);color:#3a2408}
+.dia.on b{color:#2b1a05}
+.dia[disabled]{opacity:.35;text-decoration:line-through}
+label{display:block;font-size:13px;color:var(--muted);margin:14px 0 6px}
+input,select{width:100%;padding:13px 14px;border-radius:12px;border:1px solid #ffffff1f;background:#140e09;color:var(--txt);font:inherit;font-size:16px}
+input:focus,select:focus{outline:2px solid var(--ambar);border-color:transparent}
+.linha{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:15px;border-radius:14px;font-weight:700;font-size:16px;margin-top:16px;
+  background:linear-gradient(135deg,var(--ambar),var(--brasa));color:#2b1405;box-shadow:0 10px 30px #e2662b40}
+.btn:disabled{filter:grayscale(1);opacity:.5}
+.btn.sec{background:#ffffff10;color:var(--txt);box-shadow:none;border:1px solid #ffffff1c}
+.btn.zap{background:#25d366;color:#05301a;box-shadow:0 10px 30px #25d36633}
+.aviso{font-size:12.5px;color:var(--muted);margin-top:10px;line-height:1.5}
+.esc{font-size:14px;margin-top:4px}
+.esc b{color:var(--ambar)}
+
+/* cardápio */
+.papel{background:var(--papel);color:var(--tinta);border-radius:var(--r);padding:20px 16px 22px;position:relative;
+  background-image:radial-gradient(ellipse at 20% 0%,#fff6e0 0%,transparent 60%),radial-gradient(ellipse at 90% 100%,#d6bd8a 0%,transparent 55%);
+  box-shadow:inset 0 0 40px #8a6a3a55,0 20px 40px #0008}
+.papel .cab{text-align:center;font-family:"Pirata One",serif;font-size:34px;line-height:1}
+.cats{display:flex;gap:8px;overflow-x:auto;margin:14px -4px 6px;padding:0 4px 4px;scrollbar-width:none;position:sticky;top:0}
+.cat{flex:0 0 auto;padding:8px 14px;border-radius:99px;border:1.5px solid #2b1d1240;font-family:"Cinzel",serif;font-weight:700;font-size:13px}
+.cat.on{background:var(--tinta);color:var(--papel)}
+.secao h4{font-family:"Cinzel",serif;text-align:center;font-size:17px;letter-spacing:1px;margin:18px 0 6px;display:flex;align-items:center;gap:10px}
+.secao h4::before,.secao h4::after{content:"";flex:1;height:1px;background:#2b1d1255}
+.item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed #2b1d1233}
+.item .n{flex:1;font-weight:500;font-size:15px}
+.item .n small{display:block;font-weight:400;font-size:12px;color:#6b5236;margin-top:2px}
+.item .p{font-weight:700;white-space:nowrap}
+.add{width:32px;height:32px;border-radius:50%;background:var(--tinta);color:var(--papel);font-size:20px;line-height:1;flex:0 0 auto}
+.qt{min-width:18px;text-align:center;font-weight:700}
+.item.esgot .n,.item.esgot .p{opacity:.4;text-decoration:line-through}
+.item.esgot .add{visibility:hidden}
+.selo{font-size:10px;background:var(--reservada);color:#fff;padding:2px 6px;border-radius:6px;margin-left:6px;vertical-align:middle;text-decoration:none!important;display:inline-block}
+
+/* comanda */
+.comanda{position:fixed;left:50%;transform:translate(-50%,140%);bottom:calc(78px + env(safe-area-inset-bottom));width:min(524px,calc(100% - 28px));
+  background:var(--ambar);color:#2b1405;border-radius:16px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;font-weight:700;
+  box-shadow:0 14px 40px #000a;transition:transform .35s cubic-bezier(.2,1.4,.4,1);z-index:20}
+.comanda.on{transform:translate(-50%,0)}
+
+/* navegação inferior */
+nav{position:fixed;left:0;right:0;bottom:0;background:#0c0806ee;backdrop-filter:blur(10px);border-top:1px solid #ffffff14;padding:8px 8px calc(8px + env(safe-area-inset-bottom));z-index:30}
+nav .wrap{display:flex;justify-content:space-around;padding:0}
+nav button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11.5px;color:var(--muted);padding:4px 12px;border-radius:12px}
+nav button svg{width:24px;height:24px}
+nav button.on{color:var(--ambar)}
+
+/* modal */
+.modal{position:fixed;inset:0;background:#000b;display:none;align-items:flex-end;justify-content:center;z-index:50}
+.modal.on{display:flex}
+.folha{background:#1d140e;border-radius:22px 22px 0 0;width:min(560px,100%);max-height:88dvh;overflow:auto;padding:22px 18px calc(24px + env(safe-area-inset-bottom));animation:sobe .3s ease}
+@keyframes sobe{from{transform:translateY(40px);opacity:0}}
+.ok{width:68px;height:68px;border-radius:50%;background:var(--livre);margin:0 auto 12px;display:grid;place-items:center;font-size:34px;animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(0)}}
+.centro{text-align:center}
+
+/* painel do dono */
+.dono-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px}
+.toggle{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #ffffff10;font-size:14px}
+.sw{width:46px;height:27px;border-radius:99px;background:#ffffff22;position:relative;transition:.2s;flex:0 0 auto}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:21px;height:21px;border-radius:50%;background:#fff;transition:.2s}
+.sw.on{background:var(--livre)}
+.sw.on::after{left:22px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.kpi{background:#ffffff0a;border-radius:12px;padding:10px;text-align:center}
+.kpi b{display:block;font-size:24px;color:var(--ambar)}
+.kpi span{font-size:11px;color:var(--muted)}
+#arte{width:100%;border-radius:12px;margin-top:12px;display:none}
+
+footer{text-align:center;color:var(--muted);font-size:12px;padding:26px 0 10px;line-height:1.7}
+footer a{color:var(--muted)}
+.feito{display:inline-flex;align-items:center;gap:6px;margin-top:6px;color:#cfc3b0;text-decoration:none}
+.feito i{width:7px;height:7px;border-radius:50%;background:#2BE38A;box-shadow:0 0 8px #2BE38A}
+</style>
+</head>
+<body>
+
+<div class="demo">Protótipo de demonstração feito pela <b>Rendelab</b> · os dados ficam só neste aparelho</div>
+
+<div class="luzes" aria-hidden="true">
+  <svg viewBox="0 0 400 26" preserveAspectRatio="none">
+    <path d="M0 4 Q50 22 100 6 T200 6 T300 6 T400 4" fill="none" stroke="#5a4530" stroke-width="1.2"/>
+    <g fill="#ffd98a">
+      <circle class="lamp" cx="25" cy="12" r="3"/><circle class="lamp" style="animation-delay:.4s" cx="60" cy="16" r="3"/>
+      <circle class="lamp" style="animation-delay:.9s" cx="100" cy="7" r="3"/><circle class="lamp" style="animation-delay:.2s" cx="140" cy="14" r="3"/>
+      <circle class="lamp" style="animation-delay:1.2s" cx="180" cy="10" r="3"/><circle class="lamp" style="animation-delay:.6s" cx="220" cy="10" r="3"/>
+      <circle class="lamp" style="animation-delay:1.5s" cx="260" cy="14" r="3"/><circle class="lamp" style="animation-delay:.3s" cx="300" cy="7" r="3"/>
+      <circle class="lamp" style="animation-delay:1s" cx="340" cy="15" r="3"/><circle class="lamp" style="animation-delay:.7s" cx="378" cy="10" r="3"/>
+    </g>
+  </svg>
+</div>
+
+<div class="wrap">
+  <header>
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 100 100" width="92" height="92">
+        <defs><linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f2a38"/><stop offset=".55" stop-color="#6a4a3a"/><stop offset="1" stop-color="#c9a56a"/></linearGradient>
+        <radialGradient id="aguaviva" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#fff4d6"/><stop offset="1" stop-color="#e8c98e"/></radialGradient></defs>
+        <rect width="100" height="100" fill="url(#ceu)"/>
+        <rect y="70" width="100" height="30" fill="#b48a55"/>
+        <path d="M22 40 Q50 8 78 40 Q70 44 50 44 Q30 44 22 40Z" fill="url(#aguaviva)" opacity=".95"/>
+        <g stroke="#7fd6d0" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".9">
+          <path d="M34 44 q-3 12 2 22 q4 8 -1 18"/><path d="M42 45 q3 14 -1 26 q-2 8 2 16"/><path d="M50 45 q-2 16 2 30"/>
+          <path d="M58 45 q4 12 0 24 q-2 8 2 16"/><path d="M66 44 q2 12 -2 22 q-3 8 1 16"/>
+        </g>
+      </svg>
+    </div>
+    <h1>Luau Vintage<small>Espetaria</small></h1>
+    <p class="tag">Carne espetada na brasa, pé na areia · Orla do Janga, Paulista</p>
+    <div class="status"><i class="dot" id="statusDot"></i><span id="statusTxt">Aberto hoje · 18h às 23h</span></div>
+  </header>
+
+  <!-- TELA: MESAS -->
+  <section class="tela on" id="t-mesas">
+    <h2>Escolha sua mesa</h2>
+    <p class="sub" id="subMesas">Toque numa mesa vermelha livre para reservar. As verdes são de quem chega na hora.</p>
+
+    <div class="dias" id="dias"></div>
+
+    <div class="mapa" style="margin-top:14px">
+      <div class="mar"><span>Mar · Praia do Janga</span><i class="lua"></i></div>
+      <div class="areia">
+        <div class="fileira"><h3>Fileira pé na areia · reservas</h3><div class="mesas" id="fReserva"></div></div>
+        <div class="fileira"><h3>Fileira da orla · chegou, sentou</h3><div class="mesas" id="fChegada"></div></div>
+      </div>
+      <div class="orla">Calçadão da orla</div>
+    </div>
+    <div class="legenda">
+      <span style="--c:var(--reservada)">Mesa para reserva</span>
+      <span style="--c:#7b6a58">Já reservada</span>
+      <span style="--c:#2f8f58">Por ordem de chegada</span>
+    </div>
+
+    <div class="card" id="cardForm">
+      <div class="esc" id="escolha">Nenhuma mesa escolhida ainda.</div>
+      <label for="nome">Seu nome</label>
+      <input id="nome" autocomplete="given-name" placeholder="Ex.: Mariana">
+      <div class="linha">
+        <div><label for="pessoas">Pessoas</label>
+          <select id="pessoas"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>7+</option></select></div>
+        <div><label for="hora">Chegada</label>
+          <select id="hora"><option>18:00</option><option>18:30</option><option selected>19:00</option><option>19:30</option><option>20:00</option><option>20:30</option><option>21:00</option></select></div>
+      </div>
+      <label for="fone">WhatsApp</label>
+      <input id="fone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(81) 9 0000-0000">
+      <button class="btn" id="reservar" disabled>Reservar mesa</button>
+      <p class="aviso">A mesa fica guardada até 30 minutos depois do horário escolhido. Na lista pública aparece só o seu primeiro nome.</p>
+    </div>
+  </section>
+
+  <!-- TELA: CARDÁPIO -->
+  <section class="tela" id="t-cardapio">
+    <h2>Cardápio</h2>
+    <p class="sub">Monte seu pedido e mostre ao garçom. Preços atualizados pelo próprio Luau.</p>
+    <div class="papel">
+      <div class="cab">Luau Vintage</div>
+      <div class="cats" id="cats"></div>
+      <div id="menu"></div>
+    </div>
+  </section>
+
+  <!-- TELA: INFO -->
+  <section class="tela" id="t-info">
+    <h2>Como chegar</h2>
+    <p class="sub">Na faixa de areia da Orla do Janga, em Paulista, PE.</p>
+    <div class="card">
+      <div class="toggle"><span>Funcionamento</span><b>Qua a Dom · 18h às 23h</b></div>
+      <div class="toggle"><span>Reservas</span><b>Fileira pé na areia</b></div>
+      <div class="toggle" style="border:0"><span>Sem reserva</span><b>Fileira da orla</b></div>
+      <a class="btn zap" href="https://wa.me/5581998255906" target="_blank" rel="noopener">Falar no WhatsApp</a>
+      <a class="btn sec" href="https://www.instagram.com/luauvintageespetaria/" target="_blank" rel="noopener">Ver o Instagram</a>
+      <a class="btn sec" href="https://www.google.com/maps/search/?api=1&query=Orla+do+Janga+Paulista+PE" target="_blank" rel="noopener">Abrir no mapa</a>
+    </div>
+  </section>
+
+  <!-- TELA: PAINEL DO DONO -->
+  <section class="tela" id="t-dono">
+    <h2>Painel do dono</h2>
+    <p class="sub">Só o Luau acessa. Aqui ele controla as mesas da noite pelo celular.</p>
+    <div class="kpis">
+      <div class="kpi"><b id="kRes">0</b><span>reservas hoje</span></div>
+      <div class="kpi"><b id="kPes">0</b><span>pessoas</span></div>
+      <div class="kpi"><b id="kLiv">0</b><span>mesas livres</span></div>
+    </div>
+    <div class="card">
+      <div class="toggle" style="padding-top:0"><span>Aceitar reservas hoje</span><button class="sw on" id="swAbertas" aria-label="Aceitar reservas"></button></div>
+      <label style="margin-top:12px">Toque numa mesa para liberar ou bloquear</label>
+      <div class="dono-grid" id="donoMesas"></div>
+      <div id="listaRes" class="aviso" style="margin-top:14px"></div>
+    </div>
+    <div class="card">
+      <b>Arte do dia para o Instagram</b>
+      <p class="aviso">Gera sozinha a imagem com as mesas reservadas. É só baixar e postar.</p>
+      <button class="btn" id="gerarArte">Gerar arte de hoje</button>
+      <img id="arte" alt="Arte gerada com as reservas do dia">
+      <a class="btn sec" id="baixarArte" style="display:none" download="luau-reservas.png">Baixar imagem</a>
+    </div>
+    <div class="card">
+      <b>Itens esgotados</b>
+      <p class="aviso">Marque o que acabou e o cardápio atualiza na hora.</p>
+      <div id="esgotados"></div>
+    </div>
+    <button class="btn sec" id="limpar">Apagar dados de teste</button>
+  </section>
+
+  <footer>
+    Luau Vintage Espetaria · Orla do Janga, Paulista · PE<br>
+    <a href="#" id="abrirDono">Área do dono</a><br>
+    <a class="feito" href="https://rendelab.com" target="_blank" rel="noopener"><i></i>feito pela Rendelab</a>
+  </footer>
+</div>
+
+<div class="comanda" id="comanda"><span id="cQt">0 itens</span><span id="cTot">R$ 0</span><button id="cVer" style="text-decoration:underline">ver pedido</button></div>
+
+<nav>
+  <div class="wrap">
+    <button class="on" data-t="mesas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="9" width="16" height="4" rx="1"/><path d="M6 13v6M18 13v6M9 9V5h6v4"/></svg>Reservar</button>
+    <button data-t="cardapio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 20 19 4"/><circle cx="9" cy="16" r="1.6"/><circle cx="12" cy="12.5" r="1.6"/><circle cx="15" cy="9" r="1.6"/></svg>Cardápio</button>
+    <button data-t="info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Como chegar</button>
+  </div>
+</nav>
+
+<div class="modal" id="modal"><div class="folha" id="folha"></div></div>
+
+<script>
+(function(){
+const ZAP = "5581998255906";
+const MENU = [
+  {c:"Espetinhos", itens:[["Espetinho de coração",8],["Espetinho de frango",9],["Espetinho de queijo",10],["Espetinho misto",12],["Espetinho de carne",13],["Carne de sol com queijo",15],["Carne com bacon",15],["Frango com bacon",15],["Pão de alho",6]]},
+  {c:"Caldinhos", itens:[["Caldinho de camarão",13,"Acompanha camarão, ovo de codorna e azeitona"],["Caldinho de feijão",13,"Acompanha torresmo de charque suína, ovo de codorna e azeitona"]]},
+  {c:"Bebidas", itens:[["Guaraná Antártica (lata)",7],["Coca-Cola Zero (lata)",7],["Fanta (lata)",7],["Água sem gás",3],["Água com gás",4],["Coca-Cola 1 litro",15],["Guaraná Antártica 1 litro",12],["H2O Limão",8],["H2O Limoneto",8]]}
+];
+
+// armazenamento local com proteção
+const store = {
+  get(k,d){try{const v=localStorage.getItem("luau:"+k);return v?JSON.parse(v):d}catch(e){return d}},
+  set(k,v){try{localStorage.setItem("luau:"+k,JSON.stringify(v))}catch(e){}}
+};
+let reservas = store.get("reservas",{});     // { "2026-12-13": { "1": {nome,pessoas,hora,fone} } }
+let bloqueadas = store.get("bloqueadas",{}); // { data: [ids] }
+let fechadas = store.get("fechadas",{});     // { data: true }
+let esgot = store.get("esgot",[]);
+let pedido = {};
+let mesaSel = null;
+
+const fmt = n => "R$ " + n.toFixed(2).replace(".",",").replace(",00","");
+const iso = d => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const DS = ["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"];
+const MS = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+const MESES = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+const DIAS = ["domingo","segunda-feira","terça-feira","quarta-feira","quinta-feira","sexta-feira","sábado"];
+const abreNoDia = d => [0,3,4,5,6].includes(d.getDay());
+const hoje = new Date();
+let dia = (()=>{const d=new Date(hoje);for(let i=0;i<7;i++){if(abreNoDia(d))return iso(d);d.setDate(d.getDate()+1)}return iso(hoje)})();
+const $ = s => document.querySelector(s);
+
+// seed de demonstração: 3 mesas já reservadas hoje
+if(!store.get("seed",false)){
+  const h = iso(hoje);
+  reservas[h] = Object.assign({ "5":{nome:"Maria",pessoas:"4",hora:"19:00"}, "4":{nome:"Michele",pessoas:"2",hora:"19:30"}, "3":{nome:"Cleiciane",pessoas:"6",hora:"20:00"} }, reservas[h]||{});
+  store.set("reservas",reservas); store.set("seed",true);
+}
+
+function status(){
+  const ab = abreNoDia(hoje);
+  $("#statusDot").classList.toggle("off",!ab);
+  $("#statusTxt").textContent = ab ? "Aberto hoje · 18h às 23h" : "Hoje fechado · abre qua a dom, 18h";
+}
+
+function renderDias(){
+  const box = $("#dias"); box.innerHTML="";
+  for(let i=0;i<10;i++){
+    const d = new Date(hoje); d.setDate(d.getDate()+i);
+    const b = document.createElement("button");
+    b.className="dia"+(iso(d)===dia?" on":"");
+    b.innerHTML = (i===0?"Hoje":DS[d.getDay()]) + "<b>"+d.getDate()+"</b>"+MS[d.getMonth()];
+    if(!abreNoDia(d)) b.disabled=true;
+    b.onclick=()=>{dia=iso(d);mesaSel=null;renderDias();renderMesas();atualizaForm()};
+    box.appendChild(b);
+  }
+}
+
+function renderMesas(){
+  const r = reservas[dia]||{}, bl = bloqueadas[dia]||[], fech = !!fechadas[dia];
+  const f = $("#fReserva"); f.innerHTML="";
+  for(let n=5;n>=1;n--){
+    const id=String(n), b=document.createElement("button");
+    const tomada = r[id] || bl.includes(id) || fech;
+    b.className = "mesa" + (tomada?" ocup":" res") + (mesaSel===id?" sel":"");
+    b.innerHTML = "<b>"+String(n).padStart(2,"0")+"</b><i>"+(r[id]?r[id].nome:bl.includes(id)?"Ocupada":fech?"Encerrada":"Reservar")+"</i>";
+    b.setAttribute("aria-label","Mesa "+n+(tomada?" indisponível":" livre para reserva"));
+    b.onclick=()=>{ if(tomada){toast(r[id]?"Essa já foi reservada por "+r[id].nome+".":"Essa mesa não está disponível.");return}
+      mesaSel = mesaSel===id?null:id; renderMesas(); atualizaForm(); if(mesaSel) $("#cardForm").scrollIntoView({behavior:"smooth",block:"center"}) };
+    f.appendChild(b);
+  }
+  const g = $("#fChegada"); g.innerHTML="";
+  for(let n=5;n>=1;n--){ const d=document.createElement("div"); d.className="mesa chegada"; d.innerHTML="<b>"+String(n).padStart(2,"0")+"</b><i>Disponível</i>"; g.appendChild(d) }
+  $("#subMesas").textContent = fech ? "As reservas deste dia já foram encerradas. A fileira da orla segue por ordem de chegada." : "Toque numa mesa vermelha para reservar. As verdes são de quem chega na hora.";
+}
+
+function atualizaForm(){
+  const d = new Date(dia+"T12:00:00");
+  $("#escolha").innerHTML = mesaSel ? "Mesa <b>"+mesaSel.padStart(2,"0")+"</b> · "+DIAS[d.getDay()]+", "+d.getDate()+" de "+MESES[d.getMonth()] : "Nenhuma mesa escolhida ainda.";
+  $("#reservar").disabled = !(mesaSel && $("#nome").value.trim().length>1 && $("#fone").value.replace(/\D/g,"").length>=10);
+}
+["#nome","#fone"].forEach(s=>$(s).addEventListener("input",atualizaForm));
+$("#fone").addEventListener("input",e=>{let v=e.target.value.replace(/\D/g,"").slice(0,11);
+  e.target.value = v.length>6 ? "("+v.slice(0,2)+") "+v.slice(2,v.length-4)+"-"+v.slice(-4) : v.length>2 ? "("+v.slice(0,2)+") "+v.slice(2) : v; atualizaForm()});
+
+$("#reservar").onclick=()=>{
+  const nome = $("#nome").value.trim().split(" ")[0];
+  const nomeC = nome.charAt(0).toUpperCase()+nome.slice(1);
+  const dados = {nome:nomeC,pessoas:$("#pessoas").value,hora:$("#hora").value,fone:$("#fone").value};
+  reservas[dia] = reservas[dia]||{}; reservas[dia][mesaSel]=dados; store.set("reservas",reservas);
+  const d = new Date(dia+"T12:00:00");
+  const quando = DIAS[d.getDay()]+", "+d.getDate()+" de "+MESES[d.getMonth()];
+  const msg = "Olá, Luau Vintage! Fiz uma reserva pelo app:%0A%0A🪑 Mesa "+mesaSel.padStart(2,"0")+"%0A📅 "+quando+"%0A⏰ "+dados.hora+"%0A👥 "+dados.pessoas+" pessoas%0A🙋 "+$("#nome").value.trim();
+  abrirModal('<div class="centro"><div class="ok">✓</div><h2 style="margin-top:0">Mesa '+mesaSel.padStart(2,"0")+' reservada!</h2><p class="sub">'+quando+', chegada às '+dados.hora+' · '+dados.pessoas+' pessoas</p></div>'+
+    '<p class="aviso centro">Confirme pelo WhatsApp para o Luau separar sua mesa com a plaquinha.</p>'+
+    '<a class="btn zap" target="_blank" rel="noopener" href="https://wa.me/'+ZAP+'?text='+msg+'">Confirmar no WhatsApp</a>'+
+    '<button class="btn sec" data-fecha>Ver cardápio enquanto isso</button>');
+  $("#folha [data-fecha]").onclick=()=>{fecharModal();ir("cardapio")};
+  mesaSel=null; $("#nome").value=""; $("#fone").value=""; renderMesas(); atualizaForm(); renderDono();
+};
+
+// cardápio
+function renderMenu(){
+  const cats=$("#cats"); cats.innerHTML="";
+  MENU.forEach((s,i)=>{const b=document.createElement("button");b.className="cat"+(i===0?" on":"");b.textContent=s.c;
+    b.onclick=()=>{document.querySelectorAll(".cat").forEach(x=>x.classList.remove("on"));b.classList.add("on");document.getElementById("sec"+i).scrollIntoView({behavior:"smooth",block:"start"})};cats.appendChild(b)});
+  const m=$("#menu"); m.innerHTML="";
+  MENU.forEach((s,i)=>{
+    const sec=document.createElement("div"); sec.className="secao"; sec.id="sec"+i; sec.style.scrollMarginTop="70px";
+    sec.innerHTML="<h4>"+s.c+"</h4>";
+    s.itens.forEach(([n,p,obs])=>{
+      const es = esgot.includes(n), q = pedido[n]||0;
+      const row=document.createElement("div"); row.className="item"+(es?" esgot":"");
+      row.innerHTML='<div class="n">'+n+(es?'<span class="selo">esgotou</span>':'')+(obs?"<small>"+obs+"</small>":"")+'</div><div class="p">'+fmt(p)+'</div>'+
+        (q?'<button class="add" data-m>−</button><span class="qt">'+q+'</span>':'')+'<button class="add" data-p aria-label="Adicionar '+n+'">+</button>';
+      row.querySelector("[data-p]").onclick=()=>{pedido[n]=(pedido[n]||0)+1;renderMenu();renderComanda()};
+      const mm=row.querySelector("[data-m]"); if(mm) mm.onclick=()=>{pedido[n]--; if(!pedido[n]) delete pedido[n]; renderMenu();renderComanda()};
+      sec.appendChild(row);
+    });
+    m.appendChild(sec);
+  });
+}
+const preco = n => { for(const s of MENU) for(const it of s.itens) if(it[0]===n) return it[1]; return 0 };
+function renderComanda(){
+  const qt = Object.values(pedido).reduce((a,b)=>a+b,0), tot = Object.entries(pedido).reduce((a,[n,q])=>a+preco(n)*q,0);
+  $("#cQt").textContent = qt+(qt===1?" item":" itens"); $("#cTot").textContent = fmt(tot);
+  $("#comanda").classList.toggle("on", qt>0 && $("#t-cardapio").classList.contains("on"));
+}
+$("#cVer").onclick=()=>{
+  const linhas = Object.entries(pedido).map(([n,q])=>'<div class="toggle"><span>'+q+'× '+n+'</span><b>'+fmt(preco(n)*q)+'</b></div>').join("");
+  const tot = Object.entries(pedido).reduce((a,[n,q])=>a+preco(n)*q,0);
+  abrirModal('<h2 style="margin-top:0">Seu pedido</h2><p class="sub">Mostre esta tela ao garçom.</p>'+linhas+'<div class="toggle" style="border:0;font-size:18px"><span>Total</span><b style="color:var(--ambar)">'+fmt(tot)+'</b></div><button class="btn sec" data-limpa>Limpar pedido</button><button class="btn" data-fecha>Fechar</button>');
+  $("#folha [data-fecha]").onclick=fecharModal;
+  $("#folha [data-limpa]").onclick=()=>{pedido={};renderMenu();renderComanda();fecharModal()};
+};
+
+// navegação
+function ir(t){
+  document.querySelectorAll(".tela").forEach(x=>x.classList.toggle("on",x.id==="t-"+t));
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
+  renderComanda(); window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>ir(b.dataset.t));
+
+// modal e aviso
+function abrirModal(html){$("#folha").innerHTML=html;$("#modal").classList.add("on")}
+function fecharModal(){$("#modal").classList.remove("on")}
+$("#modal").onclick=e=>{if(e.target.id==="modal")fecharModal()};
+function toast(t){abrirModal('<p class="centro" style="font-size:16px">'+t+'</p><button class="btn sec" data-fecha>Ok</button>');$("#folha [data-fecha]").onclick=fecharModal}
+
+// painel do dono (PIN de demonstração: 1234)
+$("#abrirDono").onclick=e=>{e.preventDefault();
+  abrirModal('<h2 style="margin-top:0">Área do dono</h2><p class="sub">Digite o PIN. Na demonstração é 1234.</p><input id="pin" type="password" inputmode="numeric" maxlength="4" placeholder="••••"><button class="btn" id="entrar">Entrar</button>');
+  $("#pin").focus();
+  $("#entrar").onclick=()=>{ if($("#pin").value==="1234"){fecharModal();ir("dono");renderDono()} else {$("#pin").value="";$("#pin").placeholder="PIN errado"} };
+};
+function renderDono(){
+  const h = iso(hoje), r = reservas[h]||{}, bl = bloqueadas[h]||[], fech=!!fechadas[h];
+  $("#kRes").textContent = Object.keys(r).length;
+  $("#kPes").textContent = Object.values(r).reduce((a,x)=>a+(parseInt(x.pessoas)||0),0);
+  $("#kLiv").textContent = fech?0:5-Object.keys(r).length-bl.filter(x=>!r[x]).length;
+  $("#swAbertas").classList.toggle("on",!fech);
+  const g=$("#donoMesas"); g.innerHTML="";
+  for(let n=5;n>=1;n--){const id=String(n),b=document.createElement("button");
+    b.className="mesa "+(r[id]||bl.includes(id)?"ocup":"res");
+    b.innerHTML="<b>"+String(n).padStart(2,"0")+"</b><i>"+(r[id]?r[id].nome:bl.includes(id)?"Bloqueada":"Livre")+"</i>";
+    b.onclick=()=>{ if(r[id]){ if(confirmaSimples("Cancelar a reserva de "+r[id].nome+"?")){delete r[id];reservas[h]=r;store.set("reservas",reservas)} }
+      else { const l=bloqueadas[h]||[]; bloqueadas[h]= l.includes(id)?l.filter(x=>x!==id):l.concat(id); store.set("bloqueadas",bloqueadas) }
+      renderDono(); renderMesas() };
+    g.appendChild(b)}
+  $("#listaRes").innerHTML = Object.keys(r).length ? Object.entries(r).sort().map(([m,x])=>"Mesa "+m.padStart(2,"0")+" · "+x.nome+" · "+x.pessoas+" pessoas · "+x.hora).join("<br>") : "Nenhuma reserva para hoje ainda.";
+  const e=$("#esgotados"); e.innerHTML="";
+  MENU.forEach(s=>s.itens.forEach(([n])=>{const row=document.createElement("div");row.className="toggle";
+    row.innerHTML="<span>"+n+"</span>"; const sw=document.createElement("button"); sw.className="sw"+(esgot.includes(n)?"":" on"); sw.setAttribute("aria-label",n+" disponível");
+    sw.onclick=()=>{esgot = esgot.includes(n)?esgot.filter(x=>x!==n):esgot.concat(n); store.set("esgot",esgot); renderDono(); renderMenu()};
+    row.appendChild(sw); e.appendChild(row)}));
+}
+function confirmaSimples(){return true} // na demo cancela direto, sem caixa de diálogo
+$("#swAbertas").onclick=()=>{const h=iso(hoje); fechadas[h]=!fechadas[h]; store.set("fechadas",fechadas); renderDono(); renderMesas()};
+$("#limpar").onclick=()=>{try{Object.keys(localStorage).filter(k=>k.startsWith("luau:")).forEach(k=>localStorage.removeItem(k))}catch(e){} location.reload()};
+
+// arte do dia (1080x1350) no estilo dos posts dele
+$("#gerarArte").onclick=async()=>{
+  try{await document.fonts.load('80px "Pirata One"');await document.fonts.load('700 40px "DM Sans"')}catch(e){}
+  const c=document.createElement("canvas"); c.width=1080; c.height=1350; const x=c.getContext("2d");
+  const g=x.createLinearGradient(0,0,0,1350); g.addColorStop(0,"#0f1a24"); g.addColorStop(.42,"#2a1c13"); g.addColorStop(1,"#c9a56a");
+  x.fillStyle=g; x.fillRect(0,0,1080,1350);
+  for(let i=0;i<14;i++){const px=40+i*75, py=60+Math.sin(i*.9)*18; x.fillStyle="#ffd98a"; x.shadowColor="#ffd98a"; x.shadowBlur=28; x.beginPath(); x.arc(px,py,7,0,7); x.fill()}
+  x.shadowBlur=0;
+  x.fillStyle="#f4ecd6"; x.shadowColor="#f4ecd6"; x.shadowBlur=50; x.beginPath(); x.arc(900,190,44,0,7); x.fill(); x.shadowBlur=0;
+  x.textAlign="center"; x.fillStyle="#f1e3c4"; x.font='96px "Pirata One"'; x.fillText("Luau Vintage",540,250);
+  const h=iso(hoje), r=reservas[h]||{}, fech=!!fechadas[h];
+  x.font='700 46px "DM Sans"'; x.fillStyle="#fff";
+  x.fillText(fech?"Reservas de hoje encerradas":"Reservas de hoje",540,350);
+  x.fillStyle="#f2b04a"; x.fillText(DIAS[hoje.getDay()]+", "+hoje.getDate()+" de "+MESES[hoje.getMonth()],540,410);
+  for(let n=5;n>=1;n--){
+    const id=String(n), y=480+(5-n)*150, ocup=!!r[id]||(bloqueadas[h]||[]).includes(id);
+    x.fillStyle = ocup?"#d8443a":"#3fbf6b"; rr(x,170,y,740,120,28); x.fill();
+    x.fillStyle="#fff"; x.textAlign="left"; x.font='700 52px "DM Sans"'; x.fillText("Mesa "+String(n).padStart(2,"0"),220,y+78);
+    x.textAlign="right"; x.font='500 44px "DM Sans"'; x.fillText(r[id]?r[id].nome:ocup?"Ocupada":"Disponível",860,y+76);
+  }
+  x.textAlign="center"; x.fillStyle="#2b1d12"; x.font='700 30px "DM Sans"'; x.fillText("Reserve pelo link da bio · @luauvintageespetaria",540,1300);
+  const url=c.toDataURL("image/png"); $("#arte").src=url; $("#arte").style.display="block"; const a=$("#baixarArte"); a.href=url; a.style.display="flex";
+};
+function rr(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
+
+if("serviceWorker" in navigator){ navigator.serviceWorker.register("sw.js").catch(()=>{}) }
+
+status(); renderDias(); renderMesas(); renderMenu(); atualizaForm();
+})();
+</script>
+</body>
+</html>
