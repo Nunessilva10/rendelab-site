@@ -159,11 +159,35 @@ nav button.on{color:var(--ambar)}
 .kpi span{font-size:11px;color:var(--muted)}
 #arte{width:100%;border-radius:12px;margin-top:12px;display:none}
 
+.chipmesa{display:inline-flex;align-items:center;gap:8px;background:#2f8f58;color:#fff;border-radius:99px;padding:7px 14px;font-size:13px;font-weight:700;margin-bottom:12px}
+.ped{background:#ffffff08;border:1px solid #ffffff14;border-radius:14px;padding:12px 14px;margin-top:10px}
+.ped.novo{border-color:var(--ambar);box-shadow:0 0 0 1px var(--ambar),0 0 24px #f2b04a33;animation:chega .6s ease}
+@keyframes chega{from{transform:scale(.96);opacity:0}}
+.ped .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ped .top b{font-size:15px}
+.ped ul{list-style:none;margin:8px 0;font-size:14px;color:#e8dcc6;line-height:1.6}
+.st{font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;padding:4px 9px;border-radius:99px;background:#ffffff14;white-space:nowrap}
+.st.s0{background:var(--ambar);color:#2b1405}.st.s1{background:var(--brasa);color:#fff}.st.s2{background:var(--mar);color:#04201d}.st.s3{background:#ffffff14;color:var(--muted)}
+.passos{display:flex;gap:4px;margin-top:10px}
+.passos i{flex:1;height:5px;border-radius:9px;background:#ffffff18}
+.passos i.on{background:linear-gradient(90deg,var(--ambar),var(--brasa))}
+.mini{padding:9px 12px;border-radius:10px;font-weight:700;font-size:13px;background:linear-gradient(135deg,var(--ambar),var(--brasa));color:#2b1405}
+.mini.sec{background:#ffffff12;color:var(--txt)}
+.badge{min-width:20px;height:20px;border-radius:99px;background:var(--reservada);color:#fff;font-size:11px;font-weight:700;display:inline-grid;place-items:center;padding:0 6px;margin-left:6px}
+textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid #ffffff1f;background:#140e09;color:var(--txt);font:inherit;font-size:15px;resize:none}
+.qrs{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
+.qr{background:var(--papel);color:var(--tinta);border-radius:14px;padding:12px;text-align:center;font-family:"Cinzel",serif;font-weight:700;font-size:13px}
+.qr div{display:flex;justify-content:center;margin:6px 0}
+.qr img,.qr canvas{width:110px!important;height:110px!important}
+.rota{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn.maps{background:#fff;color:#1f1f1f;box-shadow:none}
+.btn.waze{background:#33ccff;color:#062a3a;box-shadow:none}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:26px 0 10px;line-height:1.7}
 footer a{color:var(--muted)}
 .feito{display:inline-flex;align-items:center;gap:6px;margin-top:6px;color:#cfc3b0;text-decoration:none}
 .feito i{width:7px;height:7px;border-radius:50%;background:#2BE38A;box-shadow:0 0 8px #2BE38A}
 </style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
 </head>
 <body>
 
@@ -243,7 +267,9 @@ footer a{color:var(--muted)}
   <!-- TELA: CARDÁPIO -->
   <section class="tela" id="t-cardapio">
     <h2>Cardápio</h2>
-    <p class="sub">Monte seu pedido e mostre ao garçom. Preços atualizados pelo próprio Luau.</p>
+    <p class="sub">Escolha, toque em finalizar e o pedido chega direto no Luau. Sem esperar garçom.</p>
+    <div id="chipMesa"></div>
+    <div id="meusPedidos"></div>
     <div class="papel">
       <div class="cab">Luau Vintage</div>
       <div class="cats" id="cats"></div>
@@ -261,14 +287,22 @@ footer a{color:var(--muted)}
       <div class="toggle" style="border:0"><span>Sem reserva</span><b>Fileira da orla</b></div>
       <a class="btn zap" href="https://wa.me/5581998255906" target="_blank" rel="noopener">Falar no WhatsApp</a>
       <a class="btn sec" href="https://www.instagram.com/luauvintageespetaria/" target="_blank" rel="noopener">Ver o Instagram</a>
-      <a class="btn sec" href="https://www.google.com/maps/search/?api=1&query=Orla+do+Janga+Paulista+PE" target="_blank" rel="noopener">Abrir no mapa</a>
+      <label style="margin-top:18px">Traçar rota até o Luau</label>
+      <div class="rota">
+        <a class="btn maps" style="margin-top:0" href="https://www.google.com/maps/dir/?api=1&destination=Orla+do+Janga,+Paulista+-+PE" target="_blank" rel="noopener">Google Maps</a>
+        <a class="btn waze" style="margin-top:0" href="https://waze.com/ul?q=Orla%20do%20Janga%2C%20Paulista%20PE&navigate=yes" target="_blank" rel="noopener">Waze</a>
+      </div>
     </div>
   </section>
 
   <!-- TELA: PAINEL DO DONO -->
   <section class="tela" id="t-dono">
     <h2>Painel do dono</h2>
-    <p class="sub">Só o Luau acessa. Aqui ele controla as mesas da noite pelo celular.</p>
+    <p class="sub">Só o Luau acessa. Pedidos chegam aqui na hora, com o número da mesa.</p>
+    <div class="card" style="margin-top:4px">
+      <b>Pedidos da noite<span class="badge" id="bNovos">0</span></b>
+      <div id="donoPedidos"></div>
+    </div>
     <div class="kpis">
       <div class="kpi"><b id="kRes">0</b><span>reservas hoje</span></div>
       <div class="kpi"><b id="kPes">0</b><span>pessoas</span></div>
@@ -291,6 +325,21 @@ footer a{color:var(--muted)}
       <b>Itens esgotados</b>
       <p class="aviso">Marque o que acabou e o cardápio atualiza na hora.</p>
       <div id="esgotados"></div>
+    </div>
+    <div class="card">
+      <b>Produtos do cardápio</b>
+      <p class="aviso">Adicione ou tire itens. Muda na hora para todo mundo.</p>
+      <div class="linha"><div><label for="pNome">Nome</label><input id="pNome" placeholder="Ex.: Cerveja long neck"></div>
+      <div><label for="pPreco">Preço (R$)</label><input id="pPreco" inputmode="decimal" placeholder="12"></div></div>
+      <label for="pCat">Categoria</label><select id="pCat"></select>
+      <button class="btn" id="pAdd">Adicionar ao cardápio</button>
+      <div id="pLista" style="margin-top:8px"></div>
+    </div>
+    <div class="card">
+      <b>QR codes das mesas</b>
+      <p class="aviso">Imprima e cole em cada mesa. O cliente escaneia e o pedido já sai com a mesa certa.</p>
+      <button class="btn sec" id="gerarQR">Mostrar QR codes</button>
+      <div class="qrs" id="qrs"></div>
     </div>
     <button class="btn sec" id="limpar">Apagar dados de teste</button>
   </section>
@@ -317,7 +366,7 @@ footer a{color:var(--muted)}
 <script>
 (function(){
 const ZAP = "5581998255906";
-const MENU = [
+const MENU_PADRAO = [
   {c:"Espetinhos", itens:[["Espetinho de coração",8],["Espetinho de frango",9],["Espetinho de queijo",10],["Espetinho misto",12],["Espetinho de carne",13],["Carne de sol com queijo",15],["Carne com bacon",15],["Frango com bacon",15],["Pão de alho",6]]},
   {c:"Caldinhos", itens:[["Caldinho de camarão",13,"Acompanha camarão, ovo de codorna e azeitona"],["Caldinho de feijão",13,"Acompanha torresmo de charque suína, ovo de codorna e azeitona"]]},
   {c:"Bebidas", itens:[["Guaraná Antártica (lata)",7],["Coca-Cola Zero (lata)",7],["Fanta (lata)",7],["Água sem gás",3],["Água com gás",4],["Coca-Cola 1 litro",15],["Guaraná Antártica 1 litro",12],["H2O Limão",8],["H2O Limoneto",8]]}
@@ -328,6 +377,14 @@ const store = {
   get(k,d){try{const v=localStorage.getItem("luau:"+k);return v?JSON.parse(v):d}catch(e){return d}},
   set(k,v){try{localStorage.setItem("luau:"+k,JSON.stringify(v))}catch(e){}}
 };
+let MENU = store.get("menu", MENU_PADRAO);
+let pedidos = store.get("pedidos", []);
+let meus = store.get("meus", []);
+const params = new URLSearchParams(location.search);
+let mesaQR = params.get("mesa"); // ex.: A3 (areia) ou O2 (orla)
+if(mesaQR) store.set("mesaQR", mesaQR); else mesaQR = store.get("mesaQR", null);
+const nomeMesa = m => m ? (m[0]==="A"?"Mesa "+m.slice(1).padStart(2,"0")+" · pé na areia":"Mesa "+m.slice(1).padStart(2,"0")+" · orla") : "";
+const ST = ["Recebido","Na brasa","A caminho","Entregue"];
 let reservas = store.get("reservas",{});     // { "2026-12-13": { "1": {nome,pessoas,hora,fone} } }
 let bloqueadas = store.get("bloqueadas",{}); // { data: [ids] }
 let fechadas = store.get("fechadas",{});     // { data: true }
@@ -445,10 +502,52 @@ function renderComanda(){
 $("#cVer").onclick=()=>{
   const linhas = Object.entries(pedido).map(([n,q])=>'<div class="toggle"><span>'+q+'× '+n+'</span><b>'+fmt(preco(n)*q)+'</b></div>').join("");
   const tot = Object.entries(pedido).reduce((a,[n,q])=>a+preco(n)*q,0);
-  abrirModal('<h2 style="margin-top:0">Seu pedido</h2><p class="sub">Mostre esta tela ao garçom.</p>'+linhas+'<div class="toggle" style="border:0;font-size:18px"><span>Total</span><b style="color:var(--ambar)">'+fmt(tot)+'</b></div><button class="btn sec" data-limpa>Limpar pedido</button><button class="btn" data-fecha>Fechar</button>');
-  $("#folha [data-fecha]").onclick=fecharModal;
+  let opts = ""; for(let i=1;i<=5;i++) opts += '<option value="A'+i+'">'+nomeMesa("A"+i)+'</option>'; for(let i=1;i<=5;i++) opts += '<option value="O'+i+'">'+nomeMesa("O"+i)+'</option>';
+  abrirModal('<h2 style="margin-top:0">Seu pedido</h2>'+linhas+'<div class="toggle" style="border:0;font-size:18px"><span>Total</span><b style="color:var(--ambar)">'+fmt(tot)+'</b></div>'+
+    (mesaQR ? '<div class="chipmesa">📍 '+nomeMesa(mesaQR)+'</div>' : '<label for="mesaPed">Em qual mesa você está?</label><select id="mesaPed">'+opts+'</select>')+
+    '<label for="obs">Observação (opcional)</label><textarea id="obs" rows="2" placeholder="Ex.: carne bem passada, sem cebola"></textarea>'+
+    '<button class="btn" data-fin>Finalizar pedido</button><button class="btn sec" data-limpa>Limpar</button>'+
+    '<p class="aviso centro">Você paga no final, direto com o Luau.</p>');
   $("#folha [data-limpa]").onclick=()=>{pedido={};renderMenu();renderComanda();fecharModal()};
+  $("#folha [data-fin]").onclick=()=>{
+    const mesa = mesaQR || $("#mesaPed").value;
+    const novo = {id:Date.now().toString(36).toUpperCase().slice(-4), mesa, itens:Object.entries(pedido), total:tot, obs:$("#obs").value.trim(), hora:new Date().toTimeString().slice(0,5), st:0};
+    db.addPedido(novo); meus.unshift(novo.id); store.set("meus",meus);
+    pedido={}; renderMenu(); renderComanda(); renderMeus(); renderDono();
+    abrirModal('<div class="centro"><div class="ok">✓</div><h2 style="margin-top:0">Pedido enviado!</h2><p class="sub">Pedido #'+novo.id+' · '+nomeMesa(mesa)+'</p></div><p class="aviso centro">Já chegou no painel do Luau. Acompanhe o status na tela do cardápio.</p><button class="btn" data-fecha>Acompanhar pedido</button>');
+    $("#folha [data-fecha]").onclick=()=>{fecharModal();window.scrollTo({top:0,behavior:"smooth"})};
+  };
 };
+
+// camada de dados: hoje fica no aparelho; com o Supabase, só estas funções mudam
+const db = {
+  load(){ pedidos = store.get("pedidos",[]); },
+  addPedido(p){ this.load(); pedidos.unshift(p); store.set("pedidos",pedidos); },
+  setStatus(id,st){ this.load(); const p=pedidos.find(x=>x.id===id); if(p){p.st=st; store.set("pedidos",pedidos)} },
+  saveMenu(){ store.set("menu",MENU); }
+};
+const itensHTML = p => '<ul>'+p.itens.map(([n,q])=>'<li>'+q+'× '+n+'</li>').join("")+'</ul>'+(p.obs?'<p class="aviso" style="margin:0 0 6px">📝 '+p.obs+'</p>':'');
+const passos = st => '<div class="passos">'+ST.map((_,i)=>'<i class="'+(i<=st?"on":"")+'"></i>').join("")+'</div>';
+function renderMeus(){
+  $("#chipMesa").innerHTML = mesaQR ? '<div class="chipmesa">📍 Você está na '+nomeMesa(mesaQR)+'</div>' : "";
+  const lista = pedidos.filter(p=>meus.includes(p.id) && p.st<3);
+  $("#meusPedidos").innerHTML = lista.map(p=>'<div class="ped"><div class="top"><b>Seu pedido #'+p.id+'</b><span class="st s'+p.st+'">'+ST[p.st]+'</span></div>'+itensHTML(p)+passos(p.st)+'</div>').join("") + (lista.length?'<div style="height:14px"></div>':'');
+}
+function renderPedidosDono(){
+  const ativos = pedidos.filter(p=>p.st<3), novos = pedidos.filter(p=>p.st===0).length;
+  $("#bNovos").textContent = novos;
+  $("#donoPedidos").innerHTML = ativos.length ? ativos.map(p=>'<div class="ped'+(p.st===0?' novo':'')+'"><div class="top"><b>'+nomeMesa(p.mesa)+'</b><span class="st s'+p.st+'">'+ST[p.st]+'</span></div><p class="aviso" style="margin:2px 0 0">#'+p.id+' · '+p.hora+' · '+fmt(p.total)+'</p>'+itensHTML(p)+
+    '<div class="top"><button class="mini" data-av="'+p.id+'">'+(p.st===0?"Começar na brasa":p.st===1?"Saiu para a mesa":"Marcar entregue")+'</button></div></div>').join("") : '<p class="aviso">Nenhum pedido aberto. Quando um cliente finalizar, ele aparece aqui na hora.</p>';
+  document.querySelectorAll("[data-av]").forEach(b=>b.onclick=()=>{const p=pedidos.find(x=>x.id===b.dataset.av); db.setStatus(p.id,p.st+1); renderPedidosDono(); renderMeus()});
+}
+let ultimoTotal = -1;
+function sincroniza(){
+  const antes = pedidos.length; db.load();
+  if(ultimoTotal>=0 && pedidos.length>antes && $("#t-dono").classList.contains("on")){ try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){} }
+  ultimoTotal = pedidos.length; renderMeus(); if($("#t-dono").classList.contains("on")) renderPedidosDono();
+}
+setInterval(sincroniza, 3000);
+window.addEventListener("storage", sincroniza);
 
 // navegação
 function ir(t){
@@ -471,6 +570,7 @@ $("#abrirDono").onclick=e=>{e.preventDefault();
   $("#entrar").onclick=()=>{ if($("#pin").value==="1234"){fecharModal();ir("dono");renderDono()} else {$("#pin").value="";$("#pin").placeholder="PIN errado"} };
 };
 function renderDono(){
+  renderPedidosDono(); renderProdutos();
   const h = iso(hoje), r = reservas[h]||{}, bl = bloqueadas[h]||[], fech=!!fechadas[h];
   $("#kRes").textContent = Object.keys(r).length;
   $("#kPes").textContent = Object.values(r).reduce((a,x)=>a+(parseInt(x.pessoas)||0),0);
@@ -491,6 +591,28 @@ function renderDono(){
     sw.onclick=()=>{esgot = esgot.includes(n)?esgot.filter(x=>x!==n):esgot.concat(n); store.set("esgot",esgot); renderDono(); renderMenu()};
     row.appendChild(sw); e.appendChild(row)}));
 }
+function renderProdutos(){
+  $("#pCat").innerHTML = MENU.map((s,i)=>'<option value="'+i+'">'+s.c+'</option>').join("");
+  $("#pLista").innerHTML = "";
+  MENU.forEach((s,i)=>s.itens.forEach((it,j)=>{const row=document.createElement("div");row.className="toggle";
+    row.innerHTML='<span>'+it[0]+' <small style="color:var(--muted)">'+fmt(it[1])+'</small></span>';
+    const b=document.createElement("button"); b.className="mini sec"; b.textContent="Remover";
+    b.onclick=()=>{MENU[i].itens.splice(j,1); db.saveMenu(); renderProdutos(); renderMenu(); renderDono()};
+    row.appendChild(b); $("#pLista").appendChild(row)}));
+}
+$("#pAdd").onclick=()=>{const n=$("#pNome").value.trim(), pr=parseFloat($("#pPreco").value.replace(",","."));
+  if(!n||!(pr>0)){$("#pNome").focus();return}
+  MENU[$("#pCat").value].itens.push([n,pr]); db.saveMenu(); $("#pNome").value=""; $("#pPreco").value=""; renderMenu(); renderDono();
+  toast(n+" entrou no cardápio.")};
+$("#gerarQR").onclick=()=>{
+  const box=$("#qrs"); box.innerHTML="";
+  const base = location.origin + location.pathname;
+  ["A","O"].forEach(l=>{for(let i=1;i<=5;i++){const id=l+i, d=document.createElement("div"); d.className="qr";
+    d.innerHTML='<span>'+nomeMesa(id)+'</span><div></div><small style="font-family:DM Sans;font-weight:400">Escaneie e peça</small>';
+    box.appendChild(d);
+    if(window.QRCode) new QRCode(d.querySelector("div"),{text:base+"?mesa="+id,width:220,height:220,colorDark:"#2b1d12",colorLight:"#f1e3c4"});
+    else d.querySelector("div").textContent=base+"?mesa="+id; }});
+};
 function confirmaSimples(){return true} // na demo cancela direto, sem caixa de diálogo
 $("#swAbertas").onclick=()=>{const h=iso(hoje); fechadas[h]=!fechadas[h]; store.set("fechadas",fechadas); renderDono(); renderMesas()};
 $("#limpar").onclick=()=>{try{Object.keys(localStorage).filter(k=>k.startsWith("luau:")).forEach(k=>localStorage.removeItem(k))}catch(e){} location.reload()};
@@ -522,7 +644,8 @@ function rr(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);
 
 if("serviceWorker" in navigator){ navigator.serviceWorker.register("sw.js").catch(()=>{}) }
 
-status(); renderDias(); renderMesas(); renderMenu(); atualizaForm();
+status(); renderDias(); renderMesas(); renderMenu(); atualizaForm(); renderMeus();
+if(params.get("mesa")) ir("cardapio");
 })();
 </script>
 </body>
