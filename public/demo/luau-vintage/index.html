@@ -182,6 +182,40 @@ textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid #fffff
 .rota{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .btn.maps{background:#fff;color:#1f1f1f;box-shadow:none}
 .btn.waze{background:#33ccff;color:#062a3a;box-shadow:none}
+/* águas-vivas no fundo */
+.aguas{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.av{position:absolute;bottom:-160px;width:var(--w,70px);opacity:var(--o,.22);filter:drop-shadow(0 0 14px #9fe8e1aa);animation:sobeAV var(--t,38s) linear infinite;animation-delay:var(--d,0s)}
+.av svg{width:100%;height:auto;display:block;animation:balanca 4.5s ease-in-out infinite}
+.av .sino{animation:pulsaSino 2.6s ease-in-out infinite;transform-origin:50% 30%}
+.av .tent{animation:ondula 2.6s ease-in-out infinite;transform-origin:50% 0}
+@keyframes sobeAV{0%{transform:translateY(0)}100%{transform:translateY(calc(-100vh - 320px))}}
+@keyframes balanca{50%{transform:translateX(18px) rotate(4deg)}}
+@keyframes pulsaSino{50%{transform:scaleX(.88) scaleY(1.06)}}
+@keyframes ondula{50%{transform:scaleY(1.12) skewX(4deg)}}
+@media (prefers-reduced-motion:reduce){.av,.av svg,.av .sino,.av .tent{animation:none}.av{bottom:auto;top:30%}}
+.wrap,.demo,.luzes{position:relative;z-index:1}
+/* foto real */
+.fotoReal{position:relative;width:100%;aspect-ratio:640/500;overflow:hidden;border-radius:16px;margin-top:6px}
+.fotoReal .cena{position:absolute;left:0;width:100%;aspect-ratio:640/1136;top:-54.5%}
+.fotoReal img{width:100%;height:100%;display:block}
+.pin{position:absolute;transform:translate(-50%,-100%) scale(var(--s,1));transform-origin:50% 100%;display:flex;flex-direction:column;align-items:center}
+.pin .tg{border-radius:10px;padding:3px 8px 4px;text-align:center;color:#fff;font-weight:700;line-height:1.05;border:2px solid #ffffffd0;box-shadow:0 6px 14px #0008;min-width:54px;font-size:16px}
+.pin .tg small{display:block;font-size:9.5px;font-weight:500;white-space:nowrap}
+.pin::after{content:"";width:2px;height:9px;background:#ffffffd0}
+.pin.r .tg{background:var(--reservada)}.pin.o .tg{background:#6d5d4d}.pin.l .tg{background:#2f8f58}
+.pin.eu{z-index:3}.pin.eu .tg{background:var(--ambar);color:#2b1405;animation:pulaPin 1s ease-in-out infinite}
+@keyframes pulaPin{50%{transform:translateY(-6px)}}
+.verfoto{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:10px;padding:11px;border-radius:12px;border:1px dashed #f2b04a88;color:var(--ambar);font-weight:700;font-size:14px}
+.modo-dono{display:none;position:relative;z-index:2;background:#2BE38A;color:#03281a;font-size:12.5px;font-weight:700;text-align:center;padding:7px}
+.modo-dono button{text-decoration:underline;font-weight:700;margin-left:8px;color:#03281a}
+body.dono .modo-dono{display:block}
+nav button.sodono{display:none} body.dono nav button.sodono{display:flex}
+.pix{background:#fff;border-radius:14px;padding:12px;display:flex;justify-content:center;margin:10px auto;width:220px}
+.pix img,.pix canvas{width:196px!important;height:196px!important}
+.copia{font-family:monospace;font-size:11px;word-break:break-all;background:#140e09;border:1px solid #ffffff1f;border-radius:10px;padding:10px;color:var(--muted);max-height:70px;overflow:auto}
+.tagpg{font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px;margin-left:6px}
+.tagpg.i{background:#33ccff;color:#062a3a}.tagpg.c{background:var(--livre);color:#032614}
+.qr .baixa{margin-top:8px;font-family:"DM Sans";font-size:12px;font-weight:700;background:var(--tinta);color:var(--papel);border-radius:8px;padding:6px 10px}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:26px 0 10px;line-height:1.7}
 footer a{color:var(--muted)}
 .feito{display:inline-flex;align-items:center;gap:6px;margin-top:6px;color:#cfc3b0;text-decoration:none}
@@ -191,6 +225,8 @@ footer a{color:var(--muted)}
 </head>
 <body>
 
+<div class="aguas" aria-hidden="true"><div class="av" style="--w:64px;left:8%;--o:0.2;--t:42s;--d:0s"><svg viewBox="0 0 80 140"><g class="sino"><path d="M8 44 Q40 -6 72 44 Q62 50 40 50 Q18 50 8 44Z" fill="#ffe9c4" fill-opacity=".85"/><path d="M18 40 Q40 10 62 40" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"/></g><g class="tent" fill="none" stroke="#9fe8e1" stroke-width="2.2" stroke-linecap="round" opacity=".9"><path d="M20 50 q-6 22 3 44 q6 16 -2 34"/><path d="M32 51 q5 24 -2 46 q-4 14 3 30"/><path d="M40 51 q-3 26 3 52"/><path d="M48 51 q6 22 0 44 q-3 14 3 28"/><path d="M60 50 q4 20 -3 42 q-5 14 1 30"/></g></svg></div><div class="av" style="--w:90px;left:72%;--o:0.16;--t:55s;--d:-18s"><svg viewBox="0 0 80 140"><g class="sino"><path d="M8 44 Q40 -6 72 44 Q62 50 40 50 Q18 50 8 44Z" fill="#c9f3ee" fill-opacity=".85"/><path d="M18 40 Q40 10 62 40" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"/></g><g class="tent" fill="none" stroke="#9fe8e1" stroke-width="2.2" stroke-linecap="round" opacity=".9"><path d="M20 50 q-6 22 3 44 q6 16 -2 34"/><path d="M32 51 q5 24 -2 46 q-4 14 3 30"/><path d="M40 51 q-3 26 3 52"/><path d="M48 51 q6 22 0 44 q-3 14 3 28"/><path d="M60 50 q4 20 -3 42 q-5 14 1 30"/></g></svg></div><div class="av" style="--w:48px;left:40%;--o:0.14;--t:34s;--d:-9s"><svg viewBox="0 0 80 140"><g class="sino"><path d="M8 44 Q40 -6 72 44 Q62 50 40 50 Q18 50 8 44Z" fill="#ffd9a0" fill-opacity=".85"/><path d="M18 40 Q40 10 62 40" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"/></g><g class="tent" fill="none" stroke="#9fe8e1" stroke-width="2.2" stroke-linecap="round" opacity=".9"><path d="M20 50 q-6 22 3 44 q6 16 -2 34"/><path d="M32 51 q5 24 -2 46 q-4 14 3 30"/><path d="M40 51 q-3 26 3 52"/><path d="M48 51 q6 22 0 44 q-3 14 3 28"/><path d="M60 50 q4 20 -3 42 q-5 14 1 30"/></g></svg></div><div class="av" style="--w:70px;left:88%;--o:0.18;--t:47s;--d:-30s"><svg viewBox="0 0 80 140"><g class="sino"><path d="M8 44 Q40 -6 72 44 Q62 50 40 50 Q18 50 8 44Z" fill="#e9fff9" fill-opacity=".85"/><path d="M18 40 Q40 10 62 40" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"/></g><g class="tent" fill="none" stroke="#9fe8e1" stroke-width="2.2" stroke-linecap="round" opacity=".9"><path d="M20 50 q-6 22 3 44 q6 16 -2 34"/><path d="M32 51 q5 24 -2 46 q-4 14 3 30"/><path d="M40 51 q-3 26 3 52"/><path d="M48 51 q6 22 0 44 q-3 14 3 28"/><path d="M60 50 q4 20 -3 42 q-5 14 1 30"/></g></svg></div><div class="av" style="--w:40px;left:22%;--o:0.12;--t:38s;--d:-24s"><svg viewBox="0 0 80 140"><g class="sino"><path d="M8 44 Q40 -6 72 44 Q62 50 40 50 Q18 50 8 44Z" fill="#c9f3ee" fill-opacity=".85"/><path d="M18 40 Q40 10 62 40" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"/></g><g class="tent" fill="none" stroke="#9fe8e1" stroke-width="2.2" stroke-linecap="round" opacity=".9"><path d="M20 50 q-6 22 3 44 q6 16 -2 34"/><path d="M32 51 q5 24 -2 46 q-4 14 3 30"/><path d="M40 51 q-3 26 3 52"/><path d="M48 51 q6 22 0 44 q-3 14 3 28"/><path d="M60 50 q4 20 -3 42 q-5 14 1 30"/></g></svg></div></div>
+<div class="modo-dono">Você está no modo dono<button id="irPainel">Abrir painel</button><button id="sairDono">Sair</button></div>
 <div class="demo">Protótipo de demonstração feito pela <b>Rendelab</b> · versão ao vivo</div>
 
 <div class="luzes" aria-hidden="true">
@@ -241,6 +277,7 @@ footer a{color:var(--muted)}
       </div>
       <div class="orla">Calçadão da orla</div>
     </div>
+    <button class="verfoto" id="verFoto">📷 Ver as mesas na foto real</button>
     <div class="legenda">
       <span style="--c:var(--reservada)">Mesa para reserva</span>
       <span style="--c:#7b6a58">Já reservada</span>
@@ -303,6 +340,11 @@ footer a{color:var(--muted)}
       <b>Pedidos da noite<span class="badge" id="bNovos">0</span></b>
       <div id="donoPedidos"></div>
     </div>
+    <div class="card">
+      <b>Pedidos antecipados das reservas</b>
+      <p class="aviso">Comida que o cliente já escolheu junto com a reserva. Dá pra separar antes.</p>
+      <div id="donoAntecipados"></div>
+    </div>
     <div class="kpis">
       <div class="kpi"><b id="kRes">0</b><span>reservas hoje</span></div>
       <div class="kpi"><b id="kPes">0</b><span>pessoas</span></div>
@@ -358,6 +400,7 @@ footer a{color:var(--muted)}
     <button class="on" data-t="mesas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="9" width="16" height="4" rx="1"/><path d="M6 13v6M18 13v6M9 9V5h6v4"/></svg>Reservar</button>
     <button data-t="cardapio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 20 19 4"/><circle cx="9" cy="16" r="1.6"/><circle cx="12" cy="12.5" r="1.6"/><circle cx="15" cy="9" r="1.6"/></svg>Cardápio</button>
     <button data-t="info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Como chegar</button>
+    <button class="sodono" data-t="dono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 14v2M12 10v6M16 8v8"/></svg>Painel</button>
   </div>
 </nav>
 
@@ -390,7 +433,7 @@ const MS = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","d
 const MESES = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
 const DIAS = ["domingo","segunda-feira","terça-feira","quarta-feira","quinta-feira","sexta-feira","sábado"];
 const ORDEM_CAT = ["Espetinhos","Caldinhos","Bebidas"];
-const ST = ["Recebido","Na brasa","A caminho","Entregue"];
+const ST = ["Recebido","Em produção","A caminho","Entregue"];
 const abreNoDia = d => [0,3,4,5,6].includes(d.getDay());
 const hoje = new Date();
 const HOJE = iso(hoje);
@@ -402,7 +445,10 @@ let pedido = {};          // carrinho: { idItem: qtd }
 let mesaSel = null;
 let meus = store.get("meus", []);   // ids dos pedidos deste aparelho
 let meusPed = [];
-let pin = null, admin = {reservas:[], pedidos:[]};
+let pin = null, admin = {reservas:[], pedidos:[], antecipados:[]};
+try{ pin = sessionStorage.getItem("luau:pin") }catch(e){}
+let modoReserva = null;   // {dia, mesa} quando o cliente escolhe a comida junto com a reserva
+let PIX = null;
 const params = new URLSearchParams(location.search);
 let mesaQR = params.get("mesa");
 if(mesaQR && /^[AO][1-5]$/.test(mesaQR)) store.set("mesaQR", mesaQR); else mesaQR = store.get("mesaQR", null);
@@ -477,14 +523,57 @@ $("#reservar").onclick=async()=>{
   const d = new Date(dia+"T12:00:00");
   const quando = DIAS[d.getDay()]+", "+d.getDate()+" de "+MESES[d.getMonth()];
   const mesaTxt = String(mesaSel).padStart(2,"0");
-  const msg = encodeURIComponent("Olá, Luau Vintage! Fiz uma reserva pelo app:\n\n🪑 Mesa "+mesaTxt+"\n📅 "+quando+"\n⏰ "+dados.hora+"\n👥 "+dados.pessoas+" pessoas\n🙋 "+dados.nome);
+  const reservada = {dia, mesa:mesaSel, quando, hora:dados.hora};
   abrirModal('<div class="centro"><div class="ok">✓</div><h2 style="margin-top:0">Mesa '+mesaTxt+' reservada!</h2><p class="sub">'+quando+', chegada às '+dados.hora+' · '+dados.pessoas+' pessoas</p></div>'+
-    '<p class="aviso centro">Sua reserva já aparece no painel do Luau. Se quiser, avise também pelo WhatsApp.</p>'+
-    '<a class="btn zap" target="_blank" rel="noopener" href="https://wa.me/'+ZAP+'?text='+msg+'">Avisar no WhatsApp</a>'+
-    '<button class="btn sec" data-fecha>Ver cardápio enquanto isso</button>');
-  $("#folha [data-fecha]").onclick=()=>{fecharModal();ir("cardapio")};
+    '<p class="aviso centro">Sua reserva já está no painel do Luau. Quer deixar a comida escolhida? Ela fica separada pra quando você chegar.</p>'+
+    '<button class="btn" data-ant>🍢 Escolher a comida agora</button>'+
+    '<button class="btn sec" data-foto>📷 Ver minha mesa na foto</button>'+
+    '<button class="btn sec" data-fecha>Agora não</button>');
+  $("#folha [data-ant]").onclick=()=>{modoReserva=reservada; fecharModal(); ir("cardapio"); renderMeus()};
+  $("#folha [data-foto]").onclick=()=>verFoto(reservada.mesa, true);
+  $("#folha [data-fecha]").onclick=fecharModal;
   mesaSel=null; $("#nome").value=""; $("#fone").value=""; atualizaForm(); carregaOcup();
 };
+
+/* ---------- FOTO REAL ---------- */
+const POS = {A:[[14,52,1],[33,45.5,.9],[29,39,.8],[28,34,.7],[36,29.5,.6]], O:[[87,54,1],[75,47,.9],[74,40.5,.8],[79,36,.7],[70,32,.6]]};
+function verFoto(destaque, reservadaAgora){
+  const o = ocup[dia] || {mesas:{},fechado:false};
+  let pins = "";
+  ["A","O"].forEach(l=>POS[l].forEach(([x,y,sc],i)=>{
+    const n=i+1, m=o.mesas[n]||{};
+    let cls = l==="O" ? "l" : (m.nome||m.bloqueada||o.fechado) ? "o" : "r";
+    let txt = l==="O" ? "Chegou, sentou" : m.nome ? m.nome : (m.bloqueada||o.fechado) ? "Ocupada" : "Livre";
+    if(l==="A" && destaque===n){ cls="eu"; txt = reservadaAgora ? "Sua mesa" : "Escolhida" }
+    pins += '<div class="pin '+cls+'" style="left:'+x+'%;top:'+y+'%;--s:'+sc+'"><span class="tg">'+String(n).padStart(2,"0")+'<small>'+txt+'</small></span></div>';
+  }));
+  abrirModal('<h2 style="margin-top:0">'+(destaque?"Mesa "+String(destaque).padStart(2,"0")+" na foto":"As mesas na foto real")+'</h2><p class="sub">À esquerda, a fileira pé na areia (reservas). À direita, a fileira da orla.</p>'+
+    '<div class="fotoReal"><div class="cena"><img src="mesas.jpg" alt="Mesas do Luau na areia da Orla do Janga">'+pins+'</div></div>'+
+    '<button class="btn sec" data-fecha>Fechar</button>');
+  $("#folha [data-fecha]").onclick=fecharModal;
+}
+$("#verFoto").onclick=()=>verFoto(mesaSel);
+
+/* ---------- PIX ---------- */
+function crc16(t){let c=0xFFFF;for(let i=0;i<t.length;i++){c^=t.charCodeAt(i)<<8;for(let j=0;j<8;j++)c=(c&0x8000)?((c<<1)^0x1021):(c<<1);c&=0xFFFF}return c.toString(16).toUpperCase().padStart(4,"0")}
+const emv=(id,v)=>id+String(v.length).padStart(2,"0")+v;
+const semAcento = t => t.normalize("NFD").replace(/[̀-ͯ]/g,"").toUpperCase();
+function pixPayload(valor, txid){
+  const base = emv("00","01")+emv("26",emv("00","br.gov.bcb.pix")+emv("01",PIX.pix_chave))+emv("52","0000")+emv("53","986")+emv("54",Number(valor).toFixed(2))+
+    emv("58","BR")+emv("59",semAcento(PIX.pix_nome).slice(0,25))+emv("60",semAcento(PIX.pix_cidade).slice(0,15))+emv("62",emv("05",(txid||"***").replace(/[^A-Z0-9]/gi,"").slice(0,25)||"***"))+"6304";
+  return base+crc16(base);
+}
+async function pagarPix(p){
+  if(!PIX){ try{ PIX = await rpc("luau_pix") }catch(e){ toast("Pix indisponível agora."); return } }
+  const code = pixPayload(p.total, "LUAU"+p.codigo);
+  abrirModal('<h2 style="margin-top:0">Pagar com Pix</h2><p class="sub">Pedido #'+p.codigo+' · <b style="color:var(--ambar)">'+fmt(p.total)+'</b></p>'+
+    '<div class="pix" id="pixQR"></div><label>Pix copia e cola</label><div class="copia" id="pixCod">'+code+'</div>'+
+    '<button class="btn sec" data-copiar>Copiar código</button><button class="btn" data-paguei>Já paguei</button>'+
+    '<p class="aviso centro">⚠️ Demonstração: a chave Pix é de teste. Na versão do Luau entra a chave dele.</p>');
+  if(window.QRCode) new QRCode($("#pixQR"),{text:code,width:392,height:392,correctLevel:QRCode.CorrectLevel.M}); else $("#pixQR").textContent="QR indisponível";
+  $("#folha [data-copiar]").onclick=async(e)=>{try{await navigator.clipboard.writeText(code); e.target.textContent="Copiado ✓"}catch(er){const r=document.createRange();r.selectNode($("#pixCod"));getSelection().removeAllRanges();getSelection().addRange(r)}};
+  $("#folha [data-paguei]").onclick=async()=>{ await rpc("luau_informar_pix",{p_id:p.id}).catch(()=>{}); fecharModal(); toast("Obrigado! O Luau confirma o Pix no painel."); carregaMeus() };
+}
 
 /* ---------- CARDÁPIO E PEDIDOS ---------- */
 async function carregaMenu(){
@@ -527,23 +616,30 @@ $("#cVer").onclick=()=>{
   const tot = totalCarrinho();
   let opts = ""; ["A","O"].forEach(l=>{for(let i=1;i<=5;i++) opts += '<option value="'+l+i+'">'+nomeMesa(l+i)+'</option>'});
   abrirModal('<h2 style="margin-top:0">Seu pedido</h2>'+linhas+'<div class="toggle" style="border:0;font-size:18px"><span>Total</span><b style="color:var(--ambar)">'+fmt(tot)+'</b></div>'+
-    (mesaQR ? '<div class="chipmesa">📍 '+nomeMesa(mesaQR)+'</div>' : '<label for="mesaPed">Em qual mesa você está?</label><select id="mesaPed">'+opts+'</select>')+
+    (modoReserva ? '<div class="chipmesa" style="background:var(--brasa)">📅 Para a reserva: Mesa '+String(modoReserva.mesa).padStart(2,"0")+' · '+modoReserva.quando+'</div>'
+      : mesaQR ? '<div class="chipmesa">📍 '+nomeMesa(mesaQR)+'</div>' : '<label for="mesaPed">Em qual mesa você está?</label><select id="mesaPed">'+opts+'</select>')+
     '<label for="obs">Observação (opcional)</label><textarea id="obs" rows="2" maxlength="200" placeholder="Ex.: carne bem passada, sem cebola"></textarea>'+
-    '<button class="btn" data-fin>Finalizar pedido</button><button class="btn sec" data-limpa>Limpar</button>'+
+    '<button class="btn" data-fin>'+(modoReserva?"Deixar pedido reservado":"Finalizar pedido")+'</button><button class="btn sec" data-limpa>Limpar</button>'+
     '<p class="aviso centro">Você paga no final, direto com o Luau.</p>');
   $("#folha [data-limpa]").onclick=()=>{pedido={};renderMenu();renderComanda();fecharModal()};
   $("#folha [data-fin]").onclick=async(ev)=>{
     ev.target.disabled=true; ev.target.textContent="Enviando...";
-    const mesa = mesaQR || $("#mesaPed").value;
+    const mesa = modoReserva ? "A"+modoReserva.mesa : (mesaQR || $("#mesaPed").value);
+    const ant = modoReserva;
     const id = (crypto.randomUUID ? crypto.randomUUID() : ([1e7]+-1e3+-4e3+-8e3+-1e11).replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16)));
     const codigo = id.slice(0,4).toUpperCase();
     const itens = Object.entries(pedido).map(([iid,q])=>{const it=itemPorId(iid);return {nome:it.nome,qtd:q,preco:Number(it.preco)}});
     try{
-      await api("luau_pedidos",{id,codigo,mesa,itens,total:tot,obs:$("#obs").value.trim()||null},{"Prefer":"return=minimal"});
+      await api("luau_pedidos",Object.assign({id,codigo,mesa,itens,total:tot,obs:$("#obs").value.trim()||null}, ant?{antecipado:true,dia:ant.dia}:{}),{"Prefer":"return=minimal"});
     }catch(e){ ev.target.disabled=false; ev.target.textContent="Finalizar pedido"; toast("Não deu pra enviar o pedido. Tente de novo."); return }
     meus.unshift(id); meus=meus.slice(0,10); store.set("meus",meus);
     pedido={}; renderMenu(); renderComanda(); carregaMeus();
-    abrirModal('<div class="centro"><div class="ok">✓</div><h2 style="margin-top:0">Pedido enviado!</h2><p class="sub">Pedido #'+codigo+' · '+nomeMesa(mesa)+'</p></div><p class="aviso centro">Já chegou no painel do Luau. Acompanhe o status aqui na tela do cardápio.</p><button class="btn" data-fecha>Acompanhar pedido</button>');
+    modoReserva = null;
+    const novo = {id, codigo, total:tot};
+    abrirModal('<div class="centro"><div class="ok">✓</div><h2 style="margin-top:0">'+(ant?"Comida reservada!":"Pedido enviado!")+'</h2><p class="sub">Pedido #'+codigo+' · '+(ant?"Mesa "+String(ant.mesa).padStart(2,"0")+" · "+ant.quando:nomeMesa(mesa))+'</p></div>'+
+      '<p class="aviso centro">'+(ant?"O Luau já sabe o que separar para você.":"Já chegou no painel do Luau. Acompanhe o status aqui no cardápio.")+'</p>'+
+      '<button class="btn" data-pix>💠 Pagar agora com Pix</button><button class="btn sec" data-fecha>Pagar no final</button>');
+    $("#folha [data-pix]").onclick=()=>pagarPix(novo);
     $("#folha [data-fecha]").onclick=()=>{fecharModal();window.scrollTo({top:0,behavior:"smooth"})};
   };
 };
@@ -554,13 +650,19 @@ async function carregaMeus(){
   renderMeus();
 }
 function renderMeus(){
-  $("#chipMesa").innerHTML = mesaQR ? '<div class="chipmesa">📍 Você está na '+nomeMesa(mesaQR)+'</div>' : "";
-  const lista = meusPed.filter(p=>p.st<3 && Date.now()-new Date(p.created_at)<12*36e5);
-  $("#meusPedidos").innerHTML = lista.map(p=>'<div class="ped"><div class="top"><b>Seu pedido #'+p.codigo+'</b><span class="st s'+p.st+'">'+ST[p.st]+'</span></div>'+itensHTML(p)+passos(p.st)+'</div>').join("") + (lista.length?'<div style="height:14px"></div>':'');
+  $("#chipMesa").innerHTML = modoReserva ? '<div class="chipmesa" style="background:var(--brasa)">📅 Escolhendo a comida da reserva: Mesa '+String(modoReserva.mesa).padStart(2,"0")+' · '+modoReserva.quando+' <button id="cancAnt" style="color:#fff;text-decoration:underline;margin-left:6px">cancelar</button></div>'
+    : mesaQR ? '<div class="chipmesa">📍 Você está na '+nomeMesa(mesaQR)+'</div>' : "";
+  const ca=$("#cancAnt"); if(ca) ca.onclick=()=>{modoReserva=null; renderMeus()};
+  const lista = meusPed.filter(p=>p.st<3 && (p.antecipado ? p.dia>=HOJE : Date.now()-new Date(p.created_at)<12*36e5));
+  $("#meusPedidos").innerHTML = lista.map(p=>'<div class="ped"><div class="top"><b>'+(p.antecipado?"Reserva "+p.dia.slice(8,10)+"/"+p.dia.slice(5,7)+" · #":"Seu pedido #")+p.codigo+'</b><span class="st s'+p.st+'">'+(p.antecipado&&p.st===0?"Reservado":ST[p.st])+'</span></div>'+itensHTML(p)+
+    (p.pago==="nao" ? '<button class="mini" data-pagar="'+p.id+'">💠 Pagar com Pix · '+fmt(p.total)+'</button>' : p.pago==="informado" ? '<span class="tagpg i" style="margin-left:0">Pix enviado, aguardando o Luau</span>' : '<span class="tagpg c" style="margin-left:0">Pago ✓</span>')+
+    (p.antecipado?'':passos(p.st))+'</div>').join("") + (lista.length?'<div style="height:14px"></div>':'');
+  document.querySelectorAll("[data-pagar]").forEach(b=>b.onclick=()=>pagarPix(meusPed.find(x=>x.id===b.dataset.pagar)));
 }
 
 /* ---------- NAVEGAÇÃO E MODAL ---------- */
 function ir(t){
+  if(t==="dono" && !pin){ abrirLogin(); return }
   document.querySelectorAll(".tela").forEach(x=>x.classList.toggle("on",x.id==="t-"+t));
   document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
   renderComanda(); window.scrollTo({top:0,behavior:"smooth"});
@@ -572,19 +674,25 @@ $("#modal").onclick=e=>{if(e.target.id==="modal")fecharModal()};
 function toast(t){abrirModal('<p class="centro" style="font-size:16px">'+t+'</p><button class="btn sec" data-fecha>Ok</button>');$("#folha [data-fecha]").onclick=fecharModal}
 
 /* ---------- PAINEL DO DONO ---------- */
-$("#abrirDono").onclick=e=>{e.preventDefault();
+function abrirLogin(){
   abrirModal('<h2 style="margin-top:0">Área do dono</h2><p class="sub">Digite o PIN. Na demonstração é 1234.</p><input id="pin" type="password" inputmode="numeric" maxlength="8" placeholder="••••"><button class="btn" id="entrar">Entrar</button>');
   $("#pin").focus();
-  $("#entrar").onclick=async()=>{
+  const entrar = async()=>{
     const p=$("#pin").value;
-    try{ admin = await rpc("luau_admin_dados",{p_pin:p,p_dia:HOJE}); pin=p; fecharModal(); ir("dono"); renderDono(); carregaOcupHoje(); }
+    try{ admin = await rpc("luau_admin_dados",{p_pin:p,p_dia:HOJE}); entrarDono(p); fecharModal(); ir("dono"); }
     catch(e){ $("#pin").value=""; $("#pin").placeholder="PIN errado" }
   };
-};
+  $("#entrar").onclick=entrar; $("#pin").onkeydown=e=>{if(e.key==="Enter")entrar()};
+}
+function entrarDono(p){ pin=p; try{sessionStorage.setItem("luau:pin",p)}catch(e){} document.body.classList.add("dono"); renderDono(); carregaOcupHoje() }
+function sairDono(){ pin=null; try{sessionStorage.removeItem("luau:pin")}catch(e){} document.body.classList.remove("dono"); ir("mesas") }
+$("#abrirDono").onclick=e=>{e.preventDefault(); pin ? ir("dono") : abrirLogin()};
+$("#irPainel").onclick=()=>ir("dono");
+$("#sairDono").onclick=sairDono;
 async function carregaAdmin(){
   if(!pin) return;
   const antes = admin.pedidos.filter(p=>p.st===0).length;
-  try{ admin = await rpc("luau_admin_dados",{p_pin:pin,p_dia:HOJE}) }catch(e){ return }
+  try{ admin = await rpc("luau_admin_dados",{p_pin:pin,p_dia:HOJE}) }catch(e){ if(String(e.message).includes("PIN")) sairDono(); return }
   const agora = admin.pedidos.filter(p=>p.st===0).length;
   if(agora>antes){ try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){} }
   renderDono();
@@ -601,7 +709,10 @@ function renderDono(){
   const ativos = (admin.pedidos||[]).filter(p=>p.st<3), novos = ativos.filter(p=>p.st===0).length;
   $("#bNovos").textContent = novos;
   $("#donoPedidos").innerHTML = ativos.length ? ativos.map(p=>'<div class="ped'+(p.st===0?' novo':'')+'"><div class="top"><b>'+nomeMesa(p.mesa)+'</b><span class="st s'+p.st+'">'+ST[p.st]+'</span></div><p class="aviso" style="margin:2px 0 0">#'+p.codigo+' · '+new Date(p.created_at).toTimeString().slice(0,5)+' · '+fmt(p.total)+'</p>'+itensHTML(p)+
-    '<div class="top"><button class="mini" data-av="'+p.id+'" data-st="'+p.st+'">'+(p.st===0?"Começar na brasa":p.st===1?"Saiu para a mesa":"Marcar entregue")+'</button></div></div>').join("") : '<p class="aviso">Nenhum pedido aberto. Quando um cliente finalizar, ele aparece aqui na hora.</p>';
+    '<div class="top"><button class="mini" data-av="'+p.id+'" data-st="'+p.st+'">'+(p.st===0?"✔ Aceitar e produzir":p.st===1?"Saiu para a mesa":"Marcar entregue")+'</button>'+tagPago(p)+'</div></div>').join("") : '<p class="aviso">Nenhum pedido aberto. Quando um cliente finalizar, ele aparece aqui na hora.</p>';
+  const ant = admin.antecipados||[];
+  $("#donoAntecipados").innerHTML = ant.length ? ant.map(p=>'<div class="ped"><div class="top"><b>'+(p.dia===HOJE?"Hoje":p.dia.slice(8,10)+"/"+p.dia.slice(5,7))+' · Mesa '+p.mesa.slice(1).padStart(2,"0")+'</b>'+tagPago(p)+'</div><p class="aviso" style="margin:2px 0 0">#'+p.codigo+' · '+fmt(p.total)+'</p>'+itensHTML(p)+'</div>').join("") : '<p class="aviso">Nenhum pedido antecipado nos próximos dias.</p>';
+  document.querySelectorAll("[data-conf]").forEach(b=>b.onclick=async()=>{b.disabled=true; await rpc("luau_admin_pago",{p_pin:pin,p_id:b.dataset.conf}).catch(()=>{}); carregaAdmin()});
   document.querySelectorAll("[data-av]").forEach(b=>b.onclick=async()=>{b.disabled=true; await rpc("luau_admin_status",{p_pin:pin,p_id:b.dataset.av,p_st:+b.dataset.st+1}).catch(()=>{}); carregaAdmin()});
   // mesas
   const g=$("#donoMesas"); g.innerHTML="";
@@ -613,6 +724,7 @@ function renderDono(){
   $("#listaRes").innerHTML = r.length ? r.map(x=>"Mesa "+String(x.mesa).padStart(2,"0")+" · "+x.nome+" · "+x.pessoas+" pessoas · "+x.hora+' · <a style="color:var(--ambar)" href="https://wa.me/55'+x.fone.replace(/\D/g,"")+'" target="_blank" rel="noopener">'+x.fone+'</a>').join("<br>") : "Nenhuma reserva para hoje ainda.";
   renderProdutos();
 }
+function tagPago(p){ return p.pago==="confirmado" ? '<span class="tagpg c">Pago ✓</span>' : p.pago==="informado" ? '<button class="mini" style="background:#33ccff;color:#062a3a" data-conf="'+p.id+'">Pix informado · confirmar</button>' : '<span class="tagpg" style="background:#ffffff14;color:var(--muted)">Paga no final</span>' }
 function confirmaCancel(){ return true } // na demo cancela direto, sem caixa de diálogo do navegador
 $("#swAbertas").onclick=async()=>{ await rpc("luau_admin_fechar_dia",{p_pin:pin,p_dia:HOJE}).catch(()=>{}); carregaOcupHoje() };
 function renderProdutos(){
@@ -636,15 +748,37 @@ $("#pAdd").onclick=async()=>{const n=$("#pNome").value.trim(), pr=parseFloat($("
   try{ await rpc("luau_admin_menu",{p_pin:pin,p_acao:"add",p_cat:$("#pCat").value,p_nome:n,p_preco:pr}) }catch(e){ toast("Não deu pra salvar."); return }
   $("#pNome").value=""; $("#pPreco").value=""; await carregaMenu(); toast(n+" entrou no cardápio.")};
 $("#gerarQR").onclick=()=>{
-  const box=$("#qrs"); box.innerHTML="";
+  const box=$("#qrs");
+  if(box.childElementCount){ box.innerHTML=""; $("#gerarQR").textContent="Mostrar QR codes"; return }
+  $("#gerarQR").textContent="Esconder QR codes";
   const base = location.origin + location.pathname;
   ["A","O"].forEach(l=>{for(let i=1;i<=5;i++){const id=l+i, d=document.createElement("div"); d.className="qr";
-    d.innerHTML='<span>'+nomeMesa(id)+'</span><div></div><small style="font-family:DM Sans;font-weight:400">Escaneie e peça</small>';
+    d.innerHTML='<span>'+nomeMesa(id)+'</span><div></div><small style="font-family:DM Sans;font-weight:400">Escaneie e peça</small><br><button class="baixa">⬇ Baixar para imprimir</button>';
     box.appendChild(d);
-    if(window.QRCode) new QRCode(d.querySelector("div"),{text:base+"?mesa="+id,width:220,height:220,colorDark:"#2b1d12",colorLight:"#f1e3c4"});
-    else d.querySelector("div").textContent=base+"?mesa="+id; }});
+    if(window.QRCode) new QRCode(d.querySelector("div"),{text:base+"?mesa="+id,width:440,height:440,colorDark:"#2b1d12",colorLight:"#f1e3c4"});
+    else d.querySelector("div").textContent=base+"?mesa="+id;
+    d.querySelector(".baixa").onclick=()=>baixarQR(d, id);
+  }});
 };
-$("#limpar").onclick=()=>{ pin=null; ir("mesas") };
+async function baixarQR(d, id){
+  try{await document.fonts.load('80px "Pirata One"');await document.fonts.load('700 40px "DM Sans"')}catch(e){}
+  const qc = d.querySelector("canvas"); if(!qc) return;
+  const c=document.createElement("canvas"); c.width=1000; c.height=1400; const x=c.getContext("2d");
+  x.fillStyle="#120d0a"; x.fillRect(0,0,1000,1400);
+  x.fillStyle="#f1e3c4"; rr(x,50,50,900,1300,40); x.fill();
+  x.strokeStyle="#2b1d12"; x.lineWidth=4; rr(x,80,80,840,1240,28); x.stroke();
+  x.textAlign="center"; x.fillStyle="#2b1d12"; x.font='110px "Pirata One"'; x.fillText("Luau Vintage",500,230);
+  x.font='700 34px "DM Sans"'; x.fillStyle="#7a5a36"; x.fillText("ESPETARIA",500,285);
+  x.fillStyle="#e2662b"; rr(x,300,330,400,90,45); x.fill();
+  x.fillStyle="#fff"; x.font='700 52px "DM Sans"'; x.fillText("MESA "+id.slice(1).padStart(2,"0"),500,393);
+  x.fillStyle="#2b1d12"; x.font='500 30px "DM Sans"'; x.fillText(id[0]==="A"?"pé na areia":"orla",500,470);
+  x.drawImage(qc,250,510,500,500);
+  x.font='700 44px "DM Sans"'; x.fillText("Escaneie e peça",500,1100);
+  x.font='400 30px "DM Sans"'; x.fillStyle="#6b5236"; x.fillText("pelo celular, sem esperar o garçom",500,1150);
+  x.font='400 24px "DM Sans"'; x.fillText("@luauvintageespetaria",500,1270);
+  const a=document.createElement("a"); a.href=c.toDataURL("image/png"); a.download="luau-qr-mesa-"+id+".png"; document.body.appendChild(a); a.click(); a.remove();
+}
+$("#limpar").onclick=sairDono;
 
 // arte do dia (1080x1350)
 $("#gerarArte").onclick=async()=>{
@@ -681,6 +815,8 @@ setInterval(()=>{ if(!document.hidden) carregaMenu() }, 30000);
 if("serviceWorker" in navigator){ navigator.serviceWorker.register("sw.js").catch(()=>{}) }
 status(); renderDias(); renderMesas(); renderMenu(); atualizaForm(); renderMeus();
 carregaOcup(); carregaMenu(); carregaMeus();
+if(pin){ rpc("luau_admin_dados",{p_pin:pin,p_dia:HOJE}).then(d=>{admin=d; entrarDono(pin)}).catch(()=>sairDono()) }
+if(location.hash==="#dono") pin ? ir("dono") : abrirLogin();
 if(params.get("mesa")) ir("cardapio");
 })();
 </script>
