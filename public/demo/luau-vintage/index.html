@@ -343,7 +343,7 @@ footer a{color:var(--muted)}
     </div>
     <div class="card">
       <div class="toggle" style="padding-top:0"><span>Aceitar reservas hoje</span><button class="sw on" id="swAbertas" aria-label="Aceitar reservas"></button></div>
-      <label style="margin-top:12px">Toque numa mesa para liberar ou bloquear</label>
+      <label style="margin-top:12px">Toque numa mesa livre para bloquear. Numa reservada, para cancelar a reserva</label>
       <div class="dono-grid" id="donoMesas"></div>
       <div id="listaRes" class="aviso" style="margin-top:14px"></div>
     </div>
@@ -530,6 +530,12 @@ $("#reservar").onclick=async()=>{
 
 
 /* ---------- CANCELAR RESERVA ---------- */
+function confirmar(titulo, texto, rotulo, fn){
+  abrirModal('<h2 style="margin-top:0">'+titulo+'</h2><p class="sub">'+texto+'</p>'+
+    '<button class="btn" id="cfSim" style="background:#ff6b5a;color:#2b0a05">'+rotulo+'</button><button class="btn sec" data-fecha>Não, manter</button>');
+  $("#folha [data-fecha]").onclick=fecharModal;
+  $("#cfSim").onclick=()=>{ fecharModal(); fn() };
+}
 let minhasRes = store.get("res", []);   // [{dia,mesa,token}] reservas feitas neste aparelho
 const dataCurta = d => { const x=new Date(d+"T12:00:00"); return DS[x.getDay()]+", "+x.getDate()+"/"+(x.getMonth()+1) };
 async function renderMinhasRes(){
@@ -544,9 +550,8 @@ async function renderMinhasRes(){
     '<div class="ped"><div class="top"><b>Mesa '+String(x.mesa).padStart(2,"0")+' · '+dataCurta(x.dia)+'</b><button class="mini" style="background:#ffffff14;color:var(--txt)" data-canc="'+x.dia+'|'+x.mesa+'">Cancelar</button></div>'+
     '<p class="aviso" style="margin:2px 0 0">'+x.hora+' · '+x.pessoas+' pessoas</p></div>').join("")+'</div>' : "";
   box.querySelectorAll("[data-canc]").forEach(b=>b.onclick=()=>{
-    if(!b.dataset.sure){ b.dataset.sure=1; b.textContent="Confirmar cancelamento"; b.style.background="#ff6b5a"; b.style.color="#2b0a05"; setTimeout(()=>{ if(b.isConnected){delete b.dataset.sure; b.textContent="Cancelar"; b.style.background="#ffffff14"; b.style.color="var(--txt)"} },4000); return }
     const [d,m]=b.dataset.canc.split("|"); const r=minhasRes.find(y=>y.dia===d&&String(y.mesa)===m);
-    b.disabled=true; cancelarReserva(d,+m,r&&r.token,null);
+    confirmar("Cancelar sua reserva?", "Mesa "+m.padStart(2,"0")+" · "+dataCurta(d)+". A mesa volta a ficar livre pra outra pessoa.", "Sim, cancelar", ()=>cancelarReserva(d,+m,r&&r.token,null));
   });
 }
 async function cancelarReserva(d,m,token,fone){
@@ -751,24 +756,27 @@ function renderDono(){
   for(let n=5;n>=1;n--){const m=o.mesas[n]||{}, b=document.createElement("button");
     b.className="mesa "+(m.nome||m.bloqueada?"ocup":"res");
     b.innerHTML="<b>"+String(n).padStart(2,"0")+"</b><i>"+(m.nome?m.nome:m.bloqueada?"Bloqueada":"Livre")+"</i>";
-    b.onclick=async()=>{ if(m.nome && !confirmaCancel(m.nome)) return; await rpc("luau_admin_mesa",{p_pin:pin,p_dia:HOJE,p_mesa:n}).catch(()=>{}); await carregaAdmin(); carregaOcupHoje() };
+    b.onclick=async()=>{ if(m.nome){ donoCancelar(HOJE,n,r.find(y=>y.mesa===n)||{nome:m.nome}); return } await rpc("luau_admin_mesa",{p_pin:pin,p_dia:HOJE,p_mesa:n}).catch(()=>{}); await carregaAdmin(); carregaOcupHoje() };
     g.appendChild(b)}
   const linhaRes = (x,mostraDia) => '<div class="ped"><div class="top"><b>'+(mostraDia?dataCurta(x.dia)+' · ':'')+'Mesa '+String(x.mesa).padStart(2,"0")+' · '+x.nome+'</b><button class="mini" style="background:#ffffff14;color:var(--txt)" data-rc="'+x.dia+'|'+x.mesa+'">Cancelar</button></div>'+
     '<p class="aviso" style="margin:2px 0 0">'+x.pessoas+' pessoas · '+x.hora+' · <a style="color:var(--ambar)" href="https://wa.me/55'+x.fone.replace(/\D/g,"")+'" target="_blank" rel="noopener">'+x.fone+'</a></p></div>';
   const prox = admin.proximas||[];
   $("#listaRes").innerHTML = '<b style="color:var(--txt)">Reservas de hoje</b>'+(r.length ? r.map(x=>linhaRes(x,false)).join("") : '<p class="aviso">Nenhuma reserva para hoje ainda.</p>')+
     '<b style="color:var(--txt);display:block;margin-top:14px">Próximos dias</b>'+(prox.length ? prox.map(x=>linhaRes(x,true)).join("") : '<p class="aviso">Nenhuma reserva nos próximos dias.</p>');
-  document.querySelectorAll("[data-rc]").forEach(b=>b.onclick=async()=>{
-    if(!b.dataset.sure){ b.dataset.sure=1; b.textContent="Confirmar cancelamento"; b.style.background="#ff6b5a"; b.style.color="#2b0a05"; setTimeout(()=>{ if(b.isConnected){delete b.dataset.sure; b.textContent="Cancelar"; b.style.background="#ffffff14"; b.style.color="var(--txt)"} },4000); return }
-    b.disabled=true; const [d,m]=b.dataset.rc.split("|");
-    let res; try{ res = await rpc("luau_admin_cancelar_reserva",{p_pin:pin,p_dia:d,p_mesa:+m}) }catch(e){ toast("Não deu pra cancelar agora."); return }
-    if(res&&res.pedido_pago) toast("Reserva cancelada. O cliente já tinha pago a comida por Pix: ela continua em Pedidos antecipados pra você combinar o estorno.");
-    await carregaAdmin(); carregaOcupHoje();
+  document.querySelectorAll("[data-rc]").forEach(b=>b.onclick=()=>{
+    const [d,m]=b.dataset.rc.split("|"); const x=[...r,...prox].find(y=>y.dia===d&&String(y.mesa)===m)||{};
+    donoCancelar(d,+m,x);
   });
   renderProdutos();
 }
+function donoCancelar(d,m,x){
+  confirmar("Cancelar a reserva de "+(x.nome||"cliente")+"?", "Mesa "+String(m).padStart(2,"0")+" · "+dataCurta(d)+(x.hora?" · "+x.hora:"")+(x.pessoas?" · "+x.pessoas+" pessoas":"")+". A mesa volta a ficar livre no app.", "Sim, cancelar reserva", async()=>{
+    let res; try{ res = await rpc("luau_admin_cancelar_reserva",{p_pin:pin,p_dia:d,p_mesa:m}) }catch(e){ toast("Não deu pra cancelar agora."); return }
+    toast(res&&res.pedido_pago ? "Reserva cancelada. O cliente já tinha pago a comida por Pix: ela continua em Pedidos antecipados pra você combinar o estorno." : "Reserva de "+(x.nome||"cliente")+" cancelada.");
+    await carregaAdmin(); carregaOcupHoje();
+  });
+}
 function tagPago(p){ return p.pago==="confirmado" ? '<span class="tagpg c">Pago ✓</span>' : p.pago==="informado" ? '<button class="mini" style="background:#33ccff;color:#062a3a" data-conf="'+p.id+'">Pix informado · confirmar</button>' : '<span class="tagpg" style="background:#ffffff14;color:var(--muted)">Paga no final</span>' }
-function confirmaCancel(){ return true } // na demo cancela direto, sem caixa de diálogo do navegador
 $("#swAbertas").onclick=async()=>{ await rpc("luau_admin_fechar_dia",{p_pin:pin,p_dia:HOJE}).catch(()=>{}); carregaOcupHoje() };
 function renderProdutos(){
   $("#pCat").innerHTML = MENU.map(s=>'<option>'+s.c+'</option>').join("");
