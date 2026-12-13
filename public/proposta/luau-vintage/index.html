@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luau Vintage | Proposta Rendelab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Trocar a fonte por cliente. Fontes variáveis com eixo de largura (wdth) dão os títulos "apertados" de impacto. -->
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Pirata+One&display=swap" rel="stylesheet">
+<style>
+/* =====================================================================
+   1. MARCA DO CLIENTE: só mexer aqui para trocar a identidade
+   c1..c4 = cores de apoio da marca, g1/g2 = gradiente principal,
+   deep = fundo escuro (versão bem escura da cor principal)
+   ===================================================================== */
+:root{
+  --c1:#f2b04a; --c2:#e2662b; --c3:#3fa7a0; --c4:#d8443a;
+  --g1:#2a1c13; --g2:#a8461c; --deep:#120d0a; --accent:#f2b04a;
+  --paper:#fbf4e6; --cream:#f1e3c4; --ink:#2b1d12; --line:#DADADA;
+  --font:"Bricolage Grotesque", system-ui, sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1); --spring:cubic-bezier(.34,1.56,.64,1);
+  --brand:"Luau";
+}
+
+/* =====================================================================
+   2. MOTOR: palco 1920x1080 que escala para a janela e nunca corta
+   ===================================================================== */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:var(--font);color:var(--ink)}
+.viewport{position:fixed;inset:0;overflow:hidden;background:#000}
+.stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:#000}
+.slide{position:absolute;inset:0;background:var(--paper);padding:120px 150px 110px;display:flex;flex-direction:column;overflow:hidden;
+  opacity:0;visibility:hidden;transition:opacity .5s ease,visibility 0s linear .5s}
+.slide.on{opacity:1;visibility:visible;transition:opacity .5s ease}
+/* fundos que se alternam: nunca dois slides seguidos com o mesmo fundo */
+.slide.dark{background:var(--deep);color:#fff}
+.slide.grad{background:linear-gradient(160deg,var(--g1) 0%,var(--g2) 100%);color:#fff}
+.slide.acc{background:var(--accent)}
+.slide.cre{background:var(--cream)}
+
+/* assinatura do ramo do cliente: cantoneiras nos cantos (para gráfica viraram marcas de corte) */
+.slide::before,.slide::after{content:"";position:absolute;width:54px;height:54px;pointer-events:none;z-index:3}
+.slide::before{top:40px;left:40px;border-top:3px solid currentColor;border-left:3px solid currentColor}
+.slide::after{bottom:40px;right:40px;border-bottom:3px solid currentColor;border-right:3px solid currentColor}
+.folio{position:absolute;bottom:50px;left:150px;font-size:21px;opacity:.6;z-index:3}
+.swatch{position:absolute;bottom:48px;right:150px;display:flex;gap:5px;z-index:3}
+.swatch i{width:26px;height:26px;display:block}
+.swatch i:nth-child(1){background:var(--c1)}.swatch i:nth-child(2){background:var(--c2)}
+.swatch i:nth-child(3){background:var(--c3)}.swatch i:nth-child(4){background:var(--c4)}
+
+/* textura de pontos (retícula) em um canto, sumindo com máscara */
+.dots{position:absolute;pointer-events:none;right:-60px;top:-60px;width:900px;height:650px;
+  background-image:radial-gradient(currentColor 32%,transparent 35%);background-size:22px 22px;opacity:.14;
+  -webkit-mask-image:linear-gradient(-135deg,#000 10%,transparent 70%);mask-image:linear-gradient(-135deg,#000 10%,transparent 70%)}
+
+/* tipografia (palco 1920x1080, nunca abaixo de 20px) */
+h1{font-size:168px;line-height:.9;font-weight:800;letter-spacing:-.035em;font-variation-settings:"wdth" 92;position:relative;z-index:2;max-width:1150px}
+h2{font-size:100px;line-height:.98;font-weight:800;letter-spacing:-.03em;font-variation-settings:"wdth" 92;max-width:1450px;position:relative;z-index:2}
+h3{font-size:40px;line-height:1.1;font-weight:700;letter-spacing:-.01em}
+p,li{font-size:32px;line-height:1.42}
+.lead{font-size:38px;line-height:1.3;opacity:.72;max-width:1250px;margin-top:30px;position:relative;z-index:2}
+.body{margin-top:64px;flex:1;min-height:0;position:relative;z-index:2}
+
+/* =====================================================================
+   3. ANIMAÇÕES DE ENTRADA: classe .r em qualquer elemento.
+   Disparam quando o slide ganha .on; o JS dá atraso em cascata.
+   .r (sobe)  .r.l (vem da esquerda)  .r.s (cresce)
+   .r.p (pula girando, efeito mola)   .r.w (varredura, para títulos)
+   ===================================================================== */
+.r{opacity:0;transform:translateY(40px);transition:opacity .7s var(--ease),transform .9s var(--ease)}
+.r.l{transform:translateX(-70px)}
+.r.s{transform:scale(.82)}
+.r.p{transform:scale(.4) rotate(-12deg);transition:opacity .5s,transform .8s var(--spring)}
+.r.w{opacity:1;transform:none;clip-path:inset(0 100% 0 0);transition:clip-path 1s var(--ease)}
+.slide.on .r{opacity:1;transform:none}
+.slide.on .r.w{clip-path:inset(0 0 0 0)}
+
+/* objetos flutuando (colagem): .obj posiciona, .float balança. Usar animation-delay diferente em cada um */
+.obj{position:absolute;filter:drop-shadow(0 24px 30px rgba(0,0,0,.35));z-index:1}
+.float{animation:bob 5s ease-in-out infinite}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -16px}}
+.sticker{width:220px;height:220px;border-radius:50%;background:var(--accent);display:grid;place-items:center;text-align:center;font-weight:800;font-size:34px;line-height:1;color:var(--ink);border:8px solid #fff}
+.tile{width:300px;height:190px;background:#fff;border-radius:8px;padding:26px;position:relative;overflow:hidden}
+.tile::before{content:"";position:absolute;left:0;top:0;bottom:0;width:22px;background:var(--c2)}
+.tile b{display:block;font-size:30px;font-weight:800;margin-left:20px}
+.tile i{display:block;height:9px;background:#ddd;margin:14px 0 0 20px;width:60%}
+.tile i+i{width:42%}
+
+/* ===== capa: logo entra girando com bolinhas em órbita ===== */
+.cover{justify-content:flex-end}
+.cover .dots{top:auto;bottom:-60px;color:#fff}
+.logo{position:absolute;right:300px;top:90px;width:470px;height:470px;border-radius:50%;overflow:hidden;border:10px solid #fff;box-shadow:0 30px 60px rgba(0,0,0,.4);z-index:1;opacity:0;transform:scale(.3) rotate(-200deg);transition:transform 1.6s var(--spring),opacity .6s;background:#fff;display:grid;place-items:center;font-size:60px;font-weight:800;color:var(--g1)}
+.logo img{width:100%;height:100%;display:block;object-fit:cover}
+.slide.on .logo{opacity:1;transform:none}
+.orbit{position:absolute;right:300px;top:90px;width:470px;height:470px;animation:spin 14s linear infinite;z-index:1}
+.orbit i{position:absolute;width:30px;height:30px;border-radius:50%;border:5px solid #fff}
+.orbit i:nth-child(1){background:var(--c1);left:-30px;top:200px}.orbit i:nth-child(2){background:var(--c3);right:-10px;top:40px}.orbit i:nth-child(3){background:var(--c4);right:20px;bottom:10px}
+@keyframes spin{to{rotate:360deg}}
+.cover h1{max-width:960px}
+.cover .who{margin-top:36px;font-size:32px;opacity:.92;position:relative;z-index:2;max-width:1000px}
+.cover .who b{color:var(--accent)}
+
+/* ===== número gigante que conta ===== */
+.bignum{display:flex;align-items:flex-end;gap:50px;margin-top:auto}
+.bignum .n{font-size:380px;font-weight:800;line-height:.78;letter-spacing:-.05em;font-variation-settings:"wdth" 85;white-space:nowrap}
+.bignum p{font-size:46px;line-height:1.15;font-weight:600;max-width:720px;padding-bottom:20px}
+.bubbles{position:absolute;right:200px;top:230px;width:520px;display:grid;gap:16px;z-index:2}
+.bubbles div{background:#fff;padding:18px 24px;border-radius:18px 18px 18px 4px;font-size:26px;box-shadow:0 10px 24px rgba(0,0,0,.12)}
+.bubbles div:nth-child(2){margin-left:60px}.bubbles div:nth-child(3){margin-left:20px}
+
+/* ===== citações do briefing (bordas coloridas alternadas) ===== */
+.quotes{display:grid;grid-template-columns:1fr 1fr;gap:44px 80px}
+.q{border-left:10px solid var(--c3);padding:8px 0 8px 34px}
+.q:nth-child(2){border-color:var(--c1)}.q:nth-child(3){border-color:var(--c2)}.q:nth-child(4){border-color:var(--ink)}
+.q p{font-size:40px;font-weight:700;line-height:1.2}
+.q span{display:block;margin-top:12px;font-size:24px;opacity:.6}
+
+/* ===== tem x falta (duas colunas com ✓ e ✕) ===== */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:90px}
+.col h3{padding-bottom:18px;margin-bottom:20px;border-bottom:8px solid var(--c1)}
+.col.miss h3{border-color:var(--c2)}
+.col ul{list-style:none}
+.col li{padding:13px 0 13px 46px;position:relative}
+.col li::before{content:"✓";position:absolute;left:0;top:12px;font-weight:800;color:var(--c1)}
+.col.miss li::before{content:"✕";color:var(--c2)}
+
+/* ===== jornada: linha que se desenha ligando etapas ===== */
+.path{display:grid;grid-template-columns:repeat(5,1fr);gap:26px;margin-top:110px;position:relative}
+.path::before{content:"";position:absolute;top:56px;left:56px;right:56px;height:5px;background:var(--line)}
+.path .bar{position:absolute;top:56px;left:56px;height:5px;width:0;background:var(--ink);transition:width 2.4s var(--ease) .4s}
+.slide.on .path .bar{width:calc(100% - 112px)}
+.step b{display:grid;place-items:center;width:116px;height:116px;border-radius:50%;background:#fff;border:5px solid var(--ink);font-size:46px;font-weight:800;position:relative}
+.step:nth-child(3) b{background:var(--c1);color:#fff;border-color:var(--c1)}
+.step:nth-child(4) b{background:var(--c2);color:#fff;border-color:var(--c2)}
+.step:nth-child(5) b{background:var(--c3)}
+.step:nth-child(6) b{background:var(--ink);color:#fff}
+.step h3{margin-top:34px;font-size:38px}
+.step p{font-size:27px;opacity:.65;margin-top:12px}
+
+/* ===== cronograma (barras crescem até --w) ===== */
+.gantt{display:grid;gap:20px}
+.weeks{display:grid;grid-template-columns:400px repeat(6,1fr);font-size:23px;opacity:.6}
+.row{display:grid;grid-template-columns:400px 1fr;align-items:center}
+.row h3{font-size:31px}
+.track{position:relative;height:64px;background:repeating-linear-gradient(90deg,#e2e0da 0 2px,transparent 2px calc(100%/6))}
+.fill{position:absolute;top:8px;bottom:8px;width:0;transition:width 1.4s var(--ease);display:flex;align-items:center;padding-left:20px;font-size:22px;font-weight:700;white-space:nowrap;overflow:hidden}
+.slide.on .fill{width:var(--w)}
+.fill.a{background:var(--c1);color:#fff}.fill.b{background:var(--c2);color:#fff}.fill.c{background:var(--c3)}.fill.d{background:var(--g1);color:#fff}
+
+/* ===== conversa de WhatsApp que se digita sozinha (slide com data-chat) ===== */
+.chatwrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:90px;align-items:start}
+.chat{background:#ECE5DD;border:4px solid var(--ink);padding:26px;height:540px;display:flex;flex-direction:column;justify-content:flex-end;gap:12px;overflow:hidden;position:relative}
+.chat .hd{position:absolute;top:0;left:0;right:0;z-index:2;background:#075E54;color:#fff;padding:16px 22px;font-size:22px;font-weight:700}
+.msg{max-width:80%;padding:12px 16px;font-size:22px;line-height:1.35;border-radius:12px;display:none;flex:none}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+.msg.in{background:#fff;align-self:flex-start}
+.msg.out{background:#DCF8C6;align-self:flex-end}
+.msg.show{display:block;animation:pop .45s var(--spring)}
+.msg small{display:block;opacity:.55;font-size:16px;margin-top:4px}
+.typing{align-self:flex-end;background:#DCF8C6;border-radius:12px;padding:14px 18px;display:none;gap:6px}
+.typing.show{display:flex}
+.typing i{width:10px;height:10px;border-radius:50%;background:#7a7a7a;animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,100%{opacity:.25}50%{opacity:1}}
+.does{list-style:none}
+.does li{font-size:31px;padding:16px 0 16px 44px;position:relative;border-bottom:2px solid var(--line)}
+.does li::before{content:"";position:absolute;left:0;top:30px;width:18px;height:18px;background:var(--c2);border-radius:50%}
+
+/* selo inclinado para marcar serviço opcional */
+.opt{position:absolute;top:118px;right:150px;background:var(--c4);color:#fff;font-weight:800;font-size:24px;padding:12px 22px;rotate:4deg;z-index:3}
+
+/* ===== investimento: preço de mercado riscado + oferta em destaque ===== */
+.price{display:grid;grid-template-columns:.85fr 1.15fr;gap:70px;align-items:start}
+.market{border:4px dashed #777;padding:34px 38px}
+.market .num{font-size:64px;font-weight:800;position:relative;display:inline-block;margin-top:8px}
+.market .num::after{content:"";position:absolute;left:-6px;right:-6px;top:52%;height:8px;background:var(--c2);transform:scaleX(0);transform-origin:left;transition:transform .8s var(--ease) 1.2s}
+.slide.on .market .num::after{transform:scaleX(1)}
+.offer{background:linear-gradient(160deg,var(--g1),var(--g2));color:#fff;padding:44px 52px;position:relative}
+.offer .stamp{position:absolute;right:-26px;top:-34px;background:var(--accent);color:var(--ink);font-weight:800;font-size:24px;padding:14px 20px;rotate:6deg}
+.offer .num{font-size:104px;font-weight:800;letter-spacing:-.03em;line-height:1;font-variation-settings:"wdth" 88;color:var(--accent)}
+.offer .num small{font-size:40px;color:#fff;font-weight:600}
+.offer p{font-size:28px;margin-top:12px}
+.incl{list-style:none;margin-top:30px}
+.incl li{font-size:28px;padding:11px 0 11px 44px;position:relative;border-bottom:2px solid currentColor;border-color:rgba(127,127,127,.35)}
+.incl li::before{content:"✓";position:absolute;left:0;top:10px;font-weight:800;color:var(--c2)}
+
+/* ===== cardápio de serviços opcionais com desconto ===== */
+.menu{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+.svc{background:#fff;border-top:14px solid var(--c1);padding:30px 26px 28px;display:flex;flex-direction:column;box-shadow:0 18px 40px rgba(0,0,0,.10)}
+.svc:nth-child(2){border-color:var(--c2)}.svc:nth-child(3){border-color:var(--c3)}.svc:nth-child(4){border-color:var(--c4)}.svc:nth-child(5){border-color:var(--g1)}
+.svc h3{font-size:31px}
+.svc p{font-size:22px;opacity:.7;margin-top:10px;flex:1}
+.svc .old{font-size:22px;margin-top:22px;opacity:.55;position:relative;display:inline-block;align-self:flex-start}
+.svc .old::after{content:"";position:absolute;left:-4px;right:-4px;top:50%;height:4px;background:var(--c2);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease) 1.8s}
+.slide.on .svc .old::after{transform:scaleX(1)}
+.menu{align-items:start}.svc{min-height:330px}
+.svc .new{font-size:44px;font-weight:800;letter-spacing:-.02em;line-height:1.05;margin-top:6px;color:var(--g1)}
+.svc .new small{font-size:22px;font-weight:600;color:var(--ink);opacity:.7}
+.badge{position:absolute;right:150px;top:110px;width:210px;height:210px;border-radius:50%;background:var(--c2);color:#fff;display:grid;place-items:center;text-align:center;font-weight:800;font-size:30px;line-height:1;z-index:3;rotate:-10deg;box-shadow:0 20px 40px rgba(0,0,0,.25)}
+.badge b{display:block;font-size:72px;letter-spacing:-.03em}
+
+/* ===== parceria: o que a Rendelab entrega x o que o cliente dá ===== */
+.deal{display:grid;grid-template-columns:1fr auto 1fr;gap:60px;align-items:center}
+.deal ul{list-style:none;margin-top:18px}
+.deal li{font-size:31px;padding:14px 0 14px 52px;position:relative;border-bottom:2px solid rgba(255,255,255,.15)}
+.deal li::before{content:"✓";position:absolute;left:0;top:14px;font-weight:800;color:var(--c1)}
+.deal .give li::before{content:"♥";color:var(--c2)}
+.hand{font-size:150px;line-height:1;text-align:center}
+
+/* ===== próximos passos (lista numerada grande) ===== */
+.next{list-style:none;counter-reset:n;margin-top:70px;display:grid;gap:34px;max-width:1080px;position:relative;z-index:2}
+.next li{counter-increment:n;font-size:44px;font-weight:700;display:flex;gap:40px;align-items:baseline}
+.next li::before{content:counter(n);font-size:80px;font-weight:800;width:80px;line-height:1}
+.sign{margin-top:auto;display:flex;justify-content:space-between;align-items:end;font-size:28px;position:relative;z-index:2}
+.sign b{font-size:36px}
+
+/* =====================================================================
+   4. CONTROLES (fora do palco): contador, tela cheia, setas, progresso
+   ===================================================================== */
+.ui{position:fixed;z-index:20;display:flex;gap:10px;align-items:center;transition:opacity .3s}
+.ui.top{top:16px;right:16px}
+.ui.bottom{bottom:16px;left:50%;transform:translateX(-50%)}
+.hide-ui .ui{opacity:0;pointer-events:none}
+.ui button{font-family:var(--font);font-size:18px;font-weight:800;background:rgba(255,255,255,.95);color:#000;border:0;height:46px;min-width:46px;padding:0 16px;cursor:pointer;border-radius:23px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.ui button:hover{background:var(--accent)}
+.ui button:focus-visible{outline:3px solid var(--c2);outline-offset:3px}
+.ui .count{background:rgba(0,0,0,.65);color:#fff;font-size:16px;padding:12px 16px;border-radius:23px;font-weight:700}
+.progress{position:fixed;left:0;bottom:0;height:6px;background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3));transition:width .5s var(--ease);z-index:21}
+
+
+/* ===== específicos do Luau ===== */
+.pirata{font-family:"Pirata One",serif;font-size:150px;font-weight:400;color:var(--c2)}
+.logo{background:var(--cream)}
+.sticker{font-size:40px}.sticker small{font-size:24px}
+.tile .pr{display:block;margin:10px 0 0 20px;font-size:34px;font-weight:800;color:var(--c2)}
+.slide::before,.slide::after{border-radius:0;border-color:var(--c1);color:var(--c1)}
+/* assinatura do ramo: onda do mar no rodapé */
+.slide>.swatch::before{content:"";position:absolute;right:140px;bottom:4px;width:120px;height:12px;background:radial-gradient(circle at 10px -4px,transparent 10px,var(--c3) 11px 13px,transparent 14px) 0 0/20px 12px repeat-x;opacity:.8}
+.swatch i{border-radius:50%}
+.slide.dark .does li,.slide.grad .does li{border-color:rgba(255,255,255,.15)}
+.live{max-width:820px}
+.live .does li{font-size:30px}
+.phone{position:absolute;right:540px;top:330px;width:340px;height:690px;border-radius:52px;border:14px solid #000;background:#000;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.6),0 0 0 3px #4a3626;z-index:2}
+.phone iframe{width:390px;height:827px;border:0;transform:scale(.8);transform-origin:0 0;display:block}
+.photo{position:absolute;right:130px;top:340px;width:360px;background:#fff;padding:14px 14px 56px;rotate:5deg;box-shadow:0 30px 60px rgba(0,0,0,.5);z-index:1}
+.photo img{width:100%;height:520px;object-fit:cover;display:block}
+.photo span{position:absolute;left:150px;top:300px;background:var(--c4);color:#fff;font-weight:800;font-size:22px;padding:8px 14px;border-radius:10px;animation:bob 2.4s ease-in-out infinite}
+.qrwrap{display:grid;grid-template-columns:420px 1fr;gap:90px;align-items:center}
+.qr{background:#fff;padding:30px;border-radius:20px;box-shadow:0 24px 50px rgba(0,0,0,.18);text-align:center;rotate:-4deg}
+.qrgrid{width:340px;height:340px;margin:auto;background:
+  linear-gradient(#000 0 0) 0 0/90px 90px no-repeat,linear-gradient(#000 0 0) 100% 0/90px 90px no-repeat,linear-gradient(#000 0 0) 0 100%/90px 90px no-repeat,
+  repeating-conic-gradient(#000 0 25%,#fff 0 50%) 0 0/34px 34px;border:10px solid #fff;outline:6px solid #000}
+.qr b{display:block;margin-top:18px;font-size:40px;color:var(--c2)}
+.order{background:#fff;padding:40px 46px;border-left:14px solid var(--c2);box-shadow:0 24px 50px rgba(0,0,0,.12)}
+.order p{margin-top:14px;font-size:30px}
+.flow{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.flow span{font-size:24px;font-weight:700;padding:12px 20px;border-radius:30px;background:#eee;opacity:.5}
+.slide.on .flow span{animation:lit .5s forwards}
+.slide.on .flow span:nth-child(1){animation-delay:1.4s}.slide.on .flow span:nth-child(2){animation-delay:2.2s}
+.slide.on .flow span:nth-child(3){animation-delay:3s}.slide.on .flow span:nth-child(4){animation-delay:3.8s}
+@keyframes lit{to{opacity:1;background:var(--c3);color:#fff}}
+.panel{display:grid;grid-template-columns:1fr 1.15fr;gap:80px;align-items:start}
+.kpis{display:grid;gap:26px}
+.kpi{background:rgba(0,0,0,.28);padding:26px 34px;border-radius:20px;display:flex;align-items:baseline;gap:24px}
+.kpi b{font-size:110px;font-weight:800;line-height:1;color:var(--c1)}
+.kpi span{font-size:32px}
+.incl.light li{font-size:31px;border-color:rgba(255,255,255,.25)}
+.incl.light li::before{color:var(--c1)}
+.market .num{font-size:56px}
+.market .num::after{display:none}
+.offer{background:linear-gradient(160deg,#3a2719,#a8461c)}
+.menu{align-items:start}.svc{min-height:330px}
+.svc .new{font-size:36px;color:var(--c2);margin-top:22px}
+.badge{background:var(--c3)}
+.badge b{font-size:80px}
+.track{background:repeating-linear-gradient(90deg,rgba(0,0,0,.12) 0 2px,transparent 2px 10%)}
+.row h3{font-size:36px}
+.fill{font-size:24px}
+.next li::before{color:var(--c1)}
+.step b{border-color:var(--ink)}
+.step:nth-child(3) b{background:var(--c1);border-color:var(--c1);color:var(--ink)}
+.step:nth-child(4) b{background:var(--c2);border-color:var(--c2)}
+.step:nth-child(5) b{background:var(--c3);color:#fff;border-color:var(--c3)}
+.deal li::before{color:var(--c1)}
+.cover h1{max-width:1000px}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+  .r{opacity:1;transform:none;clip-path:none}
+}
+</style>
+</head>
+<body>
+<div class="viewport"><main class="stage" id="stage">
+
+<!-- 1 CAPA -->
+<section class="slide grad cover" aria-label="Capa">
+  <span class="dots"></span>
+  <div class="logo"><span class="pirata">Luau</span></div>
+  <div class="orbit" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="obj r p" style="right:40px;top:440px;rotate:12deg"><div class="float" style="animation-delay:-1s"><div class="sticker">Mesa 03<br><small>reservada</small></div></div></div>
+  <div class="obj r p" style="right:330px;top:720px;rotate:-7deg"><div class="float" style="animation-delay:-2.4s"><div class="tile"><b>Picanha</b><span class="pr">R$ 15</span><i></i></div></div></div>
+  <h1 class="r w">O Luau na palma da mão</h1>
+  <p class="who r">Reservas, cardápio e pedidos num app só, feito para a <b>Luau Vintage Espetaria</b> pela <b>Rendelab</b>. Dezembro de 2026.</p>
+  <span class="swatch"><i></i><i></i><i></i><i></i></span>
+</section>
+
+<!-- 2 OPORTUNIDADE -->
+<section class="slide acc" aria-label="Hoje">
+  <span class="dots"></span>
+  <h2 class="r w" style="max-width:1000px">Hoje, cada reserva passa pela tua mão</h2>
+  <div class="bubbles" aria-hidden="true"><div class="r p">Como faço pra reservar?</div><div class="r p">Tem mesa no sábado?</div><div class="r p">Qual é a chave Pix?</div></div>
+  <div class="bignum">
+    <div class="n r s"><span data-count="5">0</span></div>
+    <p class="r">passos manuais por reserva: responder, receber o Pix, conferir, anotar e montar a imagem das mesas.</p>
+  </div>
+  <span class="folio"></span><span class="swatch"><i></i><i></i><i></i><i></i></span>
+</section>
+
+<!-- 3 PONTO DE PARTIDA -->
+<section class="slide cre" aria-label="Ponto de partida">
+  <h2 class="r w">De onde a gente parte</h2>
+  <div class="body cols">
+    <div class="col r l"><h3>O que o Luau já tem</h3><ul><li>Muita visibilidade no Instagram</li><li>Mesas pé na areia disputadas</li><li>Regra clara: R$ 15 por mesa, no Pix</li><li>Cliente que volta</li></ul></div>
+    <div class="col miss r l"><h3>O que hoje é na mão</h3><ul><li>Responder um por um no WhatsApp</li><li>Conferir cada Pix no extrato</li><li>Montar a imagem das mesas todo dia</li><li>Anotar pedido na mesa em noite cheia</li></ul></div>
+  </div>
+  <span class="folio"></span><span class="swatch"><i></i><i></i><i></i><i></i></span>
+</section>
+
+<!-- 4 JORNADA DA RESERVA -->
+<section class="slide" aria-label="Como o cliente reserva">
+  <h2 class="r w">Como o cliente reserva</h2>
+  <div class="path"><span class="bar"></span>
+    <div class="step r"><b>1</b><h3>Abre o link</h3><p>Da bio do Instagram</p></div>
+    <div class="step r"><b>2</b><h3>Escolhe a mesa</h3><p>No mapa ou na foto real</p></div>
+    <div class="step r"><b>3</b><h3>Paga R$ 15</h3><p>Pix gerado na hora, na tua chave</p></div>
+    <div class="step r"><b>4</b><h3>Tu confirma</h3><p>Um toque no painel</p></div>
+    <div class="step r"><b>5</b><h3>Chega e senta</h3><p>Comida já escolhida, se quiser</p></div>
+  </div>
+  <p class="lead r" style="margin-top:70px">Sem Pix em 20 minutos, a mesa volta a ficar livre sozinha. Quem reservou também consegue cancelar pelo celular.</p>
+  <span class="folio"></span><span class="swatch"><i></i><i></i><i></i><i></i></span>
+</section>
+
+<!-- 5 APP AO VIVO -->
+<section class="slide dark" aria-label="O app funcionando">
+  <h2 class="r w" style="max-width:1000px">O app, funcionando de verdade</h2>
+  <div class="body live">
+    <ul class="does r">
+      <li class="r">Mapa das mesas pé na areia e da orla</li>
+      <li class="r">"Ver na foto real", com a mesa marcada</li>
+      <li class="r">Pix de R$ 15 com QR e copia e cola</li>
+      <li class="r">Pedido de comida junto com a reserva</li>
+      <li class="r">Instala na tela do celular, sem loja de apps</li>
+    </ul>
+  </div>
+  <div class="phone r s"><iframe src="/demo/luau-vintage/" title="App do Luau" loading="lazy"></iframe></div>
+  <div class="photo r p"><img src="/demo/luau-vintage/mesas.jpg" alt="Mesas do Luau na areia"><span>Mesa 02</span></div>
+  <span class="folio"></span><span class="swatch"><i></i><i></i><i></i><i></i></span>
+</section>
+
+<!-- 6 CARDAPIO QR -->
+<section class="slide cre" aria-label="Cardápio por QR">
+  <h2 class="r w">Cardápio no QR da mesa</h2>
+  <p class="lead r">O cliente aponta a câmera, monta o pedido e acompanha tudo sem chamar ninguém.</p>
+  <div class="body qrwrap">
+    <div class="qr r p" aria-hidden="true"><div class="qrgrid"></div><b>Mesa 03</b></div>
+    <div class="order r s">
+      <h3>Pedido #7F1A · Mesa 03</h3>
+      <p>2× Espetinho de picanha<br>1× Caldinho de feijão<br>2× Água de coco</p>
+      <div class="flow"><span>Recebido</span><span>Em produção</span><span>A caminho</span><span>Entregue</span></div>
+    </div>
+  </div>
+  <span class="folio"></span><span class="swatch"><i></i><i></i><i></i><i></i></span>
+</section>
+
+<!-- 7 PAINEL -->
+<section class="slide grad" aria-label="Painel do dono">
+  <span class="dots" style="color:#fff"></span>
+  <h2 class="r w">O teu painel</h2>
+  <div class="body panel">
+    <div class="kpis">
+      <div class="kpi r s"><b data-count="5">0</b><span>reservas hoje</span></div>
+      <div class="kpi r s"><b data-count="22">0</b><span>pessoas</span></div>
+      <div class="kpi r s"><b data-count="3">0</b><span>pedidos na brasa</span></div>
+    </div>
+    <ul class="incl light">
+      <li class="r">Pedido chega na hora, com o número da mesa</li>
+      <li class="r">Confirma o Pix da reserva com um toque</li>
+      <li class="r">Tira item esgotado e ele some do cardápio</li>
+      <li class="r">Cancela reserva, bloqueia mesa, fecha o dia</li>
+      <li class="r">Gera a imagem das mesas e os QR pra imprimir</li>
+    </ul>
+  </div>
+  <span class="folio"></span><span class="swatch"><i></i><i></i><i></i><i></i></span>
+</section>
+
+<!-- 8 INVESTIMENTO -->
+<section class="slide dark" aria-label="Investimento">
+  <h2 class="r w">Investimento</h2>
+  <div class="body price">
+    <div>
+      <div class="market r"><p style="font-size:26px;opacity:.75">Criação do app sob medida</p><div class="num">Já está pronto</div></div>
+      <ul class="incl">
+        <li class="r">Hospedagem e banco de dados</li>
+        <li class="r">Ajustes de cardápio, preços e textos</li>
+        <li class="r">Suporte pelo WhatsApp</li>
+        <li class="r">Atualizações e segurança</li>
+      </ul>
+    </div>
+    <div class="offer r s"><span class="stamp">Condição de parceiro</span>
+      <p>Manutenção mensal</p>
+      <div class="num">R$ <span data-count="50">0</span> <small>por mês</small></div>
+      <p>Valor de lançamento por 3 meses. Depois a gente revisa junto, olhando os números.</p>
+      <p style="opacity:.75;font-size:24px;margin-top:22px">Funcionalidade nova é orçada à parte. Sem fidelidade: se cancelar, o app sai do ar no fim do mês.</p>
+    </div>
+  </div>
+  <span class="folio"></span><span class="swatch"><i></i><i></i><i></i><i></i></span>
+</section>
+
+<!-- 9 OPCIONAIS -->
+<section class="slide cre" aria-label="Para quando quiser crescer">
+  <div class="badge"><div><b>+</b>quando<br>fizer sentido</div></div>
+  <h2 class="r w" style="max-width:1300px">Para quando quiser crescer</h2>
+  <p class="lead r">Serviços opcionais. Nada disso é preciso pra começar.</p>
+  <div class="body menu">
+    <div class="svc r"><h3>WhatsApp automático</h3><p>Responde dúvidas e manda o link da reserva, até de madrugada.</p><span class="new">A combinar</span></div>
+    <div class="svc r"><h3>Controle financeiro</h3><p>Quanto entrou por dia e o que mais vende, dentro do painel.</p><span class="new">A combinar</span></div>
+    <div class="svc r"><h3>Pix que se confirma</h3><p>O banco avisa o app e a reserva confirma sozinha.</p><span class="new">A combinar</span></div>
+    <div class="svc r"><h3>Tráfego pago</h3><p>Anúncios para lotar os dias mais fracos da semana.</p><span class="new">A combinar</span></div>
+  </div>
+  <span class="folio"></span><span class="swatch"><i></i><i></i><i></i><i></i></span>
+</section>
+
+<!-- 10 WHATSAPP -->
+<section class="slide" aria-label="WhatsApp automático" data-chat>
+  <span class="opt">Serviço opcional</span>
+  <h2 class="r w" style="max-width:1300px">WhatsApp que responde sozinho</h2>
+  <div class="body chatwrap">
+    <div class="chat r s"><div class="hd">Luau Vintage Espetaria</div>
+      <div class="msg in">Oi! Tem mesa no sábado?<small>23:12</small></div>
+      <div class="msg out">Tem sim! Mesas 02 e 04 livres. Reserva aqui: rendelab.com/luau 🍢<small>23:12</small></div>
+      <div class="msg in">Quanto é?<small>23:13</small></div>
+      <div class="msg out">R$ 15 por mesa, no Pix pelo próprio link.<small>23:13</small></div>
+      <div class="typing"><i></i><i></i><i></i></div>
+    </div>
+    <ul class="does"><li class="r">Responde na hora, a qualquer hora</li><li class="r">Manda o link certo de reserva e cardápio</li><li class="r">Lembra o cliente antes da reserva</li><li class="r">Tu só entra quando precisar</li></ul>
+  </div>
+  <span class="folio"></span><span class="swatch"><i></i><i></i><i></i><i></i></span>
+</section>
+
+<!-- 11 FINANCEIRO -->
+<section class="slide cre" aria-label="Controle financeiro">
+  <span class="opt">Serviço opcional</span>
+  <h2 class="r w" style="max-width:1300px">Controle financeiro no painel</h2>
+  <div class="body gantt">
+    <div class="row r"><h3>Sexta</h3><div class="track"><span class="fill a" style="--w:62%;left:0">vendas do dia</span></div></div>
+    <div class="row r"><h3>Sábado</h3><div class="track"><span class="fill b" style="--w:94%;left:0">o dia mais forte</span></div></div>
+    <div class="row r"><h3>Domingo</h3><div class="track"><span class="fill c" style="--w:78%;left:0">reservas + pedidos</span></div></div>
+    <div class="row r"><h3>Quarta</h3><div class="track"><span class="fill d" style="--w:28%;left:0">dia pra promoção</span></div></div>
+  </div>
+  <p class="lead r" style="opacity:.85">Exemplo ilustrativo. Os números saem das reservas e pedidos que já passam pelo app.</p>
+  <span class="folio"></span><span class="swatch"><i></i><i></i><i></i><i></i></span>
+</section>
+
+<!-- 12 PARCERIA -->
+<section class="slide dark" aria-label="Parceria">
+  <h2 class="r w">Uma parceria dos dois lados</h2>
+  <div class="body deal">
+    <div class="r l"><h3>A Rendelab entrega</h3><ul><li>App pronto e no ar</li><li>Manutenção e ajustes</li><li>Valor de parceiro</li></ul></div>
+    <div class="hand r p">🤝</div>
+    <div class="give r"><h3>O Luau topa</h3><ul><li>Ser case no site da Rendelab</li><li>Um depoimento em vídeo curto</li><li>Os números depois de 2 meses</li></ul></div>
+  </div>
+  <span class="folio"></span><span class="swatch"><i></i><i></i><i></i><i></i></span>
+</section>
+
+<!-- 13 PROXIMOS PASSOS -->
+<section class="slide grad" aria-label="Próximos passos">
+  <span class="dots" style="color:#fff"></span>
+  <h2 class="r w">Bora colocar no ar?</h2>
+  <ol class="next"><li class="r">Tu testa e diz o que muda</li><li class="r">Trocamos logo, fotos e cardápio reais</li><li class="r">Link na bio e QR nas mesas</li></ol>
+  <div class="sign r"><div><b>Cleodon Gomes</b><br>Rendelab</div><div>No ar poucos dias depois do sim.</div></div>
+  <span class="swatch"><i></i><i></i><i></i><i></i></span>
+</section>
+
+</main></div>
+
+<div class="ui top">
+  <span class="count" id="count"></span>
+  <button id="fs" aria-label="Tela cheia" title="Tela cheia (F)">⛶ Tela cheia</button>
+</div>
+<div class="ui bottom">
+  <button id="prev" aria-label="Slide anterior">‹</button>
+  <button id="next" aria-label="Próximo slide">›</button>
+</div>
+<div class="progress" id="progress"></div>
+
+<script>
+(function(){
+  const BRAND='Luau Vintage · Rendelab'; // aparece no rodapé: "Cliente | 3"
+  const stage=document.getElementById('stage');
+  const slides=[...stage.querySelectorAll('.slide')];
+  const bar=document.getElementById('progress'), count=document.getElementById('count'), fsBtn=document.getElementById('fs');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let i=Math.max(0,Math.min(slides.length-1,(parseInt(location.hash.slice(1))||1)-1)), timers=[];
+
+  // encaixa o palco 1920x1080 na janela, centralizado, sem cortar (sobra vira faixa preta)
+  function fit(){
+    const W=document.documentElement.clientWidth, H=document.documentElement.clientHeight;
+    const s=Math.min(W/1920,H/1080);
+    stage.style.transform=`translate(${(W-1920*s)/2}px,${(H-1080*s)/2}px) scale(${s})`;
+  }
+  // numeração automática no rodapé e atraso em cascata para cada .r
+  slides.forEach((sl,k)=>{const f=sl.querySelector('.folio');if(f)f.textContent=BRAND+' | '+(k+1);});
+  slides.forEach(sl=>sl.querySelectorAll('.r').forEach((el,k)=>{el.style.transitionDelay=(0.12+k*0.11)+'s';}));
+
+  function countUp(sl){
+    sl.querySelectorAll('[data-count]').forEach(el=>{
+      const end=+el.dataset.count, dur=reduce?1:1400;
+      el.textContent='0';
+      timers.push(setTimeout(()=>{const t1=performance.now();(function tick(now){const p=Math.min(1,(now-t1)/dur);el.textContent=Math.round(end*(1-Math.pow(1-p,3))).toLocaleString('pt-BR');if(p<1)requestAnimationFrame(tick);})(t1);},reduce?0:500));
+    });
+  }
+  function chat(sl){
+    const msgs=[...sl.querySelectorAll('.msg')], typing=sl.querySelector('.typing');
+    msgs.forEach(m=>m.classList.remove('show')); typing.classList.remove('show');
+    let t=900;
+    msgs.forEach(m=>{
+      if(m.classList.contains('out')){timers.push(setTimeout(()=>{m.before(typing);typing.classList.add('show');},t));t+=reduce?0:1000;}
+      timers.push(setTimeout(()=>{typing.classList.remove('show');m.classList.add('show');},t));
+      t+=reduce?0:1100;
+    });
+  }
+  function show(n){
+    timers.forEach(clearTimeout);timers=[];
+    i=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach((s,k)=>s.classList.toggle('on',k===i));
+    const cur=slides[i];
+    countUp(cur);
+    if(cur.hasAttribute('data-chat')) chat(cur);
+    bar.style.width=((i+1)/slides.length*100)+'%';
+    count.textContent=(i+1)+' / '+slides.length;
+    history.replaceState(null,'','#'+(i+1));
+  }
+  function toggleFS(){
+    const d=document.documentElement;
+    if(!(document.fullscreenElement||document.webkitFullscreenElement)){(d.requestFullscreen||d.webkitRequestFullscreen).call(d);}
+    else{(document.exitFullscreen||document.webkitExitFullscreen).call(document);}
+  }
+  document.addEventListener('fullscreenchange',()=>{fsBtn.textContent=document.fullscreenElement?'✕ Sair da tela cheia':'⛶ Tela cheia';setTimeout(fit,60);});
+
+  // controles somem quando o mouse fica parado
+  let idle;function wake(){document.body.classList.remove('hide-ui');clearTimeout(idle);idle=setTimeout(()=>document.body.classList.add('hide-ui'),2500);}
+  addEventListener('mousemove',wake);wake();
+
+  addEventListener('resize',fit);
+  addEventListener('keydown',e=>{
+    if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();show(i+1);}
+    else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();show(i-1);}
+    else if(e.key==='Home')show(0); else if(e.key==='End')show(slides.length-1);
+    else if(e.key==='f'||e.key==='F')toggleFS();
+  });
+  document.getElementById('next').onclick=()=>show(i+1);
+  document.getElementById('prev').onclick=()=>show(i-1);
+  fsBtn.onclick=toggleFS;
+  let x0=null;
+  addEventListener('touchstart',e=>{x0=e.touches[0].clientX;wake();},{passive:true});
+  addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)show(i+(d<0?1:-1));x0=null;});
+  fit();show(i);
+})();
+</script>
+</body>
+</html>
