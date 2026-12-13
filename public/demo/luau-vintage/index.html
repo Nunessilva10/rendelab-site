@@ -286,8 +286,8 @@ footer a{color:var(--muted)}
       </div>
       <label for="fone">WhatsApp</label>
       <input id="fone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(81) 9 0000-0000">
-      <button class="btn" id="reservar" disabled>Reservar mesa</button>
-      <p class="aviso">A mesa fica guardada até 30 minutos depois do horário escolhido. Na lista pública aparece só o seu primeiro nome.</p>
+      <button class="btn" id="reservar" disabled>Reservar mesa · R$ 15</button>
+      <p class="aviso">A reserva custa R$ 15 por mesa, pagos por Pix na hora. Sem o Pix em 20 minutos, a mesa volta a ficar livre. A mesa fica guardada até 30 minutos depois do horário escolhido. Na lista pública aparece só o seu primeiro nome.</p>
       <p class="aviso">Precisou cancelar? As reservas feitas neste aparelho aparecem no topo, com o botão de cancelar. Em outro aparelho? <a href="#" id="cancelFone" style="color:var(--ambar)">Cancelar com o telefone da reserva</a>.</p>
     </div>
   </section>
@@ -507,27 +507,50 @@ $("#reservar").onclick=async()=>{
   try{
     await api("luau_reservas", dados, {"Prefer":"return=minimal"});
   }catch(e){
-    btn.textContent="Reservar mesa"; atualizaForm();
+    btn.textContent="Reservar mesa · R$ 15"; atualizaForm();
     toast(e.status===409 ? "Alguém acabou de reservar essa mesa. Escolha outra." : "Não deu pra reservar agora. Tente de novo.");
     carregaOcup(); return;
   }
-  btn.textContent="Reservar mesa";
+  btn.textContent="Reservar mesa · R$ 15";
   minhasRes.push({dia, mesa:mesaSel, token}); store.set("res",minhasRes); renderMinhasRes();
   const d = new Date(dia+"T12:00:00");
   const quando = DIAS[d.getDay()]+", "+d.getDate()+" de "+MESES[d.getMonth()];
   const mesaTxt = String(mesaSel).padStart(2,"0");
   const reservada = {dia, mesa:mesaSel, quando, hora:dados.hora};
-  abrirModal('<div class="centro"><div class="ok">✓</div><h2 style="margin-top:0">Mesa '+mesaTxt+' reservada!</h2><p class="sub">'+quando+', chegada às '+dados.hora+' · '+dados.pessoas+' pessoas</p></div>'+
-    '<p class="aviso centro">Sua reserva já está no painel do Luau. Quer deixar a comida escolhida? Ela fica separada pra quando você chegar. Se mudar de ideia, é só cancelar na tela de mesas.</p>'+
-    '<button class="btn" data-ant>🍢 Escolher a comida agora</button>'+
-    '<button class="btn sec" data-foto>📷 Ver minha mesa na foto</button>'+
-    '<button class="btn sec" data-fecha>Agora não</button>');
-  $("#folha [data-ant]").onclick=()=>{modoReserva=reservada; fecharModal(); ir("cardapio"); renderMeus()};
-  $("#folha [data-foto]").onclick=()=>verFoto(reservada.mesa, true);
-  $("#folha [data-fecha]").onclick=fecharModal;
+  pagarTaxa(reservada, token);
   mesaSel=null; $("#nome").value=""; $("#fone").value=""; atualizaForm(); carregaOcup();
 };
 
+
+
+/* ---------- TAXA DA RESERVA (Pix R$ 15) ---------- */
+async function pagarTaxa(res, token){
+  if(!PIX){ try{ PIX = await rpc("luau_pix") }catch(e){ toast("Pix indisponível agora."); return } }
+  const valor = Number(PIX.pix_taxa_reserva||15);
+  const mesaTxt = String(res.mesa).padStart(2,"0");
+  const code = pixPayload(valor, "RES"+res.dia.replace(/-/g,"").slice(2)+"M"+mesaTxt);
+  abrirModal('<div class="centro"><h2 style="margin-top:0">Falta só o Pix pra garantir a mesa '+mesaTxt+'</h2><p class="sub">'+(res.quando||dataCurta(res.dia))+(res.hora?' · '+res.hora:'')+' · taxa de reserva <b style="color:var(--ambar)">'+fmt(valor)+'</b></p></div>'+
+    '<div class="pix" id="pixQR"></div><label>Pix copia e cola</label><div class="copia" id="pixCod">'+code+'</div>'+
+    '<button class="btn sec" data-copiar>Copiar código</button><button class="btn" data-paguei>Já paguei</button>'+
+    '<p class="aviso centro">A mesa fica segura por 20 minutos esperando o Pix. Depois que você paga, o Luau confirma no painel.<br>⚠️ A chave é a real do Luau: em teste, não pague.</p>'+
+    '<button class="btn sec" data-depois>Pagar depois</button>');
+  if(window.QRCode) new QRCode($("#pixQR"),{text:code,width:392,height:392,correctLevel:QRCode.CorrectLevel.M}); else $("#pixQR").textContent="QR indisponível";
+  $("#folha [data-copiar]").onclick=async(e)=>{try{await navigator.clipboard.writeText(code); e.target.textContent="Copiado ✓"}catch(er){const r=document.createRange();r.selectNode($("#pixCod"));getSelection().removeAllRanges();getSelection().addRange(r)}};
+  $("#folha [data-depois]").onclick=()=>{ fecharModal(); renderMinhasRes(); toast("Tudo bem. A reserva aparece no topo da tela de mesas com o botão de pagar. Lembre: são 20 minutos.") };
+  $("#folha [data-paguei]").onclick=async()=>{
+    await rpc("luau_informar_taxa",{p_dia:res.dia,p_mesa:res.mesa,p_token:token}).catch(()=>{});
+    renderMinhasRes(); carregaOcup();
+    abrirModal('<div class="centro"><div class="ok">✓</div><h2 style="margin-top:0">Mesa '+mesaTxt+' reservada!</h2><p class="sub">'+(res.quando||dataCurta(res.dia))+(res.hora?' · '+res.hora:'')+'</p></div>'+
+      '<p class="aviso centro">O Luau confirma seu Pix no painel. Quer deixar a comida escolhida? Ela fica separada pra quando você chegar.</p>'+
+      '<button class="btn" data-ant>🍢 Escolher a comida agora</button>'+
+      '<button class="btn sec" data-foto>📷 Ver minha mesa na foto</button>'+
+      '<button class="btn sec" data-fecha>Agora não</button>');
+    $("#folha [data-ant]").onclick=()=>{modoReserva=Object.assign({quando:dataCurta(res.dia)},res); fecharModal(); ir("cardapio"); renderMeus()};
+    $("#folha [data-foto]").onclick=()=>verFoto(res.mesa, true);
+    $("#folha [data-fecha]").onclick=fecharModal;
+  };
+}
+const minFalta = c => Math.max(0, 20 - Math.floor((Date.now()-new Date(c))/60000));
 
 /* ---------- CANCELAR RESERVA ---------- */
 function confirmar(titulo, texto, rotulo, fn){
@@ -548,7 +571,9 @@ async function renderMinhasRes(){
   minhasRes = minhasRes.filter(x=>chaves.has(x.dia+"|"+x.mesa)); if(minhasRes.length!==antes) store.set("res",minhasRes);
   box.innerHTML = vivas.length ? '<div class="card" style="margin-top:14px"><b>Suas reservas</b>'+vivas.map(x=>
     '<div class="ped"><div class="top"><b>Mesa '+String(x.mesa).padStart(2,"0")+' · '+dataCurta(x.dia)+'</b><button class="mini" style="background:#ffffff14;color:var(--txt)" data-canc="'+x.dia+'|'+x.mesa+'">Cancelar</button></div>'+
-    '<p class="aviso" style="margin:2px 0 0">'+x.hora+' · '+x.pessoas+' pessoas</p></div>').join("")+'</div>' : "";
+    '<p class="aviso" style="margin:2px 0 0">'+x.hora+' · '+x.pessoas+' pessoas · '+(x.taxa==="confirmado"?'<b style="color:#7be0a6">Confirmada ✓</b>':x.taxa==="informado"?'<b style="color:#33ccff">Pix enviado · aguardando o Luau</b>':'<b style="color:var(--ambar)">Aguardando Pix · '+minFalta(x.criada)+' min</b>')+'</p>'+
+    (x.taxa==="nao"?'<button class="mini" style="margin-top:8px" data-ptx="'+x.dia+'|'+x.mesa+'">Pagar taxa · R$ 15</button>':'')+'</div>').join("")+'</div>' : "";
+  box.querySelectorAll("[data-ptx]").forEach(b=>b.onclick=()=>{ const [d,m]=b.dataset.ptx.split("|"); const r=minhasRes.find(y=>y.dia===d&&String(y.mesa)===m); const x=vivas.find(y=>y.dia===d&&String(y.mesa)===m)||{}; if(r) pagarTaxa({dia:d,mesa:+m,hora:x.hora}, r.token) });
   box.querySelectorAll("[data-canc]").forEach(b=>b.onclick=()=>{
     const [d,m]=b.dataset.canc.split("|"); const r=minhasRes.find(y=>y.dia===d&&String(y.mesa)===m);
     confirmar("Cancelar sua reserva?", "Mesa "+m.padStart(2,"0")+" · "+dataCurta(d)+". A mesa volta a ficar livre pra outra pessoa.", "Sim, cancelar", ()=>cancelarReserva(d,+m,r&&r.token,null));
@@ -558,7 +583,7 @@ async function cancelarReserva(d,m,token,fone){
   let r; try{ r = await rpc("luau_cancelar_reserva",{p_dia:d,p_mesa:m,p_token:token||null,p_fone:fone||null}) }catch(e){ toast("Não deu pra cancelar agora. Tente de novo."); renderMinhasRes(); return }
   if(!r.ok){ toast(r.motivo==="nao_achou" ? "Essa reserva já não existe mais." : "O telefone não confere com o da reserva dessa mesa e desse dia."); renderMinhasRes(); return }
   minhasRes = minhasRes.filter(y=>!(y.dia===d&&y.mesa===m)); store.set("res",minhasRes);
-  toast("Reserva cancelada. A mesa já voltou a ficar livre."+(r.pedido_pago?"<br><small style='color:var(--muted)'>Você já tinha pago a comida por Pix: fale com o Luau pra combinar o estorno.</small>":""));
+  toast("Reserva cancelada. A mesa já voltou a ficar livre."+(r.taxa_paga?"<br><small style='color:var(--muted)'>Se você já pagou a taxa de R$ 15, fale com o Luau sobre a devolução.</small>":"")+(r.pedido_pago?"<br><small style='color:var(--muted)'>Você já tinha pago a comida por Pix: fale com o Luau pra combinar o estorno.</small>":""));
   renderMinhasRes(); carregaOcup(); carregaMeus();
 }
 $("#cancelFone").onclick=e=>{ e.preventDefault();
@@ -606,7 +631,7 @@ async function pagarPix(p){
   abrirModal('<h2 style="margin-top:0">Pagar com Pix</h2><p class="sub">Pedido #'+p.codigo+' · <b style="color:var(--ambar)">'+fmt(p.total)+'</b></p>'+
     '<div class="pix" id="pixQR"></div><label>Pix copia e cola</label><div class="copia" id="pixCod">'+code+'</div>'+
     '<button class="btn sec" data-copiar>Copiar código</button><button class="btn" data-paguei>Já paguei</button>'+
-    '<p class="aviso centro">⚠️ Demonstração: a chave Pix é de teste. Na versão do Luau entra a chave dele.</p>');
+    '<p class="aviso centro">⚠️ A chave Pix é a real do Luau: em teste, não pague.</p>');
   if(window.QRCode) new QRCode($("#pixQR"),{text:code,width:392,height:392,correctLevel:QRCode.CorrectLevel.M}); else $("#pixQR").textContent="QR indisponível";
   $("#folha [data-copiar]").onclick=async(e)=>{try{await navigator.clipboard.writeText(code); e.target.textContent="Copiado ✓"}catch(er){const r=document.createRange();r.selectNode($("#pixCod"));getSelection().removeAllRanges();getSelection().addRange(r)}};
   $("#folha [data-paguei]").onclick=async()=>{ await rpc("luau_informar_pix",{p_id:p.id}).catch(()=>{}); fecharModal(); toast("Obrigado! O Luau confirma o Pix no painel."); carregaMeus() };
@@ -758,11 +783,12 @@ function renderDono(){
     b.innerHTML="<b>"+String(n).padStart(2,"0")+"</b><i>"+(m.nome?m.nome:m.bloqueada?"Bloqueada":"Livre")+"</i>";
     b.onclick=async()=>{ if(m.nome){ donoCancelar(HOJE,n,r.find(y=>y.mesa===n)||{nome:m.nome}); return } await rpc("luau_admin_mesa",{p_pin:pin,p_dia:HOJE,p_mesa:n}).catch(()=>{}); await carregaAdmin(); carregaOcupHoje() };
     g.appendChild(b)}
-  const linhaRes = (x,mostraDia) => '<div class="ped"><div class="top"><b>'+(mostraDia?dataCurta(x.dia)+' · ':'')+'Mesa '+String(x.mesa).padStart(2,"0")+' · '+x.nome+'</b><button class="mini" style="background:#ffffff14;color:var(--txt)" data-rc="'+x.dia+'|'+x.mesa+'">Cancelar</button></div>'+
+  const linhaRes = (x,mostraDia) => '<div class="ped"><div class="top"><b>'+(mostraDia?dataCurta(x.dia)+' · ':'')+'Mesa '+String(x.mesa).padStart(2,"0")+' · '+x.nome+'</b>'+(x.taxa==="confirmado"?'<span class="tagpg c">R$ 15 ✓</span>':x.taxa==="informado"?'<button class="mini" style="background:#33ccff;color:#062a3a" data-tx="'+x.dia+'|'+x.mesa+'">Pix informado · confirmar</button>':'<span class="tagpg" style="background:#ffffff14;color:var(--ambar)">Aguardando Pix</span>')+'<button class="mini" style="background:#ffffff14;color:var(--txt)" data-rc="'+x.dia+'|'+x.mesa+'">Cancelar</button></div>'+
     '<p class="aviso" style="margin:2px 0 0">'+x.pessoas+' pessoas · '+x.hora+' · <a style="color:var(--ambar)" href="https://wa.me/55'+x.fone.replace(/\D/g,"")+'" target="_blank" rel="noopener">'+x.fone+'</a></p></div>';
   const prox = admin.proximas||[];
   $("#listaRes").innerHTML = '<b style="color:var(--txt)">Reservas de hoje</b>'+(r.length ? r.map(x=>linhaRes(x,false)).join("") : '<p class="aviso">Nenhuma reserva para hoje ainda.</p>')+
     '<b style="color:var(--txt);display:block;margin-top:14px">Próximos dias</b>'+(prox.length ? prox.map(x=>linhaRes(x,true)).join("") : '<p class="aviso">Nenhuma reserva nos próximos dias.</p>');
+  document.querySelectorAll("[data-tx]").forEach(b=>b.onclick=async()=>{ b.disabled=true; const [d,m]=b.dataset.tx.split("|"); await rpc("luau_admin_taxa",{p_pin:pin,p_dia:d,p_mesa:+m}).catch(()=>{}); carregaAdmin() });
   document.querySelectorAll("[data-rc]").forEach(b=>b.onclick=()=>{
     const [d,m]=b.dataset.rc.split("|"); const x=[...r,...prox].find(y=>y.dia===d&&String(y.mesa)===m)||{};
     donoCancelar(d,+m,x);
@@ -772,7 +798,7 @@ function renderDono(){
 function donoCancelar(d,m,x){
   confirmar("Cancelar a reserva de "+(x.nome||"cliente")+"?", "Mesa "+String(m).padStart(2,"0")+" · "+dataCurta(d)+(x.hora?" · "+x.hora:"")+(x.pessoas?" · "+x.pessoas+" pessoas":"")+". A mesa volta a ficar livre no app.", "Sim, cancelar reserva", async()=>{
     let res; try{ res = await rpc("luau_admin_cancelar_reserva",{p_pin:pin,p_dia:d,p_mesa:m}) }catch(e){ toast("Não deu pra cancelar agora."); return }
-    toast(res&&res.pedido_pago ? "Reserva cancelada. O cliente já tinha pago a comida por Pix: ela continua em Pedidos antecipados pra você combinar o estorno." : "Reserva de "+(x.nome||"cliente")+" cancelada.");
+    toast(res&&res.taxa_paga ? "Reserva de "+(x.nome||"cliente")+" cancelada. A taxa de R$ 15 já tinha sido paga: combine a devolução com o cliente."+(res.pedido_pago?" A comida paga continua em Pedidos antecipados.":"") : res&&res.pedido_pago ? "Reserva cancelada. O cliente já tinha pago a comida por Pix: ela continua em Pedidos antecipados pra você combinar o estorno." : "Reserva de "+(x.nome||"cliente")+" cancelada.");
     await carregaAdmin(); carregaOcupHoje();
   });
 }
