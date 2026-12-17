@@ -34,6 +34,15 @@ const fone = WHATSAPP ? `(${WHATSAPP.slice(2,4)}) ${WHATSAPP.slice(4,9)}-${WHATS
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+
+  <!-- Google Analytics 4 (conta pessoal do Cleodon) -->
+  <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-FBBXQK8S2L"></script>
+  <script is:inline>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-FBBXQK8S2L');
+  </script>
 </head>
 <body class="min-h-screen flex flex-col">
   <a href="#conteudo" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 bg-verde text-preto px-3 py-2 rounded">Pular para o conteúdo</a>
