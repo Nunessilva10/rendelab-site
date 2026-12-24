@@ -11,6 +11,8 @@ const paginas = [
   '/planos/',
   '/cases/',
   '/lab/',
+  '/demonstracao/',
+  '/marca/',
   '/blog/',
   '/blog/site-ou-instagram/',
   '/blog/quanto-investir-em-anuncio/',

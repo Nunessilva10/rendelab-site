@@ -1,0 +1,168 @@
+---
+import Base from '../layouts/Base.astro';
+import Topo from '../components/Topo.astro';
+import CtaFinal from '../components/CtaFinal.astro';
+---
+<Base title="Demo do aplicativo de pedidos" description="Teste como funciona um aplicativo de pedidos: faça um pedido no celular do cliente e veja chegar na hora no painel do dono.">
+  <Topo trilha="Demo" pai={{ href: '/servicos/aplicativos/', label: 'Aplicativos' }} titulo="Peça de um lado, veja chegar do outro." texto="Do lado esquerdo está o celular do cliente. Do direito, o painel do dono. Mexa à vontade: é uma hamburgueria de exemplo e nada é enviado de verdade." />
+  <section class="dm">
+    <div class="mx-auto max-w-6xl px-5 py-10 md:py-16">
+      <div class="dm-bar">
+        <button type="button" class="neon" id="dm-auto">Assistir sozinho</button>
+        <button type="button" class="vidro-b" id="dm-zerar">Recomeçar</button>
+      </div>
+      <div class="dm-abas" role="group" aria-label="Escolher a tela">
+        <button type="button" data-lado="c" aria-pressed="true">Celular do cliente<i hidden></i></button>
+        <button type="button" data-lado="d" aria-pressed="false">Painel do dono<i hidden></i></button>
+      </div>
+      <p id="dm-dica" aria-live="polite">Comece adicionando um item no celular.</p>
+      <div class="dm-g" data-ver="c">
+        <div class="dm-c"><p class="dm-t">Celular do cliente</p><div class="dm-fone"><div id="dm-cli"></div></div></div>
+        <div class="dm-fio" aria-hidden="true"><b></b></div>
+        <div class="dm-d"><p class="dm-t">Painel do dono</p><div class="dm-painel" id="dm-dono"></div></div>
+      </div>
+      <p class="mt-8 text-sm text-cinza max-w-[70ch]">Demonstração com nome, itens e preços inventados. No aplicativo de verdade entram a sua marca, as suas fotos, os seus preços e só as funções que o seu negócio precisa.</p>
+    </div>
+  </section>
+  <CtaFinal titulo="Quer um desse com a sua marca?" texto="Me conta como o pedido chega hoje. A gente monta um modelo com os seus produtos para você testar no celular antes de pagar." />
+
+  <script>
+    type Item = { id: string; cat: string; n: string; d: string; p: number; a: string; fora?: boolean };
+    type Pedido = { n: number; nome: string; onde: string; obs: string; itens: { n: string; q: number }[]; total: number; et: number; hora: string; meu?: boolean; nota?: number };
+    const svg = (x: string) => `<svg viewBox="0 0 64 64" aria-hidden="true">${x}</svg>`;
+    const burger = (m: string) => svg(`<path d="M10 28C10 15 21 10 32 10s22 5 22 18z" fill="#E59A45"/><path d="M22 18l2 2M32 15v3M42 18l-2 2" stroke="#FCE3BC" stroke-width="2.4" stroke-linecap="round"/><path d="M8 31q6 6 12 0t12 0 12 0 12 0v5H8z" fill="#5FBF5A"/>${m}<path d="M10 48h44v2c0 4-3 6-6 6H16c-3 0-6-2-6-6z" fill="#D98A38"/>`);
+    const base = (): Item[] => [
+      { id: 'cl', cat: 'Lanches', n: 'Clássico', d: 'Pão, carne 120 g, queijo e salada', p: 22, a: burger('<rect x="9" y="37" width="46" height="9" rx="4" fill="#7A4326"/><path d="M12 36h40l-7 7-6-6z" fill="#F6C445"/>') },
+      { id: 'du', cat: 'Lanches', n: 'Duplo da casa', d: 'Duas carnes, queijo e molho', p: 31, a: burger('<rect x="9" y="35" width="46" height="6" rx="3" fill="#7A4326"/><rect x="9" y="42" width="46" height="6" rx="3" fill="#7A4326"/><path d="M12 40h40l-6 5-6-4z" fill="#F6C445"/>') },
+      { id: 've', cat: 'Lanches', n: 'Veggie', d: 'Grão de bico, tomate e folhas', p: 24, a: burger('<rect x="9" y="38" width="46" height="8" rx="4" fill="#B98A3A"/><rect x="13" y="35" width="38" height="4" rx="2" fill="#E5533D"/>') },
+      { id: 'ba', cat: 'Porções', n: 'Batata frita', d: 'Porção para dois', p: 18, a: svg('<g fill="#F6C445"><rect x="17" y="12" width="6" height="28" rx="1"/><rect x="25" y="7" width="6" height="32" rx="1"/><rect x="33" y="10" width="6" height="30" rx="1"/><rect x="41" y="14" width="6" height="26" rx="1"/></g><path d="M12 30q20 9 40 0l-5 26H17z" fill="#E5533D"/><path d="M28 40h8v8h-8z" fill="#fff" opacity=".85"/>') },
+      { id: 'an', cat: 'Porções', n: 'Anéis de cebola', d: 'Oito unidades', p: 20, a: svg('<g fill="none" stroke="#E0A04A" stroke-width="7"><circle cx="24" cy="36" r="12"/><circle cx="41" cy="27" r="11"/><circle cx="40" cy="45" r="9"/></g>') },
+      { id: 're', cat: 'Bebidas', n: 'Refrigerante lata', d: '350 ml, gelado', p: 6, a: svg('<rect x="20" y="10" width="24" height="46" rx="5" fill="#E5533D"/><rect x="20" y="10" width="24" height="6" rx="3" fill="#C9CED4"/><rect x="20" y="50" width="24" height="6" rx="3" fill="#C9CED4"/><path d="M20 38q12-12 24-6v8q-12-5-24 5z" fill="#fff"/>') },
+      { id: 'li', cat: 'Bebidas', n: 'Limonada', d: 'Copo de 400 ml', p: 9, a: svg('<path d="M16 16h32l-4 40H20z" fill="#EAF7D8"/><path d="M17.500 28h29L44 56H20z" fill="#C6E86B"/><circle cx="44" cy="17" r="9" fill="#8CCB3F"/><circle cx="44" cy="17" r="5.500" fill="#DDF0A9"/><path d="M30 6l3 30" stroke="#fff" stroke-width="3"/>') },
+    ];
+    const ETAPAS = ['Recebido', 'Em produção', 'Pronto', 'Entregue'];
+    const PROX = ['Começar a fazer', 'Marcar como pronto', 'Entregar'];
+    const R = (v: number) => 'R$ ' + v.toFixed(2).replace('.', ',');
+    const esc = (t: string) => t.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+    const $ = (id: string) => document.getElementById(id)!;
+    const cli = $('dm-cli'), dono = $('dm-dono'), grade = document.querySelector<HTMLElement>('.dm-g')!, fio = document.querySelector<HTMLElement>('.dm-fio')!;
+    let itens: Item[], sacola: Record<string, number>, pedidos: Pedido[], tela: string, cat: string, aba: string, num: number, selos: number, form: { nome: string; onde: string; obs: string }, rodada = 0, novo = 0;
+    const hora = () => new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+    const zerar = () => {
+      rodada++; itens = base(); sacola = {}; tela = 'menu'; cat = 'Lanches'; aba = 'pedidos'; num = 24; selos = 6; novo = 0; form = { nome: '', onde: 'Mesa 04', obs: '' };
+      pedidos = [{ n: 23, nome: 'Bruna', onde: 'Retirada', obs: '', itens: [{ n: 'Veggie', q: 1 }, { n: 'Limonada', q: 1 }], total: 33, et: 1, hora: '19:32' }, { n: 22, nome: 'Marcelo', onde: 'Mesa 02', obs: 'Sem cebola', itens: [{ n: 'Clássico', q: 2 }], total: 44, et: 3, hora: '19:10', nota: 5 }];
+      dica('Comece adicionando um item no celular.'); $('dm-auto').textContent = 'Assistir sozinho'; aviso('c', false); aviso('d', false); ver('c'); pinta();
+    };
+    const dica = (t: string) => { $('dm-dica').textContent = t; };
+    const aviso = (lado: string, on: boolean) => { const i = document.querySelector<HTMLElement>(`.dm-abas [data-lado=${lado}] i`)!; i.hidden = !on || grade.dataset.ver === lado; };
+    const ver = (lado: string) => { grade.dataset.ver = lado; document.querySelectorAll('.dm-abas button').forEach((b) => b.setAttribute('aria-pressed', String((b as HTMLElement).dataset.lado === lado))); const i = document.querySelector<HTMLElement>(`.dm-abas [data-lado=${lado}] i`)!; i.hidden = true; };
+    // no celular, mantém a tela da demo inteira à vista quando troca de lado ou de tela
+    const sobe = () => { if (innerWidth >= 900) return; const y = document.querySelector('.dm-abas')!.getBoundingClientRect().top; if (y < 50 || y > 150) scrollTo({ top: scrollY + y - 74, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' }); };
+    const manda = (para: string) => { fio.className = 'dm-fio'; void fio.offsetWidth; fio.className = 'dm-fio vai-' + para; const alvo = para === 'd' ? document.querySelector('.dm-painel')! : document.querySelector('.dm-fone')!; alvo.classList.remove('pisca'); setTimeout(() => alvo.classList.add('pisca'), 350); aviso(para, true); };
+    const qtd = () => Object.values(sacola).reduce((a, b) => a + b, 0);
+    const total = () => itens.reduce((a, i) => a + (sacola[i.id] || 0) * i.p, 0);
+    const meu = () => pedidos.find((p) => p.meu);
+    function cliente() {
+      const topo = `<div class="cl-t"><span class="cl-l">HM</span><div><b>Hamburgueria Modelo</b><small><i></i>Aberto até 23h</small></div></div>`;
+      if (tela === 'menu') {
+        const cs = [...new Set(itens.map((i) => i.cat))], m = meu();
+        return topo + (m && m.et < 3 ? `<button class="cl-ac" data-a="ir" data-v="acomp"><b>Pedido ${m.n}</b><span>${ETAPAS[m.et]}</span></button>` : '') + `<div class="cl-cs">${cs.map((c) => `<button data-a="cat" data-v="${c}" class="${c === cat ? 'on' : ''}">${c}</button>`).join('')}</div><div class="cl-is">` +
+          itens.filter((i) => i.cat === cat).map((i) => `<div class="cl-i ${i.fora ? 'fora' : ''}"><span class="cl-f">${i.a}</span><div><b>${i.n}</b><small>${i.d}</small><em>${R(i.p)}</em></div>${i.fora ? '<u>Esgotado</u>' : `<button data-a="mais" data-v="${i.id}" aria-label="Adicionar ${i.n}">${sacola[i.id] ? sacola[i.id] : '+'}</button>`}</div>`).join('') +
+          `</div>` + (qtd() ? `<button class="cl-b" data-a="ir" data-v="sacola"><span>${qtd()}</span>Ver sacola<b>${R(total())}</b></button>` : `<div class="cl-fi"><b>Cartão fidelidade</b><span>${'<i class="ok"></i>'.repeat(selos)}${'<i></i>'.repeat(10 - selos)}</span><small>${10 - selos ? `Faltam ${10 - selos} para ganhar um lanche` : 'Você ganhou um lanche!'}</small></div>`);
+      }
+      if (tela === 'sacola') return `<div class="cl-v"><button data-a="ir" data-v="menu" aria-label="Voltar ao cardápio">←</button><b>Sua sacola</b></div><div class="cl-is">` +
+          itens.filter((i) => sacola[i.id]).map((i) => `<div class="cl-s"><div><b>${i.n}</b><small>${R(i.p * sacola[i.id])}</small></div><span><button data-a="menos" data-v="${i.id}" aria-label="Tirar um ${i.n}">−</button>${sacola[i.id]}<button data-a="mais" data-v="${i.id}" aria-label="Mais um ${i.n}">+</button></span></div>`).join('') +
+          `<div class="cl-o" role="group" aria-label="Onde receber">${['Mesa 04', 'Retirada', 'Entrega'].map((o) => `<button data-a="onde" data-v="${o}" class="${form.onde === o ? 'on' : ''}">${o}</button>`).join('')}</div><label>Seu nome<input data-c="nome" maxlength="24" value="${esc(form.nome)}" placeholder="Ex.: Maria" autocomplete="off"></label><label>Observação<input data-c="obs" maxlength="60" value="${esc(form.obs)}" placeholder="Ex.: sem cebola" autocomplete="off"></label></div><button class="cl-b" data-a="enviar">Enviar pedido<b>${R(total())}</b></button>`;
+      const m = meu()!; const fila = pedidos.filter((p) => p.et < 2 && p.n < m.n).length;
+      return `<div class="cl-v"><button data-a="ir" data-v="menu" aria-label="Voltar ao cardápio">←</button><b>Pedido ${m.n}</b></div><div class="cl-is"><div class="cl-st"><strong>${['Pedido recebido!', 'Já estamos preparando', 'Seu pedido está pronto!', 'Bom apetite!'][m.et]}</strong><small>${m.et < 2 ? (fila ? `${fila} pedido na sua frente` : 'Você é o próximo da fila') : m.et === 2 ? (m.onde === 'Retirada' ? 'Pode vir buscar no balcão' : 'Já estamos levando até você') : 'Você ganhou 1 selo no cartão fidelidade'}</small><ol>${ETAPAS.map((e, i) => `<li class="${i <= m.et ? 'ok' : ''} ${i === m.et ? 'ag' : ''}"><i></i>${e}</li>`).join('')}</ol></div>` +
+        (m.et === 3 ? `<div class="cl-n"><b>${m.nota ? 'Obrigado pela nota!' : 'Como foi?'}</b><span>${[1, 2, 3, 4, 5].map((n) => `<button data-a="nota" data-v="${n}" aria-label="${n} estrelas" class="${(m.nota || 0) >= n ? 'on' : ''}">★</button>`).join('')}</span></div>` : '') + `<div class="cl-r">${m.itens.map((i) => `<p><span>${i.q}x ${i.n}</span></p>`).join('')}<p><b>Total</b><b>${R(m.total)}</b></p></div></div>` + (m.et === 3 ? `<button class="cl-b" data-a="outro">Fazer outro pedido</button>` : '');
+    }
+    function painel() {
+      const v = pedidos.reduce((a, p) => a + p.total, 0), ns = pedidos.filter((p) => p.nota);
+      const media = ns.length ? (ns.reduce((a, p) => a + p.nota!, 0) / ns.length).toFixed(1).replace('.', ',') : '–';
+      let h = `<div class="dn-k"><div><span>Pedidos</span><b>${pedidos.length}</b></div><div><span>Vendido</span><b>${R(v)}</b></div><div><span>Nota</span><b>${media}</b></div></div><div class="dn-a">${[['pedidos', 'Pedidos'], ['cardapio', 'Cardápio']].map(([k, t]) => `<button data-a="aba" data-v="${k}" class="${aba === k ? 'on' : ''}">${t}</button>`).join('')}</div>`;
+      if (aba === 'cardapio') h += `<p class="dn-p">Mude um preço ou marque como esgotado e olhe o celular do cliente.</p>` + itens.map((i) => `<div class="dn-i ${i.fora ? 'fora' : ''}"><b>${i.n}</b><span class="dn-q"><button data-a="preco" data-v="${i.id}:-1" aria-label="Baixar o preço de ${i.n}">−</button>${R(i.p)}<button data-a="preco" data-v="${i.id}:1" aria-label="Subir o preço de ${i.n}">+</button></span><button class="dn-e" data-a="fora" data-v="${i.id}">${i.fora ? 'Voltar a vender' : 'Esgotou'}</button></div>`).join('');
+      else h += [...pedidos].sort((a, b) => +(a.et === 3) - +(b.et === 3) || b.n - a.n).map((p) => `<div class="dn-c ${p.et === 3 ? 'fim' : ''} ${p.n === novo ? 'novo' : ''}"><div class="dn-h"><b>${p.n} · ${esc(p.nome)}</b><em class="e${p.et}">${ETAPAS[p.et]}</em></div><p>${p.itens.map((i) => `${i.q}x ${i.n}`).join(', ')}</p>${p.obs ? `<p class="dn-o">Obs.: ${esc(p.obs)}</p>` : ''}<div class="dn-r"><span>${p.onde} · ${p.hora}${p.nota ? ' · ' + '★'.repeat(p.nota) : ''}</span><strong>${R(p.total)}</strong></div>${p.et < 3 ? `<button class="dn-b" data-a="etapa" data-v="${p.n}">${PROX[p.et]}</button>` : ''}</div>`).join('');
+      return h;
+    }
+    const pinta = () => { const r = cli.querySelector('.cl-is')?.scrollTop || 0, t = cli.dataset.t; cli.innerHTML = cliente(); cli.dataset.t = tela; if (t === tela) { const n = cli.querySelector('.cl-is'); if (n) n.scrollTop = r; } else { cli.classList.remove('troca'); void cli.offsetWidth; cli.classList.add('troca'); } dono.innerHTML = painel(); };
+    const acao = (a: string, v: string) => {
+      const it = itens.find((i) => i.id === v);
+      if (a === 'cat') cat = v;
+      if (a === 'ir') tela = v;
+      if (a === 'mais' && it && !it.fora) { sacola[v] = Math.min(20, (sacola[v] || 0) + 1); if (tela === 'menu') dica('Agora toque em Ver sacola.'); }
+      if (a === 'menos') { sacola[v]--; if (sacola[v] <= 0) delete sacola[v]; if (!qtd()) tela = 'menu'; }
+      if (a === 'onde') form.onde = v;
+      if (a === 'enviar' && qtd()) {
+        pedidos.forEach((p) => { p.meu = false; });
+        pedidos.push({ n: num, nome: form.nome.trim() || 'Cliente', onde: form.onde, obs: form.obs.trim(), itens: itens.filter((i) => sacola[i.id]).map((i) => ({ n: i.n, q: sacola[i.id] })), total: total(), et: 0, hora: hora(), meu: true });
+        novo = num++; sacola = {}; tela = 'acomp'; aba = 'pedidos'; dica('O pedido caiu no painel do dono. Avance as etapas por lá e olhe o celular.'); manda('d');
+      }
+      if (a === 'etapa') { const p = pedidos.find((x) => x.n === +v)!; p.et++; novo = 0; if (p.meu) { if (p.et === 3) selos = Math.min(10, selos + 1); tela = 'acomp'; dica(p.et === 3 ? 'O cliente pode dar uma nota agora.' : 'Viu? O celular do cliente mudou na hora.'); manda('c'); } }
+      if (a === 'nota') { const m = meu()!; m.nota = +v; dica('A nota apareceu no painel. Teste também a aba Cardápio.'); manda('d'); }
+      if (a === 'outro') { tela = 'menu'; form.obs = ''; }
+      if (a === 'aba') aba = v;
+      if (a === 'preco') { const [id, d] = v.split(':'); const i = itens.find((x) => x.id === id)!; i.p = Math.max(1, i.p + +d); if (tela === 'menu') cat = i.cat; dica('O preço já mudou no celular do cliente.'); manda('c'); }
+      if (a === 'fora' && it) { it.fora = !it.fora; delete sacola[v]; if (tela === 'sacola' && !qtd()) tela = 'menu'; if (tela === 'menu') cat = it.cat; dica(it.fora ? 'O item saiu do cardápio do cliente na hora.' : 'O item voltou para o cardápio.'); manda('c'); }
+      pinta();
+    };
+    const clique = (e: Event) => { const b = (e.target as HTMLElement).closest<HTMLElement>('[data-a]'); if (!b) return; if (e.isTrusted && tocando) para(); const { a, v } = b.dataset; if (a === 'ir' || a === 'enviar' || a === 'outro') sobe(); const raiz = e.currentTarget as HTMLElement; acao(a!, v || ''); raiz.querySelector<HTMLElement>(`[data-a="${a}"][data-v="${v}"]`)?.focus({ preventScroll: true }); };
+    cli.addEventListener('click', clique); dono.addEventListener('click', clique);
+    cli.addEventListener('input', (e) => { const i = e.target as HTMLInputElement; if (i.dataset.c) (form as any)[i.dataset.c] = i.value; });
+    document.querySelectorAll<HTMLElement>('.dm-abas button').forEach((b) => b.addEventListener('click', () => { ver(b.dataset.lado!); sobe(); }));
+    let tocando = false;
+    const para = () => { tocando = false; rodada++; $('dm-auto').textContent = 'Assistir sozinho'; dica('Agora é com você.'); };
+    const espera = (ms: number) => new Promise((ok) => setTimeout(ok, ms));
+    $('dm-zerar').addEventListener('click', () => { tocando = false; zerar(); });
+    $('dm-auto').addEventListener('click', async () => {
+      if (tocando) { para(); return; }
+      zerar(); tocando = true; const r = rodada; $('dm-auto').textContent = 'Parar'; sobe();
+      const passos: [string, string, string, string, number][] = [['c', 'mais', 'du', 'O cliente escolhe o lanche.', 1300], ['c', 'cat', 'Bebidas', 'Troca de categoria.', 1000], ['c', 'mais', 'li', 'Junta uma bebida.', 1200], ['c', 'ir', 'sacola', 'Abre a sacola.', 1500], ['c', 'enviar', '', 'Envia o pedido e ele cai no painel.', 2400], ['d', 'etapa', '24', 'O dono começa a fazer.', 2200], ['d', 'etapa', '24', 'Marca como pronto e o cliente fica sabendo.', 2200], ['d', 'etapa', '24', 'Entrega o pedido.', 2000], ['c', 'nota', '5', 'O cliente dá a nota.', 2200], ['c', 'outro', '', 'De volta ao cardápio.', 1100], ['d', 'aba', 'cardapio', 'O dono abre o cardápio.', 1500], ['d', 'fora', 'du', 'Acabou o Duplo? Um toque e ele sai do ar.', 2200]];
+      await espera(700);
+      for (const [lado, a, v, t, ms] of passos) {
+        if (r !== rodada) return; ver(lado);
+        const alvo = (lado === 'c' ? cli : dono).querySelector<HTMLElement>(`[data-a="${a}"]${v ? `[data-v="${v}"]` : ''}`); alvo?.classList.add('dedo'); await espera(480); if (r !== rodada) return;
+        if (a === 'enviar') form.nome = 'Maria'; acao(a, v); dica(t); await espera(ms);
+      }
+      if (r === rodada) { tocando = false; $('dm-auto').textContent = 'Assistir de novo'; dica('Agora é a sua vez de mexer.'); }
+    });
+    zerar();
+  </script>
+</Base>
+<style is:global>
+  .dm { background: radial-gradient(50% 40% at 70% 10%, rgba(43,227,138,.1), transparent), var(--color-preto); }
+  .dm-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1rem; } #dm-dica { color: var(--color-verde); font-weight: 500; min-height: 1.5em; margin-top: 1.4rem; } @media (max-width: 899px) { #dm-dica { min-height: 3em; margin-top: .8rem; line-height: 1.4; display: flex; align-items: center; } }
+  .dm-g { display: grid; grid-template-columns: 350px 90px 1fr; align-items: center; margin-top: 1.2rem; } .dm-c, .dm-d { min-width: 0; align-self: start; } .dm-t { font: 500 .85rem var(--font-code); color: var(--color-cinza); margin-bottom: .8rem; }
+  .dm-fio { height: 3px; border-radius: 9px; background: rgba(244,244,239,.12); position: relative; margin: 0 10px; } .dm-fio b { position: absolute; top: -5px; left: 0; width: 13px; height: 13px; border-radius: 30%; background: var(--color-verde); box-shadow: 0 0 18px 3px rgba(43,227,138,.8); opacity: 0; }
+  .dm-fio.vai-d b { animation: dm-vai .6s ease; } .dm-fio.vai-c b { animation: dm-vai .6s ease reverse; } @keyframes dm-vai { 0% { left: 0; opacity: 1; } 99% { left: calc(100% - 13px); opacity: 1; } 100% { opacity: 0; } }
+  .pisca { animation: dm-p 1s ease; } @keyframes dm-p { 25% { box-shadow: 0 0 0 3px var(--color-verde), 0 0 50px rgba(43,227,138,.5); } }
+  .dm-fone { height: 680px; border-radius: 44px; border: 9px solid #232A33; background: #F7F6F1; color: #17191E; overflow: hidden; } #dm-cli { height: 100%; display: flex; flex-direction: column; padding: 18px 16px 14px; } #dm-cli.troca { animation: dm-in .3s ease; } @keyframes dm-in { from { opacity: 0; transform: translateX(14px); } }
+  .cl-t { display: flex; gap: 12px; align-items: center; } .cl-l { width: 46px; height: 46px; border-radius: 14px; background: #C8402B; color: #fff; display: grid; place-items: center; font: 700 1rem var(--font-titulo); } .cl-t b { font: 700 1.08rem var(--font-titulo); display: block; } .cl-t small { color: #5A5F68; display: flex; gap: 6px; align-items: center; } .cl-t small i { width: 8px; height: 8px; border-radius: 50%; background: #12A866; }
+  .cl-ac { margin-top: 12px; display: flex; justify-content: space-between; background: #17191E; color: #fff; border-radius: 14px; padding: 12px 14px; font-size: .9rem; cursor: pointer; } .cl-ac span { color: #2BE38A; font-weight: 600; }
+  .cl-cs { display: flex; gap: 6px; margin: 14px 0 6px; } .cl-cs button, .cl-o button { flex: 1; min-height: 42px; border-radius: 12px; background: #E9E7DF; font-size: .88rem; font-weight: 600; cursor: pointer; } .cl-cs .on, .cl-o .on { background: #C8402B; color: #fff; }
+  .cl-is { flex: 1; overflow-y: auto; min-height: 0; padding-bottom: 8px; scrollbar-width: none; } .cl-is::-webkit-scrollbar { display: none; }
+  .cl-i { display: flex; gap: 12px; align-items: center; background: #fff; border-radius: 18px; padding: 12px; margin-top: 10px; border: 1px solid #E6E3DA; } .cl-f { width: 70px; height: 70px; border-radius: 14px; background: #F6E7D2; display: grid; place-items: center; flex-shrink: 0; } .cl-f svg { width: 54px; } .cl-i > div { flex: 1; min-width: 0; } .cl-i b { display: block; } .cl-i small { color: #5A5F68; font-size: .8rem; line-height: 1.3; display: block; } .cl-i em { font-style: normal; font-weight: 700; color: #B03522; font-size: .92rem; }
+  .cl-i > button { width: 44px; height: 44px; border-radius: 14px; background: #C8402B; color: #fff; font-size: 1.2rem; font-weight: 700; cursor: pointer; flex-shrink: 0; } .cl-i.fora { opacity: .55; } .cl-i u { font-size: .8rem; font-weight: 600; text-decoration: none; }
+  .cl-b { margin-top: 10px; min-height: 54px; border-radius: 16px; background: #C8402B; color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 12px; cursor: pointer; animation: dm-sobe .3s ease; } .cl-b span { background: rgba(255,255,255,.25); border-radius: 8px; padding: 2px 9px; } @keyframes dm-sobe { from { transform: translateY(20px); opacity: 0; } }
+  .cl-fi { background: #17191E; color: #fff; border-radius: 16px; padding: 14px; margin-top: 10px; } .cl-fi span { display: flex; gap: 5px; margin: 8px 0 6px; } .cl-fi i { flex: 1; aspect-ratio: 1; border-radius: 50%; border: 2px solid #4A515C; } .cl-fi i.ok { background: #F6C445; border-color: #F6C445; } .cl-fi small { color: #C3C8CE; }
+  .cl-v { display: flex; align-items: center; gap: 12px; } .cl-v button { width: 44px; height: 44px; border-radius: 14px; background: #E9E7DF; font-size: 1.2rem; cursor: pointer; } .cl-v b { font: 700 1.2rem var(--font-titulo); }
+  .cl-s { display: flex; justify-content: space-between; align-items: center; background: #fff; border-radius: 16px; padding: 12px 14px; margin-top: 10px; border: 1px solid #E6E3DA; } .cl-s b, .cl-s small { display: block; } .cl-s small { color: #5A5F68; } .cl-s span { display: flex; align-items: center; gap: 10px; font-weight: 700; } .cl-s button { width: 40px; height: 40px; border-radius: 12px; background: #E9E7DF; font-size: 1.1rem; cursor: pointer; }
+  .cl-o { display: flex; gap: 6px; margin-top: 16px; } .cl-is label { display: block; margin-top: 12px; font-size: .85rem; font-weight: 600; } .cl-is input { display: block; width: 100%; height: 46px; margin-top: 4px; border-radius: 12px; border: 1px solid #CFCBBF; background: #fff; padding: 0 12px; font-size: 16px; font-weight: 400; }
+  .cl-st { background: #17191E; color: #fff; border-radius: 20px; padding: 20px; margin-top: 14px; } .cl-st strong { display: block; font: 700 1.4rem/1.15 var(--font-titulo); } .cl-st small { color: #C3C8CE; display: block; margin-top: 6px; } .cl-st ol { margin-top: 18px; display: grid; gap: 14px; } .cl-st li { display: flex; gap: 12px; align-items: center; color: #7D8793; } .cl-st li i { width: 16px; height: 16px; border-radius: 50%; border: 2px solid #4A515C; } .cl-st li.ok { color: #fff; } .cl-st li.ok i { background: #2BE38A; border-color: #2BE38A; } .cl-st li.ag i { box-shadow: 0 0 0 5px rgba(43,227,138,.25); }
+  .cl-n { background: #fff; border-radius: 18px; padding: 14px; margin-top: 10px; text-align: center; border: 1px solid #E6E3DA; } .cl-n b { display: block; } .cl-n button { width: 44px; height: 46px; font-size: 1.8rem; color: #CFCBBF; cursor: pointer; } .cl-n .on { color: #E9A512; } .cl-r { margin-top: 10px; padding: 0 6px; font-size: .9rem; } .cl-r p { display: flex; justify-content: space-between; padding: 5px 0; }
+  .dm-painel { height: 680px; overflow-y: auto; border-radius: 26px; border: 1px solid rgba(244,244,239,.14); background: #12161C; padding: 20px; scrollbar-width: thin; scrollbar-color: #2A333E transparent; }
+  .dn-k { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; } .dn-k div { background: var(--color-superficie); border-radius: 14px; padding: 12px 14px; } .dn-k span { font-size: .8rem; color: var(--color-cinza); display: block; } .dn-k b { font: 700 1.35rem var(--font-titulo); white-space: nowrap; }
+  .dn-a { display: flex; gap: 8px; margin: 14px 0; } .dn-a button { flex: 1; min-height: 46px; border-radius: 12px; background: var(--color-superficie); font-weight: 600; cursor: pointer; } .dn-a .on { background: var(--color-verde); color: var(--color-preto); } .dn-p { color: var(--color-cinza); font-size: .92rem; margin-bottom: 10px; }
+  .dn-c { background: var(--color-superficie); border-radius: 16px; padding: 16px; margin-top: 10px; border: 1px solid transparent; } .dn-c.novo { border-color: var(--color-verde); animation: dm-novo .5s cubic-bezier(.2,1.2,.4,1); } @keyframes dm-novo { from { opacity: 0; transform: translateY(-18px); } } .dn-c.fim { opacity: .62; }
+  .dn-h, .dn-r { display: flex; justify-content: space-between; align-items: center; gap: 10px; } .dn-h b { font: 700 1.1rem var(--font-titulo); } .dn-h em { font-style: normal; font-size: .78rem; font-weight: 600; padding: 4px 11px; border-radius: 99px; background: #2A333E; white-space: nowrap; } .dn-h .e0 { background: #F6C445; color: #17191E; } .dn-h .e1 { background: #3E63DD; } .dn-h .e2 { background: var(--color-verde); color: var(--color-preto); }
+  .dn-c p { margin-top: 6px; color: #C9CED4; } .dn-c .dn-o { color: #F6C445; font-size: .9rem; } .dn-r { margin-top: 8px; font-size: .9rem; color: var(--color-cinza); } .dn-r strong { color: #fff; } .dn-b { width: 100%; margin-top: 12px; min-height: 46px; border-radius: 12px; background: var(--color-branco); color: var(--color-preto); font-weight: 700; cursor: pointer; } .dn-b:hover { background: var(--color-verde); }
+  .dn-i { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; background: var(--color-superficie); border-radius: 14px; padding: 10px 14px; margin-top: 8px; } .dn-i > b { flex: 1 1 120px; } .dn-i.fora > b { text-decoration: line-through; opacity: .6; } .dn-q { display: flex; align-items: center; gap: 8px; font-size: .92rem; white-space: nowrap; } .dn-q button { width: 40px; height: 40px; border-radius: 10px; background: #2A333E; cursor: pointer; } .dn-e { min-height: 40px; padding: 0 12px; border-radius: 10px; border: 1px solid rgba(244,244,239,.25); font-size: .85rem; font-weight: 600; cursor: pointer; } .dn-i.fora .dn-e { background: var(--color-verde); color: var(--color-preto); }
+  .dedo { outline: 3px solid var(--color-verde) !important; outline-offset: 3px; }
+  .dm-abas { display: none; }
+  @media (max-width: 899px) {
+    .dm-abas { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: var(--color-superficie); border-radius: 16px; padding: 5px; margin-top: 1.2rem; } .dm-abas button { position: relative; min-height: 48px; border-radius: 12px; font-weight: 600; font-size: .92rem; } .dm-abas [aria-pressed=true] { background: var(--color-verde); color: var(--color-preto); } .dm-abas i { position: absolute; right: 8px; top: 8px; width: 11px; height: 11px; border-radius: 50%; background: #F6C445; animation: dm-b 1s infinite alternate; } .dm-abas i[hidden] { display: none; } @keyframes dm-b { to { transform: scale(1.4); } }
+    .dm-g { display: block; margin-top: .6rem; } .dm-fio, .dm-t { display: none; } .dm-g[data-ver=c] .dm-d, .dm-g[data-ver=d] .dm-c { display: none; } .dm-fone { height: 640px; max-width: 400px; margin: auto; border-radius: 38px; border-width: 7px; } .dm-painel { height: 640px; padding: 14px; } .dn-k div { padding: 10px; } .dn-k b { font-size: 1.05rem; }
+  }
+  @media (max-width: 899px) { body:has(.dm) a[aria-label="Chamar no WhatsApp"].fixed, body:has(.dm) #voltar-topo { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .pisca, .dm-fio b, .dn-c.novo, #dm-cli.troca, .cl-b, .dm-abas i { animation: none !important; } }
+</style>
