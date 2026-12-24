@@ -19,5 +19,5 @@ export const RAZAO = '';
 // Endereço do webhook do n8n que recebe o pedido de diagnóstico por e-mail.
 // Vazio = o botão abre o programa de e-mail da pessoa com tudo preenchido.
 export const WEBHOOK_DIAGNOSTICO = '';
-// Foto do Cleodon na home (vertical, 4:5). Original: B:/ACERVO/Camera/CLEODON/1759204042837.jpg (terno). Alternativa: /img/cleodon-paris-2.webp
-export const FOTO_CLEODON = '/img/cleodon.webp';
+// Foto do Cleodon na home (vertical, 4:5). Escolhida por ele em 24/12/2026. Original: OneDrive/Imagens/3x4/3615cdcc-7aaf-4a37-be6d-a4e703489016.png. Anterior: /img/cleodon.webp
+export const FOTO_CLEODON = '/img/cleodon-retrato.webp';
