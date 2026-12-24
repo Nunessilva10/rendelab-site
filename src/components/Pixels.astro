@@ -1,8 +1,49 @@
 ---
-// Escada de pixels que cresce para a direita (abertura da home e topo das páginas)
+// Mosaico de pecas arredondadas que se monta crescendo para a direita e acende com o mouse
 const { colunas = 13, topo = 12, class: c = '' } = Astro.props;
 const barras = Array.from({ length: colunas }, (_, i) => ({ h: Math.round(2 + Math.pow(i / (colunas - 1), 1.55) * topo), i }));
+// formas: q = quadrado macio, o = bola, a/b/c/d = um canto bem redondo, f = folha
+const FORMAS = ['q', 'a', 'q', 'o', 'c', 'q', 'f', 'q', 'b', 'd', 'q'];
+const forma = (i, k, h) => (k === h - 1 ? 'q' : FORMAS[(i * 5 + k * 3 + ((i * k) % 4)) % FORMAS.length]);
+const cor = (i, k) => ((i * 7 + k * 5) % 11 === 0 ? 'px-b' : (i * 3 + k * 7) % 9 === 0 ? 'px-e' : '');
 ---
-    <div class={`pixels ${c}`} aria-hidden="true">
-      {barras.map((b) => (<div class="px-col" style={`--i:${b.i}`}>{Array.from({ length: b.h }).map((_, k) => (<i style={`--k:${k}`} class={(b.i * 7 + k * 5) % 11 === 0 ? 'px-b' : (b.i * 3 + k * 7) % 9 === 0 ? 'px-e' : ''}></i>))}</div>))}
+    <div class={`pixels ${c}`} aria-hidden="true" data-pixels>
+      {barras.map((b) => (<div class="px-col" style={`--i:${b.i}`}>{Array.from({ length: b.h }).map((_, k) => (<i style={`--k:${k}`} class={`px-${forma(b.i, k, b.h)}-f ${cor(b.i, k)}`}><b></b></i>))}</div>))}
     </div>
+    <script>
+      // As pecas acendem perto do mouse (ou do toque) e apagam devagar, deixando rastro
+      const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      document.querySelectorAll<HTMLElement>('[data-pixels]').forEach((el) => {
+        const area = el.parentElement!;
+        const pecas = [...el.querySelectorAll<HTMLElement>('i')];
+        let pos: { x: number; y: number; r: number }[] = [];
+        const medir = () => { const a = area.getBoundingClientRect(); pos = pecas.map((p) => { const q = p.getBoundingClientRect(); return { x: q.left - a.left + q.width / 2, y: q.top - a.top + q.height / 2, r: q.width }; }); };
+        const luz = pecas.map(() => 0); let alvo: { x: number; y: number } | null = null; let rodando = false; const ondas: { x: number; y: number; t: number }[] = [];
+        const passo = (agora: number) => {
+          let vivo = false;
+          pecas.forEach((p, n) => {
+            const c = pos[n]; let f = 0;
+            if (alvo) f = Math.max(0, 1 - Math.hypot(c.x - alvo.x, c.y - alvo.y) / (c.r * 3));
+            for (const o of ondas) { const d = Math.abs(Math.hypot(c.x - o.x, c.y - o.y) - (agora - o.t) * 0.75); f = Math.max(f, (1 - d / (c.r * 1.6)) * (1 - (agora - o.t) / 1300)); }
+            const novo = f > luz[n] ? luz[n] + (f - luz[n]) * 0.45 : luz[n] * 0.94;
+            const v = novo < 0.01 ? 0 : novo;
+            if (v !== luz[n]) { luz[n] = v; p.style.setProperty('--luz', v.toFixed(3)); }
+            if (v > 0) vivo = true;
+          });
+          while (ondas.length && agora - ondas[0].t > 1300) ondas.shift();
+          if (vivo || ondas.length) requestAnimationFrame(passo); else rodando = false;
+        };
+        const ligar = () => { if (!rodando) { rodando = true; requestAnimationFrame(passo); } };
+        const ponto = (e: PointerEvent) => { const a = area.getBoundingClientRect(); return { x: e.clientX - a.left, y: e.clientY - a.top }; };
+        area.addEventListener('pointerenter', medir);
+        // de tempos em tempos sai uma onda sozinha, do canto de baixo (no celular nao tem mouse)
+        const sozinha = () => { const a = area.getBoundingClientRect(); if (!alvo && !document.hidden && a.bottom > 80 && a.top < innerHeight && el.offsetWidth) { medir(); ondas.push({ x: a.width, y: a.height, t: performance.now() }); ligar(); } };
+        if (!calmo) { setTimeout(sozinha, 2400); setInterval(sozinha, 7000); }
+        addEventListener('resize', () => { pos = []; });
+        area.addEventListener('pointermove', (e) => { if (!pos.length) medir(); alvo = ponto(e); ligar(); });
+        area.addEventListener('pointerleave', () => { alvo = null; });
+        area.addEventListener('pointerdown', (e) => { if (calmo) return; medir(); ondas.push({ ...ponto(e), t: performance.now() }); ligar(); });
+        area.addEventListener('pointerup', (e) => { if (e.pointerType !== 'mouse') alvo = null; });
+        area.addEventListener('pointercancel', () => { alvo = null; });
+      });
+    </script>
