@@ -4,7 +4,7 @@ import CtaFinal from '../components/CtaFinal.astro';
 import Titulo from '../components/Titulo.astro';
 import Icone from '../components/Icone.astro';
 import Diagnostico from '../components/Diagnostico.astro';
-import Pixels from '../components/Pixels.astro';
+import Barras from '../components/Barras.astro';
 import Passagem from '../components/Passagem.astro';
 import Faq from '../components/Faq.astro';
 import { LINK_CONTATO, FOTO_CLEODON } from '../config';
@@ -42,7 +42,7 @@ const faq = [
   <!-- 1 · abertura -->
   <section id="hero" class="hero">
     <div class="hero-luz" aria-hidden="true"></div>
-    <Pixels />
+    <Barras />
     <div class="relative mx-auto max-w-6xl px-5 w-full">
       <p class="olho"><i></i>Tecnologia e marketing em Paulista, PE</p>
       <h1 class="hero-t" aria-label="Mais gente vendo, chamando e comprando de você.">
@@ -131,7 +131,7 @@ const faq = [
           <p class="mt-4 text-cinza text-lg leading-relaxed max-w-[44ch]">Todo mês você recebe um relatório que dá para ler em dois minutos, com o que funcionou e o que a gente vai mudar.</p>
           <a href="#diagnostico" class="neon mt-8">Quero ver meus números <span aria-hidden="true">→</span></a>
         </div>
-        <div class="fone-a">
+        <div class="fone-a" data-reveal>
           <div class="fone" role="img" aria-label="Exemplo de relatório no celular">
             <div class="fn-top"><span>09:41</span><i></i><span>5G</span></div>
             <p class="fn-tag"><i></i>exemplo de relatório</p>
@@ -139,7 +139,7 @@ const faq = [
             <p class="fn-n"><b data-conta="128">128</b><em>▲ 42%</em></p>
             <svg viewBox="0 0 260 96" class="fn-g"><defs><linearGradient id="fg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2BE38A" stop-opacity=".45"/><stop offset="1" stop-color="#2BE38A" stop-opacity="0"/></linearGradient></defs><path class="fn-a" d="M0 82C30 78 40 66 66 68S104 50 130 52S170 30 196 32S236 12 260 8V96H0Z" fill="url(#fg)"/><path class="fn-c" pathLength="1" d="M0 82C30 78 40 66 66 68S104 50 130 52S170 30 196 32S236 12 260 8" fill="none" stroke="#2BE38A" stroke-width="3"/><circle cx="257" cy="9" r="4.500" fill="#F4F4EF"/></svg>
             <div class="fn-k"><div><span>Investido</span><b>R$ 600</b></div><div><span>Por contato</span><b>R$ 4,69</b></div></div>
-            {[['Instagram', 58], ['Google', 31], ['Indicação', 11]].map(([n, v], k) => (<div class="fn-b" style={`--v:${v}%;--k:${k}`}><span>{n}</span><i></i><b>{v}%</b></div>))}
+            {[['Instagram', 58], ['Google', 31], ['Indicação', 11]].map(([n, v], k) => (<div class="fn-b" data-reveal style={`--v:${v / 100};--i:${k * 2}`}><span>{n}</span><i></i><b><u data-conta={v}>{v}</u>%</b></div>))}
           </div>
         </div>
       </article>
@@ -167,8 +167,7 @@ const faq = [
       <div class="mt-24">
         <Titulo olho="Sem letra miúda" linha="O que acontece" verde="depois que você chama." />
         <ol class="linha-t mt-12" id="trilha">
-          <li class="trilha-p" aria-hidden="true"></li>
-          {etapas.map((e, i) => (<li class="etapa" style={`--i:${i}`}><i aria-hidden="true">{i + 1}</i><span>{e.q}</span><h3>{e.t}</h3><p>{e.d}</p></li>))}
+          {etapas.map((e, i) => (<li class="etapa" style={`--i:${i}`}><i aria-hidden="true">{i + 1}<svg viewBox="0 0 52 52"><path pathLength="1" d="M26 2H38A12 12 0 0 1 50 14V38A12 12 0 0 1 38 50H14A12 12 0 0 1 2 38V14A12 12 0 0 1 14 2Z" /></svg></i>{i < etapas.length - 1 && <em class="fio" aria-hidden="true"><b></b></em>}<span>{e.q}</span><h3>{e.t}</h3><p>{e.d}</p></li>))}
         </ol>
         <a href="/planos/" class="inline-flex mt-12 font-semibold border-b-2 border-preto pb-1">Comparar os planos mensais</a>
       </div>
@@ -206,30 +205,19 @@ const faq = [
         a.addEventListener('click', function () { abre(i); });
         a.addEventListener('keydown', function (e) { var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { e.preventDefault(); abre((i + d + abas.length) % abas.length, true); } });
       });
-      // trilha: bolinhas que descem fazendo curva (celular) ou seguem em linha (computador) e acendem conforme a pessoa rola
+      // trilha em neon: o contorno do 1 acende, a linha desce (ou anda, no computador) ate o 2, ele acende, e assim por diante
       (function () {
-        var ol = document.getElementById('trilha'), cx = ol.querySelector('.trilha-p'), et = [].slice.call(ol.querySelectorAll('.etapa')), pts = [], larg = 0, feito = -1, espera = false, vh = innerHeight, deitada;
-        function monta() {
-          larg = innerWidth; vh = innerHeight; deitada = larg >= 800; cx.textContent = ''; pts = []; feito = -1;
-          var c = et.map(function (e) { return deitada ? e.offsetLeft + 20 : e.offsetTop + 20; }), fim = deitada ? ol.offsetWidth : ol.offsetHeight - 6, f = document.createDocumentFragment();
-          c.forEach(function (a, i) {
-            var b = i < c.length - 1 ? c[i + 1] : fim, n = Math.max(2, Math.round((b - a) / 15));
-            for (var k = 0; k <= n; k++) {
-              var d = a + (b - a) * k / n; if (k && (d - a < 30 || (i < c.length - 1 && b - d < 30))) continue; if (!k) { pts.push({ d: a, e: et[i] }); continue; }
-              var o = Math.sin(Math.PI * (d - a) / (b - a)) * (deitada ? 0 : i % 2 ? -13 : 13), m = document.createElement('i'), q = 5 + (k * 7 % 5);
-              m.style.cssText = 'width:' + q + 'px;height:' + q + 'px;border-radius:' + (50 - (d / fim) * 42) + '%;' + (deitada ? 'left:' + (d - q / 2) + 'px;top:' + (20 - q / 2) + 'px' : 'top:' + (d - q / 2) + 'px;left:' + (20 + o - q / 2) + 'px'); f.appendChild(m); pts.push({ d: d, e: m });
-            }
-          });
-          pts.fim = fim; cx.appendChild(f); anda();
-        }
-        function anda() {
-          espera = false; var r = ol.getBoundingClientRect(), p = deitada ? (vh * .88 - r.top) / (vh * .5) * pts.fim : vh * .66 - r.top;
-          if (quieto) p = 1e6; if (p < 0) p = -1; var n = 0; while (n < pts.length && pts[n].d <= p) n++;
-          if (n === feito) return; for (var i = 0; i < pts.length; i++) if (feito < 0 || (i >= Math.min(n, feito) && i < Math.max(n, feito))) pts[i].e.classList.toggle('ok', i < n); feito = n;
-        }
+        var ol = document.getElementById('trilha'), et = [].slice.call(ol.querySelectorAll('.etapa')), fios = et.map(function (e) { return e.querySelector('.fio b'); });
+        var c = [], larg = 0, vh = innerHeight, deitada, pos = -1, vivo = false, CX = 52;
+        function monta() { larg = innerWidth; vh = innerHeight; deitada = larg >= 800; c = et.map(function (e) { return deitada ? e.offsetLeft : e.offsetTop; }); acorda(); }
+        function alvo() { var r = ol.getBoundingClientRect(), fim = c[c.length - 1] + CX; if (quieto) return fim; return Math.max(-1, Math.min(fim, deitada ? (vh * .85 - r.top) / (vh * .45) * fim : vh * .62 - r.top)); }
+        function pinta() { et.forEach(function (e, i) { e.classList.toggle('ok', pos >= c[i] + 1); if (fios[i]) { var a = c[i] + CX, k = Math.max(0, Math.min(1, (pos - a) / (c[i + 1] - a))); fios[i].style.transform = (deitada ? 'scaleX(' : 'scaleY(') + k.toFixed(4) + ')'; } }); }
+        function passo() { var a = alvo(), d = a - pos; pos = Math.abs(d) < .6 ? a : pos + d * .13; pinta(); if (pos !== a) requestAnimationFrame(passo); else vivo = false; }
+        function acorda() { if (!vivo) { vivo = true; requestAnimationFrame(passo); } }
         monta(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(monta);
         addEventListener('resize', function () { if (innerWidth !== larg) monta(); });
-        addEventListener('scroll', function () { if (!espera) { espera = true; requestAnimationFrame(anda); } }, { passive: true });
+        var perto = true; if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { perto = e[0].isIntersecting; if (perto) acorda(); }).observe(ol);
+        addEventListener('scroll', function () { if (perto) acorda(); }, { passive: true });
       })();
       addEventListener('load', function () { setTimeout(function () {
         var n = performance.getEntriesByType('navigation')[0], ms = n && n.loadEventEnd > 0 ? n.loadEventEnd : performance.now();

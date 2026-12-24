@@ -1,0 +1,16 @@
+---
+// Barras de crescimento por trás do texto da abertura: sobem uma vez, bem apagadas, com o topo em neon.
+// No computador, a barra embaixo do mouse acende. São poucos elementos e só mexem com transform/opacity (leve no celular).
+const alturas = [12, 17, 15, 24, 31, 28, 41, 52, 61, 74, 90];
+---
+<div class="barras" aria-hidden="true" data-barras>
+  {alturas.map((h, i) => (<i style={`--h:${h}%;--i:${i};--f:${(.35 + (i / 10) * .65).toFixed(2)}`}><b></b></i>))}
+</div>
+<script>
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) document.querySelectorAll<HTMLElement>('[data-barras]').forEach((el) => {
+    const area = el.parentElement!, bs = [...el.children] as HTMLElement[]; let atual = -1;
+    const acende = (n: number) => { if (n === atual) return; atual = n; bs.forEach((b, i) => { b.classList.toggle('on', i === n); b.classList.toggle('perto', Math.abs(i - n) === 1 && n >= 0); }); };
+    area.addEventListener('mousemove', (e) => { const r = el.getBoundingClientRect(); acende(Math.min(bs.length - 1, Math.floor((e.clientX - r.left) / r.width * bs.length))); });
+    area.addEventListener('mouseleave', () => acende(-1));
+  });
+</script>

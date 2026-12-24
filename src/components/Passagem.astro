@@ -19,10 +19,10 @@ const { cor = 'preto', lado = 'topo' } = Astro.props;
     let L = 0, A = 0, t = 40, p = -1, vivo = false, perto = false, vh = innerHeight, vw = innerWidth;
     addEventListener('resize', () => { if (innerWidth !== vw) { vw = innerWidth; vh = innerHeight; } });
     const medir = () => { const d = Math.min(devicePixelRatio || 1, innerWidth < 640 ? 1.5 : 2); L = cv.clientWidth; A = cv.clientHeight; t = A / LINHAS; cv.width = Math.round(L * d); cv.height = Math.round(A * d); g.setTransform(cv.width / L, 0, 0, cv.height / A, 0, 0); };
-    const alvo = () => { if (calmo) return .55; const r = cv.getBoundingClientRect(); return lim((vh * .98 - r.top) / (vh * .72)); };
+    const alvo = () => { if (calmo) return .55; const r = cv.getBoundingClientRect(); return lim((vh * .98 - r.top) / (vh * .62)); };
     const pinta = () => {
       g.clearRect(0, 0, L, A);
-      const cheio = (topo ? 1 - p * .74 : .26 + p * .74) * (LINHAS + 2.4);
+      const cheio = (topo ? 1 - p : p) * (LINHAS + 3.6);
       const cols = Math.ceil(L / t);
       for (let r = 0; r < LINHAS; r++) for (let c = 0; c < cols; c++) {
         const k = lim((cheio - r - acaso(c, r) * 2.4) / 1.1); if (k <= 0) continue;
