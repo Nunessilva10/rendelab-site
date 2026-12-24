@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Luau Vintage · Prévia do mapa com foto</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#120d0a">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Cinzel:wght@700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{--noite:#120d0a;--ambar:#f2b04a;--brasa:#e2662b;--papel:#f1e3c4;--txt:#f6ead3;--muted:#bfa98a;--livre:#2f9e5b;--res:#d8443a}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:"DM Sans",system-ui,sans-serif;background:var(--noite);color:var(--txt);min-height:100dvh;background-image:radial-gradient(1000px 400px at 50% -100px,#3b2414,transparent 70%)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px 40px}
+.demo{background:#0a0705;font-size:12px;color:var(--muted);text-align:center;padding:7px 10px;border-bottom:1px solid #2b2016}
+.demo b{color:#2BE38A}
+header{text-align:center;padding:18px 0 10px}
+h1{font-family:"Pirata One",serif;font-weight:400;font-size:40px;line-height:.95;color:var(--papel)}
+h1 small{display:block;font-size:22px;color:var(--ambar)}
+h2{font-family:"Cinzel",serif;font-size:18px;letter-spacing:1px;color:var(--papel);margin:16px 0 4px}
+.sub{color:var(--muted);font-size:14px;margin-bottom:12px;line-height:1.45}
+
+/* foto real com as mesas por cima */
+.foto{position:relative;width:100%;aspect-ratio:640/500;overflow:hidden;border-radius:18px;border:1px solid #ffffff1c;box-shadow:0 20px 50px #000a}
+.cena{position:absolute;left:0;width:100%;aspect-ratio:640/1136;top:-54.5%;animation:zoom 18s ease-in-out infinite alternate}
+@keyframes zoom{to{transform:scale(1.06)}}
+.cena img{width:100%;height:100%;display:block;filter:saturate(1.1) contrast(1.05)}
+.cena::after{content:"";position:absolute;inset:0;background:linear-gradient(#1b0f2a55,transparent 30%,transparent 70%,#12090455);pointer-events:none}
+.pin{position:absolute;transform:translate(-50%,-100%) scale(var(--s,1));transform-origin:50% 100%;display:flex;flex-direction:column;align-items:center;z-index:2}
+.pin .tag{border-radius:10px;padding:4px 8px 5px;text-align:center;color:#fff;font-weight:700;line-height:1.05;border:2px solid #ffffffd0;box-shadow:0 6px 14px #0008;min-width:58px;transition:transform .2s}
+.pin .tag small{display:block;font-size:10px;font-weight:500;opacity:.95;white-space:nowrap}
+.pin .tag b{font-size:17px}
+.pin::after{content:"";width:2px;height:10px;background:#ffffffd0}
+.pin.res .tag{background:var(--res)}
+.pin.ocup .tag{background:#6d5d4d}
+.pin.livre .tag{background:var(--livre)}
+.pin.res{animation:pulsa 2.2s ease-in-out infinite}
+@keyframes pulsa{50%{filter:drop-shadow(0 0 8px #ff7a6a)}}
+.pin.sel .tag{background:var(--ambar);color:#2b1405;transform:translateY(-4px)}
+.selo{position:absolute;left:12px;top:12px;background:#000a;backdrop-filter:blur(6px);border-radius:99px;padding:6px 12px;font-size:12px;z-index:3}
+.legenda{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:12px 2px 0}
+.legenda span{display:flex;align-items:center;gap:6px}
+.legenda span::before{content:"";width:12px;height:12px;border-radius:4px;background:var(--c)}
+.card{background:linear-gradient(#2b1d13,#22170f);border:1px solid #ffffff12;border-radius:18px;padding:16px;margin-top:14px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;padding:15px;border-radius:14px;font-weight:700;font-size:16px;margin-top:12px;text-decoration:none;background:linear-gradient(135deg,var(--ambar),var(--brasa));color:#2b1405}
+.btn.sec{background:#ffffff10;color:var(--txt);border:1px solid #ffffff1c}
+.btn[aria-disabled=true]{filter:grayscale(1);opacity:.5;pointer-events:none}
+.nota{font-size:12.5px;color:var(--muted);margin-top:14px;line-height:1.5;text-align:center}
+</style>
+</head>
+<body>
+<div class="demo">Prévia do mapa com foto real · <b>Rendelab</b></div>
+<div class="wrap">
+  <header><h1>Luau Vintage<small>Espetaria</small></h1></header>
+
+  <h2>Escolha sua mesa</h2>
+  <p class="sub">Toque numa plaquinha vermelha para reservar. As verdes são de quem chega na hora.</p>
+
+  <div class="foto">
+    <span class="selo">Hoje · domingo</span>
+    <div class="cena" id="cena">
+      <img src="mesas.jpg" alt="Fileiras de mesas e cadeiras na areia da Orla do Janga">
+    </div>
+  </div>
+
+  <div class="legenda">
+    <span style="--c:var(--res)">Livre para reservar</span>
+    <span style="--c:#6d5d4d">Já reservada</span>
+    <span style="--c:var(--livre)">Chegou, sentou</span>
+  </div>
+
+  <div class="card">
+    <div id="escolha">Nenhuma mesa escolhida ainda.</div>
+    <a class="btn" id="ir" href="./" aria-disabled="true">Continuar reserva</a>
+    <a class="btn sec" href="./">Ver a versão com desenho</a>
+  </div>
+  <p class="nota">Prévia para comparar. A foto é do Instagram do Luau; na versão final dá para usar uma foto noturna feita no dia.</p>
+</div>
+
+<script>
+// posições em % da foto inteira (x, y) e escala pela distância
+const MESAS = [
+  {lado:"res", n:1, x:14, y:52, s:1},
+  {lado:"res", n:2, x:33, y:45.5, s:.9},
+  {lado:"res", n:3, x:29, y:39, s:.8},
+  {lado:"res", n:4, x:28, y:34, s:.7},
+  {lado:"res", n:5, x:36, y:29.5, s:.6},
+  {lado:"livre", n:1, x:87, y:54, s:1},
+  {lado:"livre", n:2, x:75, y:47, s:.9},
+  {lado:"livre", n:3, x:74, y:40.5, s:.8},
+  {lado:"livre", n:4, x:79, y:36, s:.7},
+  {lado:"livre", n:5, x:70, y:32, s:.6}
+];
+const reservadas = {5:"Maria", 4:"Michele", 3:"Cleiciane"};
+let sel = null;
+function render(){
+  const cena = document.getElementById("cena");
+  cena.querySelectorAll(".pin").forEach(p=>p.remove());
+  MESAS.forEach(m=>{
+    const b = document.createElement("button");
+    const ocup = m.lado==="res" && reservadas[m.n];
+    b.className = "pin " + (m.lado==="livre" ? "livre" : ocup ? "ocup" : "res") + (sel===m.n && m.lado==="res" ? " sel" : "");
+    b.style.left = m.x+"%"; b.style.top = m.y+"%"; b.style.setProperty("--s", m.s);
+    const nome = m.lado==="livre" ? "Disponível" : ocup ? reservadas[m.n] : "Reservar";
+    b.innerHTML = '<span class="tag"><small>MESA</small><b>'+String(m.n).padStart(2,"0")+'</b><small>'+nome+'</small></span>';
+    b.onclick = ()=>{
+      if(m.lado!=="res" || ocup) return;
+      sel = sel===m.n ? null : m.n; render();
+      const ir = document.getElementById("ir");
+      document.getElementById("escolha").innerHTML = sel ? "Mesa <b style='color:var(--ambar)'>"+String(sel).padStart(2,"0")+"</b> escolhida, pé na areia." : "Nenhuma mesa escolhida ainda.";
+      ir.setAttribute("aria-disabled", sel ? "false" : "true");
+    };
+    cena.appendChild(b);
+  });
+}
+render();
+</script>
+</body>
+</html>
