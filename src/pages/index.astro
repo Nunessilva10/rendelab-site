@@ -166,8 +166,9 @@ const faq = [
       </div>
       <div class="mt-24">
         <Titulo olho="Sem letra miúda" linha="O que acontece" verde="depois que você chama." />
-        <ol class="linha-t mt-12">
-          {etapas.map((e, i) => (<li data-reveal style={`--i:${i}`}><i></i><span>{e.q}</span><h3>{e.t}</h3><p>{e.d}</p></li>))}
+        <ol class="linha-t mt-12" id="trilha">
+          <li class="trilha-p" aria-hidden="true"></li>
+          {etapas.map((e, i) => (<li class="etapa" style={`--i:${i}`}><i aria-hidden="true">{i + 1}</i><span>{e.q}</span><h3>{e.t}</h3><p>{e.d}</p></li>))}
         </ol>
         <a href="/planos/" class="inline-flex mt-12 font-semibold border-b-2 border-preto pb-1">Comparar os planos mensais</a>
       </div>
@@ -200,11 +201,36 @@ const faq = [
       });
       else if ('IntersectionObserver' in window) { var meio = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle('aceso', e.isIntersecting); }); }, { rootMargin: '-42% 0px -42% 0px' }); cartoes.forEach(function (c) { meio.observe(c); }); }
       var abas = [].slice.call(document.querySelectorAll('.abas [role=tab]'));
-      function abre(i, foca) { abas.forEach(function (a, k) { var on = k === i; a.setAttribute('aria-selected', on); a.tabIndex = on ? 0 : -1; document.getElementById('app-' + k).hidden = !on; }); if (foca) abas[i].focus(); }
+      function abre(i, foca) { abas.forEach(function (a, k) { var on = k === i; a.setAttribute('aria-selected', on); a.tabIndex = on ? 0 : -1; if (on && a.parentNode.scrollWidth > a.parentNode.clientWidth) a.parentNode.scrollTo({ left: a.offsetLeft - (a.parentNode.clientWidth - a.offsetWidth) / 2, behavior: 'smooth' }); document.getElementById('app-' + k).hidden = !on; }); if (foca) abas[i].focus(); }
       abas.forEach(function (a, i) {
         a.addEventListener('click', function () { abre(i); });
         a.addEventListener('keydown', function (e) { var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { e.preventDefault(); abre((i + d + abas.length) % abas.length, true); } });
       });
+      // trilha: bolinhas que descem fazendo curva (celular) ou seguem em linha (computador) e acendem conforme a pessoa rola
+      (function () {
+        var ol = document.getElementById('trilha'), cx = ol.querySelector('.trilha-p'), et = [].slice.call(ol.querySelectorAll('.etapa')), pts = [], larg = 0, feito = -1, espera = false, vh = innerHeight, deitada;
+        function monta() {
+          larg = innerWidth; vh = innerHeight; deitada = larg >= 800; cx.textContent = ''; pts = []; feito = -1;
+          var c = et.map(function (e) { return deitada ? e.offsetLeft + 20 : e.offsetTop + 20; }), fim = deitada ? ol.offsetWidth : ol.offsetHeight - 6, f = document.createDocumentFragment();
+          c.forEach(function (a, i) {
+            var b = i < c.length - 1 ? c[i + 1] : fim, n = Math.max(2, Math.round((b - a) / 15));
+            for (var k = 0; k <= n; k++) {
+              var d = a + (b - a) * k / n; if (k && (d - a < 30 || (i < c.length - 1 && b - d < 30))) continue; if (!k) { pts.push({ d: a, e: et[i] }); continue; }
+              var o = Math.sin(Math.PI * (d - a) / (b - a)) * (deitada ? 0 : i % 2 ? -13 : 13), m = document.createElement('i'), q = 5 + (k * 7 % 5);
+              m.style.cssText = 'width:' + q + 'px;height:' + q + 'px;border-radius:' + (50 - (d / fim) * 42) + '%;' + (deitada ? 'left:' + (d - q / 2) + 'px;top:' + (20 - q / 2) + 'px' : 'top:' + (d - q / 2) + 'px;left:' + (20 + o - q / 2) + 'px'); f.appendChild(m); pts.push({ d: d, e: m });
+            }
+          });
+          pts.fim = fim; cx.appendChild(f); anda();
+        }
+        function anda() {
+          espera = false; var r = ol.getBoundingClientRect(), p = deitada ? (vh * .88 - r.top) / (vh * .5) * pts.fim : vh * .66 - r.top;
+          if (quieto) p = 1e6; if (p < 0) p = -1; var n = 0; while (n < pts.length && pts[n].d <= p) n++;
+          if (n === feito) return; for (var i = 0; i < pts.length; i++) if (feito < 0 || (i >= Math.min(n, feito) && i < Math.max(n, feito))) pts[i].e.classList.toggle('ok', i < n); feito = n;
+        }
+        monta(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(monta);
+        addEventListener('resize', function () { if (innerWidth !== larg) monta(); });
+        addEventListener('scroll', function () { if (!espera) { espera = true; requestAnimationFrame(anda); } }, { passive: true });
+      })();
       addEventListener('load', function () { setTimeout(function () {
         var n = performance.getEntriesByType('navigation')[0], ms = n && n.loadEventEnd > 0 ? n.loadEventEnd : performance.now();
         document.getElementById('tempo').textContent = (ms / 1000).toFixed(2).replace('.', ',') + ' s';

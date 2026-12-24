@@ -16,9 +16,10 @@ const { cor = 'preto', lado = 'topo' } = Astro.props;
   document.querySelectorAll<HTMLCanvasElement>('canvas[data-passa]').forEach((cv) => {
     const g = cv.getContext('2d')!; const topo = cv.dataset.passa === 'topo';
     const cor = css.getPropertyValue('--color-' + cv.dataset.cor).trim();
-    let L = 0, A = 0, t = 40, p = -1, vivo = false, perto = false;
-    const medir = () => { const d = Math.min(devicePixelRatio || 1, 2); L = cv.clientWidth; A = cv.clientHeight; t = A / LINHAS; cv.width = Math.round(L * d); cv.height = Math.round(A * d); g.setTransform(cv.width / L, 0, 0, cv.height / A, 0, 0); };
-    const alvo = () => { if (calmo) return .55; const r = cv.getBoundingClientRect(); return lim((innerHeight * .98 - r.top) / (innerHeight * .72)); };
+    let L = 0, A = 0, t = 40, p = -1, vivo = false, perto = false, vh = innerHeight, vw = innerWidth;
+    addEventListener('resize', () => { if (innerWidth !== vw) { vw = innerWidth; vh = innerHeight; } });
+    const medir = () => { const d = Math.min(devicePixelRatio || 1, innerWidth < 640 ? 1.5 : 2); L = cv.clientWidth; A = cv.clientHeight; t = A / LINHAS; cv.width = Math.round(L * d); cv.height = Math.round(A * d); g.setTransform(cv.width / L, 0, 0, cv.height / A, 0, 0); };
+    const alvo = () => { if (calmo) return .55; const r = cv.getBoundingClientRect(); return lim((vh * .98 - r.top) / (vh * .72)); };
     const pinta = () => {
       g.clearRect(0, 0, L, A);
       const cheio = (topo ? 1 - p * .74 : .26 + p * .74) * (LINHAS + 2.4);
@@ -33,7 +34,7 @@ const { cor = 'preto', lado = 'topo' } = Astro.props;
       }
       g.globalAlpha = 1;
     };
-    const passo = () => { const a = alvo(); p = p < 0 ? a : p + (a - p) * .16; if (Math.abs(a - p) < .002) { p = a; vivo = false; } pinta(); if (vivo) requestAnimationFrame(passo); };
+    const passo = () => { if (!perto) { vivo = false; return; } const a = alvo(); p = p < 0 ? a : p + (a - p) * .16; if (Math.abs(a - p) < .002) { p = a; vivo = false; } pinta(); if (vivo) requestAnimationFrame(passo); };
     const ligar = () => { if (perto && !vivo) { vivo = true; requestAnimationFrame(passo); } };
     medir(); p = alvo(); pinta();
     new IntersectionObserver((e) => { perto = e[0].isIntersecting; ligar(); }, { rootMargin: '120px' }).observe(cv);

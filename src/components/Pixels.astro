@@ -1,54 +1,60 @@
 ---
-// Bolinhas que viram quadradinhos, em tamanhos variados, crescendo para a direita.
-// Fundo apagado, borda da frente acesa; o resto acende com o mouse.
-const { colunas = 16, topo = 14, class: c = '' } = Astro.props;
-const barras = Array.from({ length: colunas }, (_, i) => ({ h: Math.round(2 + Math.pow(i / (colunas - 1), 1.55) * topo), i }));
-const ale = (a, b) => { const n = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return n - Math.floor(n); };
-const TAM = [.2, .3, .42, .55, .72, .82];
-const peca = (i, k, h) => {
-  const frente = k === h - 1;
-  const bola = (1 - Math.cos((k / 10) * 2 * Math.PI)) / 2; // 0 = quadrado, 1 = bolinha
-  const s = frente ? .86 : TAM[Math.floor(ale(i + 1, k + 1) * TAM.length)];
-  return `--k:${k};--s:${s};--r:${Math.round(6 + bola * 44)}%`;
-};
+// Bolinhas que viram quadradinhos, crescendo para a direita. Tudo num canvas só (leve no celular).
+// Fundo apagado, borda da frente acesa. Computador: acende com o mouse. Celular: monta uma vez e fica parado; só o toque acende.
+const { colunas = 16, topo = 14, lado = 0, class: c = '' } = Astro.props;
 ---
-    <div class={`pixels ${c}`} aria-hidden="true" data-pixels>
-      {barras.map((b) => (<div class="px-col" style={`--i:${b.i}`}>{Array.from({ length: b.h }).map((_, k) => (<i style={peca(b.i, k, b.h)}><b></b></i>))}</div>))}
-    </div>
+    <canvas class={`pixels ${c}`} aria-hidden="true" data-pixels data-colunas={colunas} data-topo={topo} data-lado={lado}></canvas>
     <script>
-      // As pecas acendem perto do mouse (ou do toque) e apagam devagar, deixando rastro
       const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      document.querySelectorAll<HTMLElement>('[data-pixels]').forEach((el) => {
-        const area = el.parentElement!;
-        const pecas = [...el.querySelectorAll<HTMLElement>('i')];
-        let pos: { x: number; y: number; r: number }[] = [];
-        const medir = () => { const a = area.getBoundingClientRect(); pos = pecas.map((p) => { const q = p.getBoundingClientRect(); return { x: q.left - a.left + q.width / 2, y: q.top - a.top + q.height / 2, r: q.width }; }); };
-        const luz = pecas.map(() => 0); let alvo: { x: number; y: number } | null = null; let rodando = false; const ondas: { x: number; y: number; t: number; f: number }[] = [];
-        const passo = (agora: number) => {
-          let vivo = false;
-          pecas.forEach((p, n) => {
-            const c = pos[n]; let f = 0;
-            if (alvo) f = Math.max(0, 1 - Math.hypot(c.x - alvo.x, c.y - alvo.y) / (c.r * 3));
-            for (const o of ondas) { const d = Math.abs(Math.hypot(c.x - o.x, c.y - o.y) - (agora - o.t) * 0.75); f = Math.max(f, (1 - d / (c.r * 1.6)) * (1 - (agora - o.t) / 1300) * o.f); }
-            const novo = f > luz[n] ? luz[n] + (f - luz[n]) * 0.45 : luz[n] * 0.94;
-            const v = novo < 0.01 ? 0 : novo;
-            if (v !== luz[n]) { luz[n] = v; p.style.setProperty('--luz', v.toFixed(3)); }
-            if (v > 0) vivo = true;
-          });
-          while (ondas.length && agora - ondas[0].t > 1300) ondas.shift();
-          if (vivo || ondas.length) requestAnimationFrame(passo); else rodando = false;
+      const temMouse = matchMedia('(hover: hover) and (pointer: fine)').matches;
+      const ale = (a: number, b: number) => { const n = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return n - Math.floor(n); };
+      const TAM = [.2, .3, .42, .55, .72, .82];
+      type P = { x: number; y: number; s: number; r: number; frente: boolean; a: number; ini: number; luz: number };
+      document.querySelectorAll<HTMLCanvasElement>('canvas[data-pixels]').forEach((cv) => {
+        const area = cv.parentElement!, g = cv.getContext('2d')!;
+        const N = +cv.dataset.colunas!, H = +cv.dataset.topo!, fixo = +cv.dataset.lado!;
+        let ps: P[] = [], L = 0, A = 0, cel = 0, larg = -1, rodando = false, naTela = true, t0 = 0;
+        let alvo: { x: number; y: number } | null = null; let ondas: { x: number; y: number; t: number }[] = [];
+        const montar = () => {
+          larg = innerWidth; if (getComputedStyle(cv).display === 'none') { ps = []; return; }
+          const mob = innerWidth < 640, pula = innerWidth < 1024 ? 4 : 0, vao = mob ? 2 : 3;
+          cel = (fixo || (mob ? 16 : Math.min(38, Math.max(18, innerWidth * .025)))) + vao;
+          const cols = N - pula, alto = Math.round(2 + H); const folga = 22;
+          L = cols * cel + folga; A = alto * cel + folga;
+          const d = Math.min(devicePixelRatio || 1, 2); cv.width = Math.round(L * d); cv.height = Math.round(A * d); cv.style.width = L + 'px'; cv.style.height = A + 'px'; g.setTransform(d, 0, 0, d, 0, 0);
+          ps = [];
+          for (let i = pula; i < N; i++) { const h = Math.round(2 + Math.pow(i / (N - 1), 1.55) * H);
+            for (let k = 0; k < h; k++) { const frente = k === h - 1, bola = (1 - Math.cos((k / 10) * 2 * Math.PI)) / 2, x = folga + (i - pula + .5) * cel;
+              ps.push({ x, y: A - (k + .5) * cel, s: (frente ? .86 : TAM[Math.floor(ale(i + 1, k + 1) * TAM.length)]) * (cel - vao), r: .06 + bola * .44, frente, a: Math.min(1, x / (L * .7)), ini: 200 + (i - pula) * 50 + k * 42, luz: 0 }); } }
         };
-        const ligar = () => { if (!rodando) { rodando = true; requestAnimationFrame(passo); } };
-        const ponto = (e: PointerEvent) => { const a = area.getBoundingClientRect(); return { x: e.clientX - a.left, y: e.clientY - a.top }; };
-        area.addEventListener('pointerenter', medir);
-        // so onde nao tem mouse (celular): de tempos em tempos passa uma onda fraca
-        const sozinha = () => { const a = area.getBoundingClientRect(); if (!alvo && !document.hidden && a.bottom > 80 && a.top < innerHeight && el.offsetWidth) { medir(); ondas.push({ x: a.width, y: a.height, t: performance.now(), f: .4 }); ligar(); } };
-        if (!calmo && matchMedia('(hover: none)').matches) { setTimeout(sozinha, 2400); setInterval(sozinha, 9000); }
-        addEventListener('resize', () => { pos = []; });
-        area.addEventListener('pointermove', (e) => { if (!pos.length) medir(); alvo = ponto(e); ligar(); });
-        area.addEventListener('pointerleave', () => { alvo = null; });
-        area.addEventListener('pointerdown', (e) => { if (calmo) return; medir(); ondas.push({ ...ponto(e), t: performance.now(), f: 1 }); ligar(); });
-        area.addEventListener('pointerup', (e) => { if (e.pointerType !== 'mouse') alvo = null; });
-        area.addEventListener('pointercancel', () => { alvo = null; });
+        const peca = (x: number, y: number, s: number, r: number) => { g.beginPath(); g.roundRect(x - s / 2, y - s / 2, s, s, s * r); g.fill(); };
+        const passo = (agora: number) => {
+          if (!naTela) { rodando = false; return; }
+          if (!t0) t0 = agora; const t = calmo ? 1e6 : agora - t0; let vivo = false;
+          ondas = ondas.filter((o) => agora - o.t < 1300); if (ondas.length) vivo = true;
+          g.clearRect(0, 0, L, A);
+          for (const p of ps) {
+            const q = Math.min(1, Math.max(0, (t - p.ini) / 520)); if (q < 1) vivo = true; if (q <= 0) continue;
+            const e = 1 - Math.pow(1 - q, 3), y = p.y - (1 - e) * 46;
+            let f = 0;
+            if (alvo) f = Math.max(0, 1 - Math.hypot(p.x - alvo.x, p.y - alvo.y) / (cel * 3.4));
+            for (const o of ondas) { const id = agora - o.t, dist = Math.abs(Math.hypot(p.x - o.x, p.y - o.y) - id * .75); f = Math.max(f, (1 - dist / (cel * 1.8)) * (1 - id / 1300)); }
+            const n = f > p.luz ? p.luz + (f - p.luz) * .45 : p.luz * .94; p.luz = n < .012 ? 0 : n; if (p.luz > 0) vivo = true;
+            const al = p.a * e, s = p.s * (.5 + .5 * e) * (1 + p.luz * .3);
+            if (p.frente || p.luz > .15) { const b = p.frente ? 1 : p.luz, R = s * 1.25, gr = g.createRadialGradient(p.x, y, s * .3, p.x, y, R); gr.addColorStop(0, 'rgba(43,227,138,.42)'); gr.addColorStop(1, 'rgba(43,227,138,0)'); g.globalAlpha = al * b; g.fillStyle = gr; g.fillRect(p.x - R, y - R, R * 2, R * 2); }
+            g.globalAlpha = al * (p.frente ? 1 : .13); g.fillStyle = '#2BE38A'; peca(p.x, y, s, p.r);
+            if (p.luz > 0) { g.globalAlpha = al * p.luz; g.fillStyle = p.frente ? '#D9FFE9' : '#2BE38A'; peca(p.x, y, s, p.r); }
+          }
+          g.globalAlpha = 1;
+          if (vivo) requestAnimationFrame(passo); else rodando = false;
+        };
+        const ligar = () => { if (!rodando && naTela && ps.length) { rodando = true; requestAnimationFrame(passo); } };
+        const ponto = (e: MouseEvent) => { const c = cv.getBoundingClientRect(); return { x: e.clientX - c.left, y: e.clientY - c.top }; };
+        montar(); ligar();
+        // no celular a barra do navegador some e aparece ao rolar: so refaz se a LARGURA mudar
+        addEventListener('resize', () => { if (innerWidth !== larg) { montar(); ligar(); } });
+        new IntersectionObserver((e) => { naTela = e[0].isIntersecting; if (naTela) ligar(); }).observe(area);
+        if (temMouse) { area.addEventListener('mousemove', (e) => { alvo = ponto(e); ligar(); }); area.addEventListener('mouseleave', () => { alvo = null; ligar(); }); }
+        if (!calmo) area.addEventListener('click', (e) => { ondas.push({ ...ponto(e), t: performance.now() }); ligar(); });
       });
     </script>
