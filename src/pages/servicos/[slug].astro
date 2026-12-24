@@ -9,12 +9,13 @@ import Conta from '../../components/Conta.astro';
 import NotaPerfil from '../../components/NotaPerfil.astro';
 import DemoApp from '../../components/DemoApp.astro';
 import GaleriaDemos from '../../components/GaleriaDemos.astro';
+import Caminho from '../../components/Caminho.astro';
 import { servicos } from '../../data/servicos';
 import { LINK_CONTATO } from '../../config';
 export function getStaticPaths() { return servicos.map((s) => ({ params: { slug: s.slug }, props: { s } })); }
 const { s } = Astro.props;
 const outros = servicos.filter((o) => o.slug !== s.slug);
-const atalho = { sites: ['#demos', 'Ver as demos'], aplicativos: ['#demo', 'Testar o aplicativo'], ads: ['#casos', 'Ver casos reais'], local: ['#teste', 'Testar meu perfil'], 'identidade-visual': ['/marca/', 'Ver uma marca pronta'] }[s.slug];
+const atalho = { sites: ['#demos', 'Ver as demos'], aplicativos: ['#demo', 'Testar o aplicativo'], ads: ['#casos', 'Ver casos reais'], whatsapp: ['#caminho', 'Ver funcionando'], emails: ['#caminho', 'Ver funcionando'], local: ['#teste', 'Testar meu perfil'], 'identidade-visual': ['/marca/', 'Ver uma marca pronta'] }[s.slug];
 const posts = Object.values(import.meta.glob('../blog/*.md', { eager: true })).filter((p) => p.frontmatter.servico === s.slug);
 const schema = [
   { '@type': 'Service', name: s.titulo, serviceType: s.nome, description: s.resumo, url: `https://rendelab.com/servicos/${s.slug}/`, provider: { '@id': 'https://rendelab.com/#empresa' }, areaServed: { '@type': 'Country', name: 'Brasil' } },
@@ -32,6 +33,8 @@ const apps = [['Cardápio e pedidos', 'Restaurante, lanchonete, bar, cafeteria']
   </Topo>
 
   {s.slug === 'sites' && <GaleriaDemos />}
+  {s.slug === 'whatsapp' && <Caminho historia="pedido" />}
+  {s.slug === 'emails' && <Caminho historia="reserva" />}
 
   <section>
     <div class="mx-auto max-w-6xl px-5 py-16 md:py-24 grid md:grid-cols-2 gap-12">

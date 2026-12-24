@@ -13,7 +13,7 @@ import { demos } from '../data/servicos';
       {demos.map((d, i) => (
         <li data-reveal style={`--i:${i % 2}`}>
           <a href={`/demo/sites/${d.slug}/`} class="gd-a">
-            <span class="gd-v"><img src={`/img/demos/${d.slug}.webp?v=2`} alt={`Tela do site de demonstração ${d.nome}`} width="1200" height="675" loading="lazy" /><video data-src={`/img/demos/${d.slug}.mp4?v=2`} muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video></span>
+            <span class="gd-v"><img src={`/img/demos/${d.slug}.webp?v=3`} alt={`Tela do site de demonstração ${d.nome}`} width="1600" height="900" loading="lazy" /><video data-src={`/img/demos/${d.slug}.mp4?v=3`} muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video></span>
             <span class="gd-t"><span><b>{d.nome}</b><i>{d.tipo}</i></span><em>Abrir site</em></span>
             <span class="gd-d">{d.texto}</span>
             <span class="gd-c">{d.tem.map((t) => <span>{t}</span>)}</span>
