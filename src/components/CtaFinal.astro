@@ -1,15 +1,18 @@
 ---
 import { LINK_CONTATO, CONTATO_LABEL } from '../config';
 import { R_TOPO, R_PASSOS } from '../data/simbolo';
+import Tres from './Tres.astro';
+import Passagem from './Passagem.astro';
 const { titulo = 'Crie. Otimize. Renda.', texto = 'Chama a gente e conta um pouco do seu negócio. Em 15 minutos a conversa já vira um plano.' } = Astro.props;
 ---
 <section class="cta-grad relative overflow-hidden text-preto">
+  <Passagem cor="preto" />
   <div class="cta-bolhas" aria-hidden="true"></div>
   <svg viewBox="0 0 96 96" class="cta-r" aria-hidden="true"><path d={R_TOPO + R_PASSOS} /></svg>
   <div class="relative mx-auto max-w-6xl px-5 py-24 md:py-32" data-reveal>
     <h2 class="font-titulo font-bold text-4xl md:text-6xl tracking-[-0.03em] leading-[1.05] max-w-[16ch]">{titulo}</h2>
     <p class="mt-6 text-lg max-w-[50ch] leading-relaxed">{texto}</p>
-    <div class="garantia"><b>3</b><p><strong>melhorias garantidas, grátis</strong>Práticas, para fazer já, contratando ou não.</p></div>
+    <div class="garantia"><Tres /><p><strong>melhorias garantidas, grátis</strong>Práticas, para fazer já, contratando ou não.</p></div>
     <a href={LINK_CONTATO} target="_blank" rel="noopener" class="mt-9 inline-flex items-center rounded-full bg-preto hover:bg-black text-branco font-semibold px-7 h-14 transition-colors">{CONTATO_LABEL}</a>
   </div>
 </section>

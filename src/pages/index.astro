@@ -5,6 +5,7 @@ import Titulo from '../components/Titulo.astro';
 import Icone from '../components/Icone.astro';
 import Diagnostico from '../components/Diagnostico.astro';
 import Pixels from '../components/Pixels.astro';
+import Passagem from '../components/Passagem.astro';
 import Faq from '../components/Faq.astro';
 import { LINK_CONTATO, FOTO_CLEODON } from '../config';
 import { servicos, nichos } from '../data/servicos';
@@ -66,6 +67,7 @@ const faq = [
 
   <!-- 2 · serviços (claro) -->
   <section class="claro" id="servicos">
+    <Passagem cor="preto" />
     <div class="mx-auto max-w-6xl px-5 py-20 md:py-28">
       <div class="grid lg:grid-cols-[1.25fr_.75fr] gap-6 items-end">
         <Titulo olho="O que a gente faz" linha="Tudo que traz cliente," verde="num lugar só." />
@@ -90,6 +92,7 @@ const faq = [
 
   <!-- 3 · aplicativos (degradê) -->
   <section class="verde" id="aplicativos">
+    <Passagem cor="branco" />
     <div class="mx-auto max-w-6xl px-5 py-20 md:py-28">
       <div class="grid lg:grid-cols-[1.25fr_.75fr] gap-6 items-end">
         <Titulo olho="Aplicativos sob medida" linha="Seu negócio num aplicativo" verde="que é só seu." />
@@ -115,6 +118,7 @@ const faq = [
       </div>
       <a href="/servicos/aplicativos/" class="escuro-b mt-12">Quero um aplicativo <span aria-hidden="true">→</span></a>
     </div>
+    <Passagem cor="preto" lado="base" />
   </section>
 
   <!-- 4 · resultado (escuro com vidro) -->
@@ -146,6 +150,7 @@ const faq = [
 
   <!-- 5 · quem faz + passo a passo (claro) -->
   <section class="claro" id="quem">
+    <Passagem cor="preto" />
     <div class="mx-auto max-w-6xl px-5 py-20 md:py-28">
       <div class="grid lg:grid-cols-[.8fr_1.2fr] gap-10 lg:gap-16 items-center">
         <figure class="retrato" data-reveal>
@@ -167,6 +172,7 @@ const faq = [
         <a href="/planos/" class="inline-flex mt-12 font-semibold border-b-2 border-preto pb-1">Comparar os planos mensais</a>
       </div>
     </div>
+    <Passagem cor="preto" lado="base" />
   </section>
 
   <Diagnostico />
@@ -182,6 +188,17 @@ const faq = [
 
   <script is:inline>
     (function () {
+      // cartões de serviço: luz na borda e leve inclinação seguindo o mouse; no celular acende o que está no meio da tela
+      var cartoes = [].slice.call(document.querySelectorAll('.bento .bloco')), quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (matchMedia('(hover: hover)').matches) cartoes.forEach(function (c) {
+        c.addEventListener('pointermove', function (e) {
+          var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height, a = x - .5, b = .5 - y, f = Math.hypot(a, b);
+          c.style.setProperty('--mx', x * 100 + '%'); c.style.setProperty('--my', y * 100 + '%');
+          if (!quieto) c.style.rotate = f < .02 ? 'none' : b.toFixed(3) + ' ' + a.toFixed(3) + ' 0 ' + (f * 13).toFixed(2) + 'deg';
+        });
+        c.addEventListener('pointerleave', function () { c.style.rotate = '1 0 0 0deg'; });
+      });
+      else if ('IntersectionObserver' in window) { var meio = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle('aceso', e.isIntersecting); }); }, { rootMargin: '-42% 0px -42% 0px' }); cartoes.forEach(function (c) { meio.observe(c); }); }
       var abas = [].slice.call(document.querySelectorAll('.abas [role=tab]'));
       function abre(i, foca) { abas.forEach(function (a, k) { var on = k === i; a.setAttribute('aria-selected', on); a.tabIndex = on ? 0 : -1; document.getElementById('app-' + k).hidden = !on; }); if (foca) abas[i].focus(); }
       abas.forEach(function (a, i) {

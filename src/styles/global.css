@@ -230,3 +230,21 @@ html { scroll-padding-top: 84px; }
 .garantia + a { display: flex; width: max-content; }
 @media (max-width: 1023px) { .retrato { width: 100%; max-width: 250px; } .retrato figcaption { padding: 3rem 1.1rem 1rem; } .retrato figcaption b { font-size: 1.15rem; } .retrato figcaption span { font-size: .82rem; } }
 @media (min-width: 1024px) { .retrato { max-width: 380px; } }
+
+/* troca de seção em pecinhas */
+.passa { display: block; width: 100%; height: clamp(105px, 13vw, 180px); position: relative; pointer-events: none; } .passa-topo { margin-top: -1px; } .passa-base { margin-bottom: -1px; }
+.passa-topo + div { padding-top: 1.5rem; } .claro > div:has(+ .passa-base), .verde > div:has(+ .passa-base) { padding-bottom: 2rem; }
+
+/* cartões de serviço: luz seguindo o mouse */
+.bento { perspective: 1400px; } .bloco { --mx: 50%; --my: 50%; rotate: 1 0 0 0deg; will-change: rotate; }
+.bloco::before { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 3px; background: radial-gradient(260px circle at var(--mx) var(--my), #2BE38A, rgba(18,168,102,.35) 55%, transparent 80%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); opacity: 0; transition: opacity .35s; pointer-events: none; z-index: 2; }
+.bloco:hover::before, .bloco.aceso::before, .bloco:focus-visible::before { opacity: 1; }
+.bloco:hover, .bloco.aceso { box-shadow: 0 26px 50px -26px rgba(18,168,102,.7); }
+
+/* o 3 da garantia montado em peças */
+.tres { flex-shrink: 0; display: grid; grid-template: repeat(7, 9px) / repeat(5, 9px); gap: 2px; filter: drop-shadow(0 0 10px rgba(43,227,138,.5)); }
+.tres i { background: var(--color-verde); opacity: 0; } .visto .tres i { animation: junta .85s cubic-bezier(.2,1.1,.35,1) calc(.35s + var(--k) * .045s) both; }
+.garantia:hover .tres i { animation-name: junta2; }
+@keyframes junta { from { opacity: 0; transform: translate(var(--x), var(--y)) rotate(var(--g)); } to { opacity: 1; transform: none; } }
+@keyframes junta2 { from { opacity: 0; transform: translate(var(--x), var(--y)) rotate(var(--g)); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .tres i, .visto .tres i, .garantia:hover .tres i { animation: none; opacity: 1; } }
