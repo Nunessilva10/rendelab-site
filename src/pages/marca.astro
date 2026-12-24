@@ -7,6 +7,8 @@ import CtaFinal from '../components/CtaFinal.astro';
 import { R_TOPO, R_PASSOS } from '../data/simbolo';
 const nome = [['rende', 'O que dá resultado. O negócio cresce e o dinheiro rende.'], ['render', 'O momento em que o código vira página na tela.'], ['lab', 'Testar, medir e melhorar, sem achismo.']];
 const cores = [['Preto Lab', '#0E1116', 'fundo', 1.7], ['Branco Papel', '#F4F4EF', 'texto e fundo claro', 1.1], ['Verde Render', '#2BE38A', 'destaque no escuro', 1.1], ['Verde no claro', '#12A866', 'logo em fundo claro', 1]];
+const nao = [['v-horizontal', 'Esticar ou achatar', 'transform:scale(1.15,.65)'], ['v-horizontal', 'Girar o logo', 'transform:rotate(-14deg)'], ['n-cores', 'Trocar as cores', ''], ['n-verdeclaro', 'Verde claro em fundo claro', '', 1], ['n-barras', 'Usar as barras soltas, sem o R', 'width:44%'], ['v-horizontal', 'Pôr sombra ou brilho', 'filter:drop-shadow(0 8px 8px #2BE38A)']];
+const fala = [['Oi! Me conta um pouco do seu negócio?', 'Prezado, solicitamos o envio do briefing.'], ['Você investiu R$ 300 e 40 pessoas chamaram.', 'Seu CPL performou bem no fundo de funil.'], ['Vamos testar por 30 dias e te mostrar os números.', 'Garantimos dobrar suas vendas.'], ['Essa campanha não rendeu. Já troquei o público.', 'Os resultados ainda estão em maturação.']];
 const pecas = [['camisa', 'Camisa preta com o logo'], ['fachada', 'Fachada', 1], ['moletom', 'Moletom verde'], ['cartao', 'Cartão de visita', 1], ['sacola', 'Sacola'], ['celular', 'Site no celular'], ['caderno', 'Crachá e caderno', 1], ['notebook', 'Notebook com adesivo', 1]];
 ---
 <Base title="Nossa identidade visual" description="Como a marca Rendelab foi pensada: o símbolo, as cores, as letras, a estampa e as aplicações. Um exemplo do que a gente entrega.">
@@ -24,10 +26,38 @@ const pecas = [['camisa', 'Camisa preta com o logo'], ['fachada', 'Fachada', 1],
         </ul>
       </div>
     </div>
+    <div class="mx-auto max-w-6xl px-5 pb-16 md:pb-24">
+      <Titulo olho="Construção" linha="Cada medida" verde="tem um porquê." />
+      <div class="grid lg:grid-cols-[1.1fr_.9fr] gap-12 items-center mt-10">
+        <img src="/img/marca/construcao.svg" alt="Desenho técnico do símbolo sobre uma malha de 12 por 12 módulos, com os raios e os ângulos marcados" loading="lazy" class="w-full" data-reveal />
+        <dl class="mc-m" data-reveal><div><dt>12 × 12</dt><dd>módulos é o quadrado onde o símbolo cabe inteiro.</dd></div><div><dt>3 módulos</dt><dd>de espessura no topo e na perna do R.</dd></div><div><dt>1 módulo</dt><dd>de espaço entre todas as peças.</dd></div><div><dt>22°</dt><dd>de inclinação na perna e nos degraus, sempre a mesma.</dd></div><div><dt>45°</dt><dd>no corte da ponta de cima.</dd></div></dl>
+      </div>
+      <div class="mt-20"><Titulo olho="Respiro e tamanho" linha="Espaço livre em volta" verde="e um limite para diminuir." /></div>
+      <div class="grid lg:grid-cols-[1.3fr_.7fr] gap-8 mt-10">
+        <div class="mc-e" data-reveal><img src="/img/marca/respiro.svg" alt="Logo com a área de respiro de 3 módulos marcada em volta" loading="lazy" /></div>
+        <div class="grid gap-8 content-center" data-reveal>
+          <div><h3 class="font-titulo font-bold text-xl">Área de respiro</h3><p class="mt-1">3 módulos livres em volta, a mesma medida da perna do R.</p></div>
+          <div><h3 class="font-titulo font-bold text-xl">Com o nome</h3><p class="mt-1">No mínimo 120 px na tela ou 30 mm no papel.</p><img src="/img/marca/v-claro.svg" alt="" width="120" class="mt-3" /></div>
+          <div><h3 class="font-titulo font-bold text-xl">Só o símbolo</h3><p class="mt-1">No mínimo 20 px na tela ou 6 mm no papel.</p><svg viewBox="0 0 96 96" width="20" class="mt-3" aria-hidden="true"><path d={R_TOPO} fill="#12A866" /><path d={R_PASSOS} fill="#0E1116" /></svg></div>
+        </div>
+      </div>
+    </div>
   </section>
 
   <section>
     <div class="mx-auto max-w-6xl px-5 py-16 md:py-24">
+      <Titulo olho="Versões" linha="Um logo pronto" verde="para cada fundo." />
+      <div class="mc-v mt-10" data-reveal>
+        <figure><div><img src="/img/marca/v-horizontal.svg" alt="Versão horizontal" loading="lazy" /></div><figcaption>Horizontal, a principal</figcaption></figure>
+        <figure><div><img src="/img/marca/v-vertical.svg" alt="Versão vertical" loading="lazy" style="width:56%" /></div><figcaption>Vertical</figcaption></figure>
+        <figure><div><img src="/img/marca/v-icone.svg" alt="Ícone" loading="lazy" style="width:42%" /></div><figcaption>Ícone de perfil e app</figcaption></figure>
+        <figure><div style="background:#F4F4EF"><img src="/img/marca/v-claro.svg" alt="Versão para fundo claro" loading="lazy" /></div><figcaption>Em fundo claro</figcaption></figure>
+        <figure><div style="background:linear-gradient(135deg,#3BF59B,#0C9A5E)"><img src="/img/marca/v-preto.svg" alt="Versão toda preta" loading="lazy" /></div><figcaption>No degradê e no verde</figcaption></figure>
+        <figure><div style="background:#000"><img src="/img/marca/v-branco.svg" alt="Versão toda branca" loading="lazy" /></div><figcaption>Uma cor só</figcaption></figure>
+      </div>
+      <div class="mt-20"><Titulo olho="Cuidados" linha="O que não fazer" verde="com o logo." /></div>
+      <div class="mc-v mt-10" data-reveal>{nao.map(([f, t, e, claro]) => (<figure class="nao"><div style={claro ? 'background:#F4F4EF' : ''}><img src={`/img/marca/${f}.svg`} alt="" loading="lazy" style={e} /><i aria-hidden="true">×</i></div><figcaption>{t}</figcaption></figure>))}</div>
+      <div class="mt-20"></div>
       <Titulo olho="O nome" linha="Uma palavra," verde="três sentidos." />
       <div class="grid md:grid-cols-3 gap-5 mt-10">{nome.map(([a, b], i) => (<div class="vidro p-7" data-reveal style={`--i:${i}`}><h3 class="font-titulo font-bold text-3xl text-verde">{a}</h3><p class="mt-3 text-cinza text-lg leading-relaxed">{b}</p></div>))}</div>
       <div class="mt-20"><Titulo olho="As cores" linha="Quase tudo preto." verde="O verde só no que importa." /></div>
@@ -40,6 +70,21 @@ const pecas = [['camisa', 'Camisa preta com o logo'], ['fachada', 'Fachada', 1],
       </div>
     </div>
     <div class="faixa-mosaico" aria-hidden="true"></div>
+  </section>
+
+  <section class="cta-grad text-preto">
+    <div class="mx-auto max-w-6xl px-5 py-16 md:py-24 grid lg:grid-cols-[1fr_.6fr] gap-12 items-center">
+      <div data-reveal><h2 class="font-titulo font-bold text-4xl md:text-6xl tracking-[-0.03em]">Degradê Profundidade</h2><p class="mt-5 text-lg max-w-[46ch]">De #3BF59B para #0C9A5E, do canto de cima à esquerda para o de baixo à direita.</p><p class="mt-6 max-w-[46ch]"><b>Onde usar:</b> redes sociais, capas e chamadas do site.</p><p class="mt-2 max-w-[46ch]"><b>Onde não usar:</b> bordado, carimbo e recorte. Nesses casos vale o verde liso.</p></div>
+      <div class="mx-auto w-52 md:w-72 aspect-square rounded-full bg-preto grid place-items-center" data-reveal><svg viewBox="0 0 96 96" class="w-1/2" aria-hidden="true"><path d={R_TOPO} fill="#2BE38A" /><path d={R_PASSOS} fill="#F4F4EF" /></svg></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="mx-auto max-w-6xl px-5 py-16 md:py-24">
+      <Titulo olho="A voz da marca" linha="Não é só desenho." verde="É também o jeito de falar." />
+      <div class="mc-f mt-10" data-reveal><p><b>A gente fala assim</b><b>A gente evita</b></p>{fala.map(([a, b]) => (<p><span>{a}</span><span>{b}</span></p>))}</div>
+      <p class="mt-4 text-sm text-cinza">Os números são só exemplo de frase.</p>
+    </div>
   </section>
 
   <section class="claro">
@@ -60,9 +105,13 @@ const pecas = [['camisa', 'Camisa preta com o logo'], ['fachada', 'Fachada', 1],
 </Base>
 <style>
   .mc-s { background: #fff; border: 1px solid #DFE1D9; border-radius: 28px; padding: 16%; background-image: linear-gradient(#EDEFE8 1px, transparent 1px), linear-gradient(90deg, #EDEFE8 1px, transparent 1px); background-size: 28px 28px; }
+  .mc-m { display: grid; } .mc-m div { display: grid; grid-template-columns: 130px 1fr; gap: 1rem; align-items: baseline; padding: 1rem 0; border-top: 1px solid #D3D7CE; } .mc-m dt { font: 700 1.5rem var(--font-titulo); color: #0F7A4A; } .mc-m dd { color: #4A515C; font-size: 1.05rem; }
+  .mc-e { background: var(--color-preto); border-radius: 24px; padding: 5%; display: grid; place-items: center; } .mc-e img { width: 100%; }
+  .mc-v { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; } .mc-v div { position: relative; aspect-ratio: 16 / 10; border-radius: 20px; background: var(--color-superficie); display: grid; place-items: center; overflow: hidden; } .mc-v img { width: 70%; max-height: 74%; } .mc-v figcaption { margin-top: .6rem; color: var(--color-cinza); font-size: .95rem; } .mc-v .nao i { position: absolute; right: .8rem; top: .8rem; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: #E5484D; color: #fff; font: 700 1.3rem/1.8rem var(--font-titulo); text-align: center; }
+  .mc-f p { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; padding: 1.1rem 0; border-top: 1px solid rgba(244,244,239,.14); } .mc-f p:first-child { border: 0; font-family: var(--font-titulo); color: var(--color-verde); } .mc-f p:first-child b + b, .mc-f span + span { color: var(--color-cinza); } .mc-f span:first-child { font-weight: 600; }
   .mc-c { display: flex; min-height: 300px; border-radius: 24px; overflow: hidden; border: 1px solid rgba(244,244,239,.14); }
   .mc-c button { flex: var(--f); display: flex; flex-direction: column; justify-content: space-between; text-align: left; padding: 1.5rem; cursor: pointer; transition: flex .35s; } .mc-c button:hover { flex: calc(var(--f) * 1.3); }
   .mc-c b { font: 700 1.35rem/1.1 var(--font-titulo); } .mc-c span { font-size: .92rem; } .mc-c i { display: block; font: 500 1rem var(--font-code); }
   .mc-g { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; } .mc-g img { width: 100%; height: 100%; object-fit: cover; border-radius: 20px; aspect-ratio: 3 / 4; } .mc-g .deitada { grid-column: span 2; aspect-ratio: 3 / 2; }
-  @media (max-width: 767px) { .mc-c { flex-direction: column; } .mc-c button { min-height: 110px; } .mc-g { grid-template-columns: 1fr 1fr; gap: .7rem; grid-auto-flow: dense; } }
+  @media (max-width: 767px) { .mc-v { grid-template-columns: 1fr 1fr; gap: .8rem; } .mc-m div { grid-template-columns: 110px 1fr; } .mc-f p { gap: 1rem; } .mc-c { flex-direction: column; } .mc-c button { min-height: 110px; } .mc-g { grid-template-columns: 1fr 1fr; gap: .7rem; grid-auto-flow: dense; } }
 </style>

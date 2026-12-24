@@ -2,8 +2,9 @@
 // Barras de crescimento por trás do texto da abertura: sobem uma vez, bem apagadas, com o topo em neon.
 // No computador, a barra embaixo do mouse acende. São poucos elementos e só mexem com transform/opacity (leve no celular).
 const alturas = [12, 17, 15, 24, 31, 28, 41, 52, 61, 74, 90];
+const { class: c = '' } = Astro.props;
 ---
-<div class="barras" aria-hidden="true" data-barras>
+<div class={`barras ${c}`} aria-hidden="true" data-barras>
   {alturas.map((h, i) => (<i style={`--h:${h}%;--i:${i};--f:${(.35 + (i / 10) * .65).toFixed(2)}`}><b></b></i>))}
 </div>
 <script>
