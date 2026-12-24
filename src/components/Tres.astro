@@ -3,9 +3,8 @@
 const D = ['11110', '00011', '00011', '01110', '00011', '00011', '11110'];
 const pecas = D.flatMap((l, y) => [...l].map((v, x) => ({ v, x, y })).filter((p) => p.v === '1'));
 const ale = (n) => { const s = Math.sin(n * 91.7) * 4375.85; return s - Math.floor(s); };
-const F = ['26%', '26%', '50%', '26%', '80% 20% 80% 20%'];
-const quina = { '3-0': '22% 100% 22% 22%', '3-6': '22% 22% 100% 22%' };
+const F = ['50%', '34%', '20%', '10%'];
 ---
 <span class="tres"><span class="sr-only">3</span>
-  {pecas.map((p, i) => (<i aria-hidden="true" style={`grid-area:${p.y + 1}/${p.x + 1};--x:${Math.round((ale(i + 1) - .5) * 190)}px;--y:${Math.round(-30 - ale(i + 40) * 110)}px;--g:${Math.round((ale(i + 80) - .5) * 260)}deg;--k:${i};border-radius:${quina[`${p.x}-${p.y}`] || F[(p.x * 2 + p.y * 3) % F.length]}`}></i>))}
+  {pecas.map((p, i) => (<i aria-hidden="true" style={`grid-area:${p.y + 1}/${p.x + 1};--x:${Math.round((ale(i + 1) - .5) * 190)}px;--y:${Math.round(-30 - ale(i + 40) * 110)}px;--g:${Math.round((ale(i + 80) - .5) * 260)}deg;--k:${i};border-radius:${F[Math.min(3, Math.floor(p.y / 2))]}`}></i>))}
 </span>
