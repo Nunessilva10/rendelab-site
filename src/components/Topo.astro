@@ -1,6 +1,7 @@
 ---
 // cabeçalho padrão das páginas internas
 import Barras from './Barras.astro';
+import Local from './Local.astro';
 const { titulo, texto, trilha, pai } = Astro.props;
 ---
 <section class="relative overflow-hidden border-b border-white/[.06]">
@@ -11,5 +12,6 @@ const { titulo, texto, trilha, pai } = Astro.props;
     <h1 class="font-titulo font-bold text-[2.4rem] sm:text-5xl md:text-6xl tracking-[-0.035em] leading-[1.03] max-w-[18ch]">{titulo}</h1>
     {texto && <p class="mt-5 text-lg text-cinza max-w-[56ch] leading-relaxed">{texto}</p>}
     <slot />
+    <Local class="mt-6 text-sm text-cinza" />
   </div>
 </section>

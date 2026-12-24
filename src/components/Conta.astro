@@ -1,0 +1,46 @@
+---
+// Contas rápidas. tipo "anuncio": verba até retorno. tipo "comissao": quanto a taxa dos aplicativos de entrega custa por ano.
+import Titulo from './Titulo.astro';
+const { tipo } = Astro.props;
+const C = {
+  anuncio: { olho: 'Faça a conta', linha: 'Quanto a campanha', verde: 'precisa trazer?', texto: 'Mexa com os números do seu negócio. É uma conta, não uma promessa: serve para saber qual custo por contato cabe no seu bolso.',
+    campos: [['verba', 'Verba por mês', 900, 150, 6000, 50, 'R$ '], ['cpc', 'Custo por contato', 12, 2, 80, 1, 'R$ '], ['fecha', 'De cada 100 contatos, quantos compram', 15, 1, 60, 1, ''], ['ticket', 'Valor médio da venda', 180, 20, 3000, 10, 'R$ ']] },
+  comissao: { olho: 'Faça a conta', linha: 'Quanto fica', verde: 'na mão dos outros?', texto: 'Se você vende por aplicativo de entrega, veja quanto a comissão soma em um ano. Pegue a sua taxa real no contrato ou no extrato.',
+    campos: [['venda', 'Vendas por mês no aplicativo', 12000, 1000, 80000, 500, 'R$ '], ['taxa', 'Comissão que você paga', 20, 5, 35, 1, '', '%'], ['migra', 'Pedidos que passariam para o seu app', 30, 5, 100, 5, '', '%']] },
+}[tipo];
+---
+<section class="noite border-y border-white/[.06]">
+  <div class="mx-auto max-w-6xl px-5 py-16 md:py-24 grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+    <div>
+      <Titulo olho={C.olho} linha={C.linha} verde={C.verde} class="tit-p" />
+      <p class="mt-5 text-cinza text-lg leading-relaxed max-w-[48ch]" data-reveal>{C.texto}</p>
+      <div class="ct mt-8" data-conta-tipo={tipo}>
+        {C.campos.map(([id, nome, v, min, max, passo, pre = '', pos = '']) => (<label><span>{nome}<output data-pre={pre} data-pos={pos}></output></span><input type="range" name={id} value={v} min={min} max={max} step={passo} /></label>))}
+      </div>
+    </div>
+    <div class="vidro vidro-luz p-7 md:p-10" aria-live="polite" id="ct-res"></div>
+  </div>
+</section>
+<script>
+  const ct = document.querySelector<HTMLElement>('[data-conta-tipo]')!, res = document.getElementById('ct-res')!;
+  const R = (n: number) => 'R$ ' + Math.round(n).toLocaleString('pt-BR');
+  const linha = (n: string, v: string) => `<div class="ct-l"><span>${n}</span><b>${v}</b></div>`;
+  const conta = () => {
+    const v: Record<string, number> = {};
+    ct.querySelectorAll('input').forEach((i) => { v[i.name] = +i.value; const o = i.parentElement!.querySelector('output')!; o.textContent = o.dataset.pre + (+i.value).toLocaleString('pt-BR') + o.dataset.pos; i.style.setProperty('--p', ((+i.value - +i.min) / (+i.max - +i.min)) * 100 + '%'); });
+    if (ct.dataset.contaTipo === 'anuncio') {
+      const c = v.verba / v.cpc, k = c * v.fecha / 100, f = k * v.ticket;
+      res.innerHTML = linha('Contatos no mês', String(Math.round(c))) + linha('Vendas', k < 10 ? k.toFixed(1).replace('.', ',') : String(Math.round(k))) + linha('Anúncio por venda', k ? R(v.verba / k) : '') + `<p class="ct-t">Entraria em vendas</p><p class="ct-n">${R(f)}</p><p class="ct-o">${f > v.verba ? `${(f / v.verba).toFixed(1).replace('.', ',')} vezes a verba. Agora compare com a sua margem: o lucro precisa pagar o anúncio e a gestão.` : 'Menos do que a verba. Antes de anunciar mais, vale melhorar a oferta ou o atendimento.'}</p>`;
+    } else {
+      const m = v.venda * v.taxa / 100;
+      res.innerHTML = linha('Comissão por mês', R(m)) + linha('Comissão por ano', R(m * 12)) + `<p class="ct-t">Ficaria com você por ano</p><p class="ct-n">${R(m * 12 * v.migra / 100)}</p><p class="ct-o">Se ${v.migra}% dos pedidos viessem pelo seu aplicativo. Desconte daqui o plano mensal e a taxa do cartão ou do Pix.</p>`;
+    }
+  };
+  ct.addEventListener('input', conta); conta();
+</script>
+<style is:global>
+  .ct { display: grid; gap: 1.5rem; } .ct label > span { display: flex; justify-content: space-between; gap: 1rem; font-weight: 500; } .ct output { color: var(--color-verde); font: 700 1.1rem var(--font-titulo); white-space: nowrap; }
+  .ct input { -webkit-appearance: none; appearance: none; width: 100%; height: 44px; background: transparent; cursor: pointer; } .ct input::-webkit-slider-runnable-track { height: 6px; border-radius: 9px; background: linear-gradient(90deg, var(--color-verde) var(--p), #2A333E var(--p)); } .ct input::-moz-range-track { height: 6px; border-radius: 9px; background: linear-gradient(90deg, var(--color-verde) var(--p), #2A333E var(--p)); }
+  .ct input::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; margin-top: -10px; border-radius: 8px; background: #F4F4EF; border: 5px solid var(--color-verde); } .ct input::-moz-range-thumb { width: 18px; height: 18px; border-radius: 8px; background: #F4F4EF; border: 5px solid var(--color-verde); }
+  .ct-l { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: .8rem 0; border-bottom: 1px solid rgba(244,244,239,.12); } .ct-l span, .ct-t, .ct-o { color: #C3C8CE; } .ct-l b { font: 700 1.4rem var(--font-titulo); } .ct-t { margin-top: 1.5rem; } .ct-n { font: 700 clamp(2.8rem, 7vw, 4.4rem)/1.1 var(--font-titulo); letter-spacing: -.04em; color: var(--color-verde); } .ct-o { margin-top: .6rem; line-height: 1.55; }
+</style>

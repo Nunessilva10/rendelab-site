@@ -3,6 +3,7 @@ layout: ../../layouts/Post.astro
 title: Quanto investir em anúncio no começo?
 description: Uma conta simples para descobrir quanto você pode pagar por cada cliente novo antes de colocar dinheiro em anúncio.
 assunto: Anúncios
+servico: ads
 data: '2026-12-23'
 ---
 Não existe um valor certo para todo mundo. O que existe é uma conta que mostra até quanto você pode pagar para conquistar um cliente.

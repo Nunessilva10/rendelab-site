@@ -4,6 +4,7 @@
 export const WHATSAPP = '5581995126476';
 export const INSTAGRAM = 'rendelab.agencia';
 export const CIDADE = 'Paulista, PE';
+export const ATENDIMENTO = 'Estamos em Paulista, PE, e atendemos online todo o Brasil.';
 
 const msg = encodeURIComponent('Oi! Vim pelo site da Rendelab e quero o diagnóstico grátis do meu negócio.');
 export const LINK_CONTATO = WHATSAPP

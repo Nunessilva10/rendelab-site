@@ -1,6 +1,7 @@
 ---
 import { LINK_CONTATO, CONTATO_LABEL } from '../config';
 import { R_TOPO, R_PASSOS } from '../data/simbolo';
+import Local from './Local.astro';
 import Passagem from './Passagem.astro';
 const { titulo = 'Crie. Otimize. Renda.', texto = 'Chama a gente e conta um pouco do seu negócio. Em 15 minutos a conversa já vira um plano.' } = Astro.props;
 ---
@@ -13,5 +14,6 @@ const { titulo = 'Crie. Otimize. Renda.', texto = 'Chama a gente e conta um pouc
     <p class="mt-6 text-lg max-w-[50ch] leading-relaxed">{texto}</p>
     <div class="garantia"><b>3</b><p><strong>melhorias garantidas, grátis</strong>Práticas, para fazer já, contratando ou não.</p></div>
     <a href={LINK_CONTATO} target="_blank" rel="noopener" class="mt-9 inline-flex items-center rounded-full bg-preto hover:bg-black text-branco font-semibold px-7 h-14 transition-colors">{CONTATO_LABEL}</a>
+    <Local class="mt-7 font-medium" />
   </div>
 </section>

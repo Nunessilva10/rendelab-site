@@ -2,10 +2,10 @@
 import Base from '../../layouts/Base.astro';
 import Topo from '../../components/Topo.astro';
 import CtaFinal from '../../components/CtaFinal.astro';
-// Para publicar um texto novo: crie um arquivo .md nesta pasta com o mesmo cabeçalho dos outros. E some o link no sitemap.xml.ts
-const posts = Object.values(import.meta.glob('./*.md', { eager: true })).sort((a, b) => b.frontmatter.data.localeCompare(a.frontmatter.data));
+// Para publicar um texto novo: crie um arquivo .md nesta pasta com o mesmo cabeçalho dos outros. O sitemap se atualiza sozinho
+const posts = Object.values(import.meta.glob('./*.md', { eager: true })).sort((a, b) => b.frontmatter.data.localeCompare(a.frontmatter.data) || (a.frontmatter.ordem ?? 9) - (b.frontmatter.ordem ?? 9));
 ---
-<Base title="Blog" description="Dicas curtas de site, anúncio, aplicativo e WhatsApp para pequenos negócios.">
+<Base title="Blog de marketing, sites e WhatsApp" migalhas={[["Blog", "/blog/"]]} description="Dicas curtas de site, anúncio, aplicativo e WhatsApp para quem quer vender mais pela internet.">
   <Topo trilha="Blog" titulo="Dicas para vender mais, sem enrolação" texto="Textos curtos sobre site, anúncio, aplicativo e WhatsApp, escritos para quem toca o próprio negócio." />
   <section class="mx-auto max-w-6xl px-5 py-16 md:py-24 grid md:grid-cols-2 gap-5">
     {posts.map((p, i) => (

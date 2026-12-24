@@ -1,39 +1,67 @@
 ---
 import Base from '../layouts/Base.astro';
 import Topo from '../components/Topo.astro';
+import Titulo from '../components/Titulo.astro';
 import Faq from '../components/Faq.astro';
 import CtaFinal from '../components/CtaFinal.astro';
+import Passagem from '../components/Passagem.astro';
 import { passos } from '../data/servicos';
-const detalhes = [
-  ['Você chama no WhatsApp ou no Instagram', 'A gente marca 15 minutos (pode ser por chamada de vídeo ou áudio).', 'Olhamos seu site, seu perfil no Google e seus anúncios, se tiver.', 'Você recebe 3 melhorias práticas, contratando ou não.'],
-  ['Você responde um briefing curto com botões, sem termos técnicos.', 'Em poucos dias a página inicial do seu site fica no ar num link de teste.', 'Você abre no celular, mostra para quem quiser e pede ajustes.', 'Gostou? Fechamos o projeto. Não gostou? Não paga.'],
-  ['O site vai para o seu domínio e os anúncios começam a rodar.', 'Todo mês você recebe um relatório simples: visitas, contatos e custo de cada contato.', 'A cada mês testamos uma melhoria nova (o "lab").', 'Sem fidelidade escondida: as regras ficam no contrato desde o começo.'],
+const jeito = [
+  ['Você fala com quem faz', 'O Cleodon atende, monta e acompanha. Nada de repassar recado entre setores.'],
+  ['O que é seu fica no seu nome', 'Domínio, conta de anúncio, perfil do Google e Instagram. A gente entra como convidado.'],
+  ['Senha não vai pelo WhatsApp', 'Pedimos acesso de administrador sempre que a ferramenta permite. É mais seguro para os dois lados.'],
+  ['Preço antes do trabalho', 'O que entra, o que não entra e quanto custa ficam por escrito antes de começar.'],
+  ['Dúvida boa é dúvida respondida', 'Se um termo aparecer sem explicação, a culpa é nossa. Pode perguntar.'],
+  ['A gente também diz não', 'Se anúncio não resolver o seu caso agora, você vai ouvir isso no diagnóstico.'],
 ];
+const separar = ['Logo, de preferência em arquivo e não em print', 'De 5 a 10 fotos do lugar, da equipe e do produto', 'Lista do que vende, com preço ou faixa de preço', 'Endereço, horário e formas de pagamento', 'Quem vai responder os contatos, e em que horário', 'O que já foi tentado antes e não deu certo'];
 const faq = [
   { p: 'O diagnóstico é grátis mesmo?', r: 'Sim. São 15 minutos e você sai com 3 sugestões que pode aplicar sozinho se quiser.' },
   { p: 'Como funciona o site-demo antes de pagar?', r: 'Montamos a página inicial do seu site com a sua marca e colocamos num link de teste. Você só fecha se gostar do resultado.' },
-  { p: 'Atendem fora de Pernambuco?', r: 'Sim. Tudo é feito online, então atendemos qualquer cidade do Brasil.' },
+  { p: 'Atendem fora de Pernambuco?', r: 'Sim. Estamos em Paulista, PE, e atendemos online todo o Brasil. Reunião por vídeo, aprovação por link e conversa pelo WhatsApp.' },
   { p: 'Preciso entender de internet?', r: 'Não. A gente explica tudo sem termo técnico e cuida da parte chata.' },
+  { p: 'Não tenho fotos boas. E agora?', r: 'Dá para começar com o celular. Mandamos um roteiro simples de quais fotos tirar e em que luz.' },
+  { p: 'Quanto tempo do meu dia isso vai tomar?', r: 'Mais no começo: o briefing, o envio das fotos e a aprovação. Depois, uma conversa por mês para olhar os números.' },
 ];
 ---
-<Base title="Como funciona" description="Diagnóstico grátis, site-demo antes de pagar e plano mensal com relatório. Veja como a Rendelab trabalha.">
-  <Topo trilha="Como funciona" titulo="Você vê o resultado antes de pagar" texto="Três etapas simples. Nenhuma surpresa no caminho." />
+<Base title="Como funciona: do diagnóstico ao relatório" description="Diagnóstico grátis, site-demo antes de pagar, projeto no ar e plano mensal com relatório. Veja o que você faz, o que a gente faz e quanto demora." migalhas={[['Como funciona', '/como-funciona/']]}>
+  <Topo trilha="Como funciona" titulo="Você vê o resultado antes de pagar" texto="Quatro etapas simples. Em cada uma, está escrito o que você faz, o que a gente faz e o que sai pronto." />
   <section>
-    <div class="mx-auto max-w-6xl px-5 py-16 md:py-24 space-y-6">
+    <ol class="cf mx-auto max-w-6xl px-5 py-16 md:py-24">
       {passos.map((p, i) => (
-        <article data-reveal class="grid md:grid-cols-[180px_1fr_1fr] gap-x-10 gap-y-4 rounded-xl bg-superficie border border-white/[.07] p-7 md:p-10">
-          <p class="font-titulo font-bold text-6xl md:text-7xl text-verde leading-none" data-conta={i + 1}>{i + 1}</p>
-          <div>
-            <h2 class="font-titulo font-bold text-2xl md:text-3xl tracking-tight">{p.titulo}</h2>
-            <p class="mt-3 text-cinza leading-relaxed">{p.texto}</p>
+        <li data-reveal>
+          <div class="cf-t">
+            <p class="cf-n">{i + 1}</p>
+            <h2>{p.titulo}</h2>
+            <p class="cf-q">{p.tempo}</p>
+            <p class="mt-3 text-cinza leading-relaxed max-w-[36ch]">{p.texto}</p>
           </div>
-          <ul class="space-y-3">
-            {detalhes[i].map((d) => (<li class="flex gap-3"><span class="mt-[.55em] w-1.5 h-1.5 bg-verde shrink-0"></span><span>{d}</span></li>))}
-          </ul>
-        </article>
+          <div class="cf-g">
+            <div><h3>Você</h3><ul>{p.voce.map((v) => <li>{v}</li>)}</ul></div>
+            <div><h3>A Rendelab</h3><ul>{p.gente.map((v) => <li>{v}</li>)}</ul></div>
+            <p class="cf-s"><span>Sai pronto</span>{p.sai}</p>
+          </div>
+        </li>
       ))}
+    </ol>
+  </section>
+
+  <section class="claro">
+    <Passagem cor="preto" />
+    <div class="mx-auto max-w-6xl px-5 py-16 md:py-24">
+      <Titulo olho="O nosso jeito" linha="Combinado claro" verde="desde o primeiro dia." />
+      <dl class="fd mt-12">{jeito.map(([t, d], i) => (<div data-reveal style={`--i:${i % 3}`}><dt>{t}</dt><dd>{d}</dd></div>))}</dl>
+    </div>
+    <Passagem cor="preto" lado="base" />
+  </section>
+
+  <section>
+    <div class="mx-auto max-w-6xl px-5 pb-16 md:pb-24 grid lg:grid-cols-[.8fr_1.2fr] gap-10 lg:gap-16">
+      <Titulo olho="Para adiantar" linha="O que separar" verde="antes de começar." class="tit-p" />
+      <ul class="grid sm:grid-cols-2 gap-x-8" data-reveal>{separar.map((s) => (<li class="flex gap-3 py-4 border-t border-white/[.1] text-lg leading-snug"><span class="mt-[.45em] w-2 h-2 bg-verde shrink-0"></span>{s}</li>))}</ul>
     </div>
   </section>
+
   <section class="border-t border-white/[.06]">
     <div class="mx-auto max-w-3xl px-5 py-16 md:py-24" data-reveal>
       <h2 class="font-titulo font-bold text-2xl md:text-3xl tracking-tight mb-8">Perguntas frequentes</h2>
@@ -42,3 +70,10 @@ const faq = [
   </section>
   <CtaFinal titulo="Bora começar pelo diagnóstico?" />
 </Base>
+<style is:global>
+  .cf > li { display: grid; grid-template-columns: .8fr 1.2fr; gap: 1.8rem 4rem; padding: 3.2rem 0; border-top: 1px solid rgba(244,244,239,.12); } .cf > li:first-child { border: 0; padding-top: 0; }
+  .cf-n { font: 700 5rem/.85 var(--font-titulo); letter-spacing: -.05em; color: var(--color-verde); } .cf h2 { margin-top: 1.2rem; font: 700 clamp(1.7rem, 3vw, 2.3rem)/1.1 var(--font-titulo); letter-spacing: -.03em; } .cf-q { margin-top: .5rem; font-weight: 600; color: var(--color-verde); }
+  .cf-g { display: grid; grid-template-columns: 1fr 1fr; gap: 1.8rem 2.4rem; align-content: start; } .cf h3 { font: 700 1.15rem var(--font-titulo); margin-bottom: .8rem; } .cf-g ul { display: grid; gap: .7rem; } .cf-g li { position: relative; padding-left: 1.3rem; line-height: 1.5; color: #C3C8CE; } .cf-g li::before { content: ""; position: absolute; left: 0; top: .55em; width: 7px; height: 7px; background: var(--color-verde); }
+  .cf-s { grid-column: 1 / -1; background: var(--color-superficie); border-radius: 14px; padding: 1.1rem 1.4rem; font-weight: 500; line-height: 1.45; } .cf-s span { display: block; font-size: .88rem; font-weight: 400; color: var(--color-cinza); }
+  @media (max-width: 899px) { .cf > li { grid-template-columns: 1fr; } } @media (max-width: 559px) { .cf-g { grid-template-columns: 1fr; } .cf-n { font-size: 4rem; } }
+</style>

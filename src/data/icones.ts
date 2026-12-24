@@ -1,5 +1,6 @@
 // Peças do pattern "Mosaico do laboratório" (viewBox 0 0 96 96). A cor vem do texto; --ib é a cor do fundo.
 export const icones: Record<string, string> = {
+  "carta": "<path fill=\"currentColor\" d=\"M10 26H86L48 54ZM8 34L48 63L88 34V74H8Z\"/>",
   "cod": "<path d=\"M34 24L14 48L34 72M62 24L82 48L62 72\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"12\"/>",
   "barras": "<rect x=\"13\" y=\"60\" width=\"19\" height=\"22\" fill=\"currentColor\"/><rect x=\"38.5\" y=\"40\" width=\"19\" height=\"42\" fill=\"currentColor\"/><rect x=\"64\" y=\"18\" width=\"19\" height=\"64\" fill=\"currentColor\"/>",
   "frasco": "<path fill=\"currentColor\" d=\"M35 14H61V23H57V42L78 75C82 82 78 87 71 87H25C18 87 14 82 18 75L39 42V23H35Z\"/><circle cx=\"41\" cy=\"72\" r=\"6\" fill=\"var(--ib)\"/><circle cx=\"55\" cy=\"62\" r=\"4.500\" fill=\"var(--ib)\"/><circle cx=\"48\" cy=\"49\" r=\"3\" fill=\"var(--ib)\"/>",

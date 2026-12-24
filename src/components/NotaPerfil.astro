@@ -1,0 +1,48 @@
+---
+// Teste rápido do Perfil da Empresa no Google. Os pesos são um critério nosso, não do Google (está escrito na tela).
+import Titulo from './Titulo.astro';
+const itens = [
+  ['Perfil verificado por mim', 14, 'Peça a verificação. Sem ela, o resto quase não vale.'],
+  ['Categoria principal bem específica', 14, 'Troque a categoria genérica pela que descreve o que mais vende.'],
+  ['Mais de 20 avaliações', 12, 'Mande o link de avaliação para os últimos 30 clientes satisfeitos.'],
+  ['Avaliação nova nos últimos 3 meses', 12, 'Crie o hábito: peça na entrega ou logo depois do serviço.'],
+  ['Todas as avaliações respondidas', 10, 'Reserve dez minutos por semana para responder, inclusive as ruins.'],
+  ['Horário certo, com feriados', 9, 'Atualize os horários especiais. Chegar e achar fechado vira nota 1.'],
+  ['Serviços ou produtos cadastrados', 9, 'Cadastre um por um, com nome do jeito que o cliente fala.'],
+  ['Mais de 10 fotos reais e recentes', 8, 'Fachada, equipe, produto e o ambiente. Foto de celular serve.'],
+  ['Link do site e do WhatsApp', 7, 'Coloque os dois. O caminho até a conversa precisa ser um toque.'],
+  ['Post ou novidade neste mês', 5, 'Publique uma oferta, um trabalho pronto ou um aviso.'],
+];
+---
+<section class="noite border-y border-white/[.06]" id="teste">
+  <div class="mx-auto max-w-6xl px-5 py-16 md:py-24 grid lg:grid-cols-[1.1fr_.9fr] gap-10 lg:gap-16 items-start">
+    <div>
+      <Titulo olho="Teste de um minuto" linha="Que nota o seu perfil" verde="tira hoje?" class="tit-p" />
+      <p class="mt-5 text-cinza text-lg leading-relaxed max-w-[50ch]" data-reveal>Abra o seu perfil no Google e marque o que já está certo.</p>
+      <ul class="np mt-8" id="np">{itens.map(([t, p, d]) => (<li><label><input type="checkbox" data-p={p} data-d={d} /><i aria-hidden="true"></i><span>{t}</span></label></li>))}</ul>
+    </div>
+    <div class="vidro vidro-luz p-7 md:p-10 lg:sticky lg:top-24">
+      <p class="np-n"><b id="np-n">0</b><span>de 100</span></p>
+      <div class="np-b" aria-hidden="true"><i id="np-b"></i></div>
+      <div aria-live="polite"><p id="np-f" class="mt-5 font-titulo font-bold text-xl"></p><p class="mt-5 text-cinza" id="np-q"></p><ol id="np-l" class="np-l"></ol></div>
+      <p class="mt-6 text-sm text-cinza">Os pesos são um critério nosso, com base no que o Google recomenda. O Google não divulga uma nota.</p>
+    </div>
+  </div>
+</section>
+<script>
+  const cx = [...document.querySelectorAll<HTMLInputElement>('#np input')], g = (i: string) => document.getElementById(i)!;
+  const nota = () => {
+    const n = cx.reduce((s, c) => s + (c.checked ? +c.dataset.p! : 0), 0), falta = cx.filter((c) => !c.checked).slice(0, 3);
+    g('np-n').textContent = String(n); g('np-b').style.transform = `scaleX(${n / 100})`;
+    g('np-f').textContent = n === 0 ? 'Marque ao lado para começar.' : n < 45 ? 'Tem cliente passando direto.' : n < 80 ? 'Bom começo. Falta constância.' : n < 100 ? 'Perfil forte. Agora é manter.' : 'Nota máxima. Parabéns pelo capricho.';
+    g('np-q').textContent = falta.length ? 'Comece por aqui:' : 'Repita o teste uma vez por mês.';
+    g('np-l').replaceChildren(...falta.map((c) => { const li = document.createElement('li'); li.textContent = c.dataset.d!; return li; }));
+  };
+  g('np').addEventListener('change', nota); nota();
+</script>
+<style is:global>
+  .np { display: grid; } .np li + li { border-top: 1px solid rgba(244,244,239,.1); } .np label { display: flex; align-items: center; gap: 1rem; padding: .85rem 0; cursor: pointer; font-size: 1.08rem; } .np input { position: absolute; opacity: 0; }
+  .np i { width: 28px; height: 28px; flex-shrink: 0; border-radius: 8px; border: 2px solid #4A5563; display: grid; place-items: center; transition: background .15s; } .np i::after { content: ""; width: 12px; height: 6px; border: solid #0E1116; border-width: 0 0 3px 3px; transform: translateY(-2px) rotate(-45deg) scale(0); transition: transform .2s cubic-bezier(.3,1.7,.5,1); } .np :checked + i { background: var(--color-verde); border-color: var(--color-verde); } .np :checked + i::after { transform: translateY(-2px) rotate(-45deg); } .np label:hover i { border-color: var(--color-verde); } .np :focus-visible + i { outline: 2px solid var(--color-verde); outline-offset: 3px; }
+  .np-n { display: flex; align-items: baseline; gap: .8rem; } .np-n b { font: 700 5.5rem/1 var(--font-titulo); letter-spacing: -.05em; color: var(--color-verde); font-variant-numeric: tabular-nums; } .np-n span { color: var(--color-cinza); } .np-b { height: 8px; border-radius: 9px; background: #2A333E; overflow: hidden; margin-top: 1rem; } .np-b i { display: block; height: 100%; background: var(--color-verde); transform: scaleX(0); transform-origin: left; transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+  .np-l { margin-top: .6rem; display: grid; gap: .7rem; list-style: decimal; padding-left: 1.2rem; line-height: 1.5; } .np-l ::marker { color: var(--color-verde); font-weight: 700; }
+</style>

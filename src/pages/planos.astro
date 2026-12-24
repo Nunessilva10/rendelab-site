@@ -1,9 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 import Topo from '../components/Topo.astro';
+import Titulo from '../components/Titulo.astro';
 import Faq from '../components/Faq.astro';
 import CtaFinal from '../components/CtaFinal.astro';
 import Degraus from '../components/Degraus.astro';
+import Passagem from '../components/Passagem.astro';
 import { planos } from '../data/servicos';
 import { LINK_CONTATO } from '../config';
 const linhas = [
@@ -15,14 +17,31 @@ const linhas = [
   ['Automação de WhatsApp', false, false, '1 automação'],
   ['Relatório mensal', 'Simples', 'Com reunião', 'Com reunião'],
 ];
+const mes = [
+  { q: 'Primeiro mês', t: 'Arrumar a casa', v: ['Site no ar e medindo contatos', 'Perfil do Google completo e link de avaliação pronto', 'v2 e v3: primeiras campanhas rodando', 'v3: atendimento automático desenhado e testado'] },
+  { q: 'Segundo mês', t: 'Testar', v: ['Correções no site com base no que as pessoas clicam', 'Rotina de avaliações funcionando', 'v2 e v3: anúncios que perderam saem, os que ganharam ficam', 'v3: landing page própria para a melhor campanha'] },
+  { q: 'Terceiro mês', t: 'Crescer com número', v: ['Comparação do antes e depois', 'Próximas melhorias escolhidas pelo que trouxe contato', 'v2 e v3: verba concentrada no que dá retorno', 'Conversa franca: subir, manter ou reduzir o plano'] },
+];
+const quiz = [
+  { p: 'Se alguém procurar o seu negócio no Google agora, o que encontra?', o: [['Nada, ou informação errada', 1], ['Encontra, mas quase ninguém chama', 2], ['Encontra tudo certo', 3]] },
+  { p: 'Quantas pessoas novas chamam por semana?', o: [['Quase nenhuma', 1], ['Algumas, queria mais', 2], ['Tantas que a resposta demora', 3]] },
+  { p: 'Dá para investir em anúncio todo mês?', o: [['Ainda não', 1], ['Uma verba pequena, para testar', 2], ['Sim, com verba fixa', 3]] },
+];
+const extras = [['/servicos/aplicativos/', 'Aplicativo sob medida', 'Cardápio, agenda, entrega ou o que a sua rotina pedir.'], ['/servicos/social/', 'Redes sociais', 'Calendário, artes e textos, junto com os anúncios.'], ['/servicos/emails/', 'E-mails', 'Endereço profissional e mensagens automáticas.'], ['/servicos/identidade-visual/', 'Logo e marca', 'Criação ou ajuste do logo, com manual.'], ['/servicos/whatsapp/', 'WhatsApp com IA', 'Uma automação avulsa, mesmo fora do v3.']];
 const faq = [
   { p: 'Quanto custa?', r: 'Depende do tamanho do negócio e do que você já tem pronto. No diagnóstico grátis a gente passa o valor certinho, sem enrolação.' },
+  { p: 'A verba dos anúncios está no plano?', r: 'Não. Ela é paga direto ao Google ou à Meta, no seu cartão. O plano cobre a gestão. Assim você sempre sabe quanto foi para cada lado.' },
   { p: 'A criação do site entra no plano?', r: 'A criação é cobrada à parte e pode ser parcelada dentro do plano com fidelidade de 12 meses.' },
   { p: 'Posso trocar de plano?', r: 'Pode subir de versão a qualquer momento. Descer também, respeitando o que está no contrato.' },
+  { p: 'O que conta como uma alteração no site?', r: 'Trocar textos, fotos, preços ou uma seção que já existe. Página nova ou função nova a gente orça antes, para não ter surpresa.' },
+  { p: 'E se eu cancelar, perco tudo?', r: 'Não. O domínio, as contas de anúncio e o perfil no Google são seus desde o começo. As regras de entrega ficam no contrato.' },
+  { p: 'Posso contratar só um serviço?', r: 'Pode. Quase tudo é feito avulso também. O plano compensa quando você quer alguém cuidando todo mês.' },
 ];
 ---
-<Base title="Planos" description="Planos mensais v1 Presença, v2 Crescimento e v3 Escala: site, Google Maps, anúncios e automação.">
-  <Topo trilha="Planos" titulo="Escolha a versão do seu crescimento" texto="Cada versão traz tudo da anterior e mais um pouco. O valor depende do tamanho do seu negócio, por isso a gente conversa antes." />
+<Base title="Planos mensais de site, anúncios e automação" description="Compare os planos Presença, Crescimento e Escala: o que entra em cada um, o que acontece nos 3 primeiros meses e qual combina com o seu negócio." migalhas={[['Planos', '/planos/']]}>
+  <Topo trilha="Planos" titulo="Escolha a versão do seu crescimento" texto="Cada versão traz tudo da anterior e mais um pouco. O valor depende do tamanho do seu negócio, por isso a gente conversa antes.">
+    <div class="mt-8 flex flex-wrap gap-3"><a href="#qual" class="neon">Descobrir qual é o meu</a><a href="#comparar" class="vidro-b">Comparar lado a lado</a></div>
+  </Topo>
   <section>
     <div class="mx-auto max-w-6xl px-5 py-16 md:py-24">
       <div class="grid md:grid-cols-3 gap-5">
@@ -30,40 +49,70 @@ const faq = [
           <article data-reveal style={`--i:${i}`} class={`rounded-xl p-7 flex flex-col ${p.destaque ? 'bg-grad text-preto md:-translate-y-3' : 'bg-superficie border border-white/[.07]'}`}>
             <div class="flex items-center justify-between">
               <p class={`font-code text-sm ${p.destaque ? 'text-preto/70' : 'text-verde'}`}>{p.v}</p>
-              {p.destaque && <span class="text-xs font-semibold bg-preto text-verde rounded-full px-3 py-1">Mais escolhido</span>}
+              {p.destaque && <span class="text-xs font-semibold bg-preto text-verde rounded-full px-3 py-1">Nossa indicação</span>}
             </div>
             <div class="mt-3 flex items-end justify-between gap-4">
               <h2 class="font-titulo font-bold text-3xl tracking-tight">{p.nome}</h2>
               <Degraus nivel={i + 1} class={`h-16 w-16 ${p.destaque ? 'text-preto' : 'text-verde'}`} />
             </div>
-            <p class={`mt-2 ${p.destaque ? 'text-preto/75' : 'text-cinza'}`}>{p.para}</p>
+            <p class={`mt-2 ${p.destaque ? 'text-preto/80' : 'text-cinza'}`}>{p.para}</p>
             <ul class="mt-7 space-y-3 text-[.95rem] flex-1">
               {p.itens.map((it) => (<li class="flex gap-3"><span class={`mt-[.55em] w-1.5 h-1.5 shrink-0 ${p.destaque ? 'bg-preto' : 'bg-verde'}`}></span><span>{it}</span></li>))}
             </ul>
-            <a href={LINK_CONTATO} target="_blank" rel="noopener" class={`mt-8 inline-flex justify-center items-center rounded-md font-semibold h-11 transition-colors ${p.destaque ? 'bg-preto text-branco hover:bg-black' : 'border border-white/15 hover:border-verde hover:text-verde'}`}>Quero o {p.v}</a>
+            <p class={`mt-6 pt-5 border-t text-sm leading-relaxed ${p.destaque ? 'border-preto/20' : 'border-white/[.1] text-cinza'}`}>{p.quando}</p>
+            <a href={LINK_CONTATO} target="_blank" rel="noopener" class={`mt-6 inline-flex justify-center items-center rounded-md font-semibold h-12 transition-colors ${p.destaque ? 'bg-preto text-branco hover:bg-black' : 'border border-white/15 hover:border-verde hover:text-verde'}`}>Quero o {p.v}</a>
           </article>
         ))}
       </div>
+    </div>
+  </section>
 
-      <div class="mt-20" data-reveal>
-        <h2 class="font-titulo font-bold text-2xl md:text-3xl tracking-tight">Comparando lado a lado</h2>
-        <div class="mt-8 overflow-x-auto -mx-5 px-5">
-          <table class="w-full min-w-[560px] text-left">
-            <thead><tr class="border-b border-white/[.12]"><th class="py-4 pr-4 font-medium text-cinza">Inclui</th>{planos.map((p) => (<th class="py-4 px-3 font-titulo font-bold"><span class="text-verde font-code text-sm font-medium">{p.v}</span> {p.nome}</th>))}</tr></thead>
-            <tbody>
-              {linhas.map(([nome, ...vals]) => (
-                <tr class="border-b border-white/[.06]">
-                  <td class="py-4 pr-4">{nome}</td>
-                  {vals.map((v) => (<td class="py-4 px-3 text-cinza">{v === true ? <span class="text-verde" aria-label="Incluso">✓</span> : v === false ? <span class="text-grafite" aria-label="Não incluso">–</span> : v}</td>))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <p class="mt-6 text-sm text-cinza">A criação do site é cobrada à parte e pode ser parcelada no plano com fidelidade de 12 meses. A verba de anúncios é paga direto às plataformas.</p>
+  <section class="noite border-y border-white/[.06]" id="qual">
+    <div class="mx-auto max-w-6xl px-5 py-16 md:py-24 grid lg:grid-cols-[1.2fr_.8fr] gap-10 lg:gap-16 items-start">
+      <div>
+        <Titulo olho="Três perguntas" linha="Qual plano combina" verde="com você hoje?" class="tit-p" />
+        <div class="qz mt-8" id="qz">{quiz.map((q, i) => (<fieldset><legend>{q.p}</legend>{q.o.map(([t, v]) => (<label class="chip"><input type="radio" name={`q${i}`} value={v} /><span>{t}</span></label>))}</fieldset>))}</div>
+      </div>
+      <div class="vidro vidro-luz p-7 md:p-10 lg:sticky lg:top-24" aria-live="polite">
+        <div id="qz-0"><p class="text-lg text-cinza">Responda as três e a indicação aparece aqui.</p></div>
+        {planos.map((p, i) => (<div id={`qz-${i + 1}`} hidden><Degraus nivel={i + 1} class="h-14 w-14 text-verde" /><p class="mt-5 text-cinza">Para o seu momento, faz mais sentido o</p><p class="font-titulo font-bold text-4xl tracking-tight mt-1">{p.v} {p.nome}</p><p class="mt-4 leading-relaxed text-[#C3C8CE]">Foco em {p.foco.toLowerCase()}. {p.para.replace('Para quem', 'É para quem')}</p><a href={LINK_CONTATO} target="_blank" rel="noopener" class="neon mt-7">Confirmar no diagnóstico</a></div>))}
       </div>
     </div>
   </section>
+
+  <section class="claro">
+    <Passagem cor="preto" />
+    <div class="mx-auto max-w-6xl px-5 py-16 md:py-24">
+      <Titulo olho="O que acontece depois" linha="Os três primeiros meses," verde="sem mistério." />
+      <div class="mt-12 grid md:grid-cols-3 gap-x-8 gap-y-10">{mes.map((m, i) => (<div data-reveal style={`--i:${i}`} class="border-t-[3px] border-[#12A866] pt-5"><span class="font-semibold text-verde-escuro">{m.q}</span><h3 class="mt-1 font-titulo font-bold text-2xl tracking-tight">{m.t}</h3><ul class="mt-4 space-y-3">{m.v.map((v) => (<li class="flex gap-3"><span class="mt-[.55em] w-1.5 h-1.5 bg-[#12A866] shrink-0"></span>{v}</li>))}</ul></div>))}</div>
+      <p class="mt-10 max-w-[70ch] leading-relaxed" data-reveal>É o caminho mais comum, não uma promessa de resultado com data. O ritmo muda com o ramo, a cidade e a verba, e a gente avisa quando algo não estiver rendendo.</p>
+    </div>
+    <Passagem cor="preto" lado="base" />
+  </section>
+
+  <section id="comparar">
+    <div class="mx-auto max-w-6xl px-5 pb-16 md:pb-24" data-reveal>
+      <h2 class="font-titulo font-bold text-2xl md:text-3xl tracking-tight">Comparando lado a lado</h2>
+      <div class="mt-8 overflow-x-auto -mx-5 px-5">
+        <table class="w-full min-w-[560px] text-left">
+          <thead><tr class="border-b border-white/[.12]"><th class="py-4 pr-4 font-medium text-cinza">Inclui</th>{planos.map((p) => (<th class="py-4 px-3 font-titulo font-bold"><span class="text-verde font-code text-sm font-medium">{p.v}</span> {p.nome}</th>))}</tr></thead>
+          <tbody>
+            {linhas.map(([nome, ...vals]) => (
+              <tr class="border-b border-white/[.06]">
+                <td class="py-4 pr-4">{nome}</td>
+                {vals.map((v) => (<td class="py-4 px-3 text-cinza">{v === true ? <span class="text-verde" role="img" aria-label="Incluso">✓</span> : v === false ? <span class="text-cinza" role="img" aria-label="Não incluso">–</span> : v}</td>))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-6 text-sm text-cinza">A criação do site é cobrada à parte e pode ser parcelada no plano com fidelidade de 12 meses. A verba de anúncios é paga direto às plataformas.</p>
+
+      <h2 class="mt-20 font-titulo font-bold text-2xl md:text-3xl tracking-tight">Dá para somar ao plano</h2>
+      <ul class="mt-6 divide-y divide-white/[.08] border-y border-white/[.08]">{extras.map(([h, t, d]) => (<li><a href={h} class="group flex flex-wrap items-baseline justify-between gap-x-8 gap-y-1 py-5"><b class="font-titulo text-xl group-hover:text-verde transition-colors">{t}</b><span class="text-cinza">{d}</span></a></li>))}</ul>
+    </div>
+  </section>
+
   <section class="border-t border-white/[.06]">
     <div class="mx-auto max-w-3xl px-5 py-16 md:py-24" data-reveal>
       <h2 class="font-titulo font-bold text-2xl md:text-3xl tracking-tight mb-8">Perguntas sobre os planos</h2>
@@ -71,4 +120,17 @@ const faq = [
     </div>
   </section>
   <CtaFinal titulo="Qual versão é a sua?" texto="Conta pra gente como está o seu negócio hoje. Em 15 minutos você sabe qual plano faz sentido e quanto custa." />
+  <script>
+    const qz = document.getElementById('qz')!;
+    qz.addEventListener('change', () => {
+      const v = [...qz.querySelectorAll<HTMLInputElement>(':checked')].map((i) => +i.value); if (v.length < 3) return;
+      // base primeiro: sem presença arrumada, ou sem verba, o v1 vem antes
+      const plano = v[0] === 1 || v[2] === 1 ? 1 : v[1] === 3 && v[2] === 3 ? 3 : 2;
+      [0, 1, 2, 3].forEach((i) => { document.getElementById('qz-' + i)!.hidden = i !== plano; });
+    });
+  </script>
 </Base>
+<style is:global>
+  .qz { display: grid; gap: 2rem; } .qz legend { font: 500 1.15rem/1.4 var(--font-titulo); margin-bottom: .9rem; } .qz fieldset { display: flex; flex-wrap: wrap; gap: .6rem; } .qz .chip { position: relative; } .qz .chip span { padding: .75rem 1.2rem; }
+  .qz .chip input { position: absolute; opacity: 0; } .qz .chip input:checked + span { background: var(--color-verde); color: var(--color-preto); border-color: var(--color-verde); font-weight: 600; } .qz .chip input:focus-visible + span { outline: 2px solid var(--color-verde); outline-offset: 3px; }
+</style>

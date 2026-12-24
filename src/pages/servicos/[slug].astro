@@ -1,21 +1,37 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Topo from '../../components/Topo.astro';
+import Titulo from '../../components/Titulo.astro';
 import Faq from '../../components/Faq.astro';
 import CtaFinal from '../../components/CtaFinal.astro';
-import { servicos, visiveis } from '../../data/servicos';
+import Passagem from '../../components/Passagem.astro';
+import Conta from '../../components/Conta.astro';
+import NotaPerfil from '../../components/NotaPerfil.astro';
+import DemoApp from '../../components/DemoApp.astro';
+import GaleriaDemos from '../../components/GaleriaDemos.astro';
+import { servicos } from '../../data/servicos';
 import { LINK_CONTATO } from '../../config';
 export function getStaticPaths() { return servicos.map((s) => ({ params: { slug: s.slug }, props: { s } })); }
 const { s } = Astro.props;
-const outros = visiveis.filter((o) => o.slug !== s.slug);
+const outros = servicos.filter((o) => o.slug !== s.slug);
+const atalho = { sites: ['#demos', 'Ver as demos'], aplicativos: ['#demo', 'Testar o aplicativo'], ads: ['#casos', 'Ver casos reais'], local: ['#teste', 'Testar meu perfil'], 'identidade-visual': ['/marca/', 'Ver uma marca pronta'] }[s.slug];
+const posts = Object.values(import.meta.glob('../blog/*.md', { eager: true })).filter((p) => p.frontmatter.servico === s.slug);
+const schema = [
+  { '@type': 'Service', name: s.titulo, serviceType: s.nome, description: s.resumo, url: `https://rendelab.com/servicos/${s.slug}/`, provider: { '@id': 'https://rendelab.com/#empresa' }, areaServed: { '@type': 'Country', name: 'Brasil' } },
+  ...(s.faq.length ? [{ '@type': 'FAQPage', mainEntity: s.faq.map((f) => ({ '@type': 'Question', name: f.p, acceptedAnswer: { '@type': 'Answer', text: f.r } })) }] : []),
+];
+const apps = [['Cardápio e pedidos', 'Restaurante, lanchonete, bar, cafeteria'], ['Entrega recorrente', 'Gás, água, marmita, hortifrúti'], ['Agenda e reserva', 'Salão, clínica, quadra, mesa, passeio'], ['Histórico do cliente', 'Oficina, pet shop, assistência técnica'], ['Catálogo com orçamento', 'Gráfica, móveis, material de construção'], ['Área da equipe', 'Tarefas, estoque e fechamento do dia']];
 ---
-<Base title={`${s.nome}: ${s.titulo}`} description={s.resumo}>
+<Base title={s.seo ?? s.titulo} description={`${s.resumo} Atendimento online para todo o Brasil.`} schema={schema} migalhas={[['Serviços', '/servicos/'], [s.nome, `/servicos/${s.slug}/`]]}>
   <Topo pai={{ href: '/servicos/', label: 'Serviços' }} trilha={s.nome} titulo={s.titulo} texto={s.descricao}>
     <div class="mt-8 flex flex-wrap gap-3">
-      <a href={LINK_CONTATO} target="_blank" rel="noopener" class="inline-flex items-center rounded-full bg-verde hover:bg-verde-hover text-preto font-semibold px-6 h-12 transition-colors">Quero isso no meu negócio</a>
-      <span class="inline-flex items-center rounded-md border border-white/10 px-4 h-12 text-sm text-cinza">Prazo: <strong class="ml-1.5 text-branco font-medium">{s.prazo}</strong></span>
+      <a href={LINK_CONTATO} target="_blank" rel="noopener" class="neon">Quero isso no meu negócio</a>
+      {atalho && <a href={atalho[0]} class="vidro-b">{atalho[1]}</a>}
     </div>
+    <p class="mt-6 text-sm text-cinza">Prazo: <strong class="text-branco font-medium">{s.prazo}</strong></p>
   </Topo>
+
+  {s.slug === 'sites' && <GaleriaDemos />}
 
   <section>
     <div class="mx-auto max-w-6xl px-5 py-16 md:py-24 grid md:grid-cols-2 gap-12">
@@ -34,6 +50,70 @@ const outros = visiveis.filter((o) => o.slug !== s.slug);
       </div>
     </div>
   </section>
+
+  {s.slug === 'aplicativos' && (
+    <DemoApp curto>
+      <div class="grid lg:grid-cols-[1.25fr_.75fr] gap-6 items-end mb-10">
+        <Titulo olho="Demo funcionando" linha="Peça de um lado," verde="veja chegar do outro." />
+        <p class="text-lg text-cinza leading-relaxed">Este é o aplicativo de verdade, com um negócio inventado. Mexa à vontade ou aperte "Assistir sozinho".</p>
+      </div>
+    </DemoApp>
+  )}
+
+  {s.casos && (
+    <section class="claro" id="casos">
+      <Passagem cor="preto" />
+      <div class="mx-auto max-w-6xl px-5 py-16 md:py-24">
+        <div class="grid lg:grid-cols-[1.25fr_.75fr] gap-6 items-end">
+          <Titulo olho="Casos reais, com fonte" linha="Quem anunciou" verde="e contou o resultado." />
+          <p class="text-lg leading-relaxed" data-reveal>Histórias publicadas pelo Google e pelo WhatsApp. Não são clientes da Rendelab: estão aqui pela lição que cada uma deixa. O resultado muda de negócio para negócio.</p>
+        </div>
+        <ul class="cs mt-12">
+          {s.casos.map((c, i) => (
+            <li data-reveal style={`--i:${i % 2}`}>
+              <p class="cs-n">{c.n}</p>
+              <div><h3>{c.nome} <small>{c.quando}</small></h3><p>{c.o}</p><p class="cs-l"><b>Para copiar:</b> {c.licao}</p><a href={c.url} target="_blank" rel="noopener">Ler o caso na fonte</a></div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  {s.fundo && (
+    <section class={s.casos ? '' : 'claro'}>
+      {!s.casos && <Passagem cor="preto" />}
+      <div class="mx-auto max-w-6xl px-5 py-16 md:py-24">
+        <Titulo olho={s.fundo.olho} linha={s.fundo.linha} verde={s.fundo.verde} />
+        <dl class="fd mt-12">{s.fundo.itens.map((f, i) => (<div data-reveal style={`--i:${i % 3}`}><dt>{f.t}</dt><dd>{f.d}</dd></div>))}</dl>
+        {s.slug === 'aplicativos' && (<div class="mt-16" data-reveal><h3 class="font-titulo font-bold text-2xl tracking-tight">Tipos de aplicativo que a gente monta</h3><ul class="ta mt-6">{apps.map(([a, b]) => (<li><b>{a}</b><span>{b}</span></li>))}</ul></div>)}
+        {s.slug === 'identidade-visual' && (<div class="mt-16" data-reveal><h3 class="font-titulo font-bold text-2xl tracking-tight">Veja a nossa, do logo à fachada</h3><p class="mt-3 text-lg max-w-[60ch]">A marca da Rendelab passou pelo mesmo processo: símbolo, medidas, cores, letras, estampa e aplicações.</p><div class="mt-7 grid grid-cols-2 lg:grid-cols-4 gap-4">{[['cartao', 'Cartões de visita'], ['fachada', 'Fachada'], ['camisa', 'Camisa'], ['notebook', 'Notebook']].map(([f, t]) => (<img src={`/img/marca/${f}.webp`} alt={`${t} com a marca da Rendelab`} loading="lazy" class="rounded-2xl aspect-square object-cover w-full" />))}</div><a href="/marca/" class="escuro-b mt-8">Abrir o manual da marca</a></div>)}
+      </div>
+    </section>
+  )}
+
+  {s.slug === 'ads' && <Conta tipo="anuncio" />}
+  {s.slug === 'aplicativos' && <Conta tipo="comissao" />}
+  {s.slug === 'local' && <NotaPerfil />}
+
+  {s.numeros && (
+    <section>
+      <div class="mx-auto max-w-6xl px-5 pt-16 md:pt-24">
+        <h2 data-reveal class="font-titulo font-bold text-2xl md:text-3xl tracking-tight">Por que isso importa</h2>
+        <div class="nm mt-8">{s.numeros.map((n) => (<figure data-reveal><div>{n.itens.map((x) => (<p><b>{x.n}</b>{x.t}</p>))}</div><figcaption>Fonte: <a href={n.url} target="_blank" rel="noopener">{n.fonte}</a></figcaption></figure>))}</div>
+      </div>
+    </section>
+  )}
+
+  {s.kpis && (
+    <section>
+      <div class="mx-auto max-w-6xl px-5 py-16 md:py-24">
+        <h2 data-reveal class="font-titulo font-bold text-2xl md:text-3xl tracking-tight">Os números que a gente acompanha</h2>
+        <p data-reveal class="mt-3 text-cinza text-lg max-w-[60ch]">São os indicadores que entram no seu relatório, com o que cada um quer dizer.</p>
+        <div class="kp mt-8" role="table" aria-label="Indicadores"><div role="row" class="kp-h"><span role="columnheader">Indicador</span><span role="columnheader">O que mostra</span><span role="columnheader">Como usar</span></div>{s.kpis.map((k) => (<div role="row" data-reveal><b role="cell">{k.k}</b><span role="cell">{k.q}</span><span role="cell">{k.a}</span></div>))}</div>
+      </div>
+    </section>
+  )}
 
   <section class="bg-superficie/60 border-y border-white/[.06]">
     <div class="mx-auto max-w-6xl px-5 py-16 md:py-24">
@@ -56,6 +136,7 @@ const outros = visiveis.filter((o) => o.slug !== s.slug);
       <div class="mx-auto max-w-3xl px-5 py-16 md:py-24" data-reveal>
         <h2 class="font-titulo font-bold text-2xl md:text-3xl tracking-tight mb-8">Perguntas frequentes</h2>
         <Faq itens={s.faq} />
+        {posts.length > 0 && <p class="mt-10 text-cinza">Para ler com calma: {posts.map((p, i) => (<>{i > 0 && ' e '}<a href={p.url + '/'} class="text-verde underline underline-offset-4">{p.frontmatter.title}</a></>))}</p>}
       </div>
     </section>
   )}

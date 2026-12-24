@@ -2,14 +2,23 @@
 import Base from './Base.astro';
 import Topo from '../components/Topo.astro';
 import CtaFinal from '../components/CtaFinal.astro';
-const { frontmatter: f } = Astro.props;
+import { servicos } from '../data/servicos';
+const { frontmatter: f, url, rawContent } = Astro.props;
 const data = new Date(f.data + 'T12:00:00').toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' });
+const min = Math.max(1, Math.round((rawContent?.() ?? '').split(/\s+/).length / 200));
+const serv = servicos.find((s) => s.slug === f.servico);
+const outros = Object.values(import.meta.glob('../pages/blog/*.md', { eager: true })).filter((p) => p.url !== url).sort((a, b) => +(b.frontmatter.servico === f.servico) - +(a.frontmatter.servico === f.servico)).slice(0, 3);
+const link = `https://rendelab.com${url}/`;
+const schema = [{ '@type': 'BlogPosting', headline: f.title, description: f.description, datePublished: f.data, dateModified: f.data, inLanguage: 'pt-BR', mainEntityOfPage: link, image: 'https://rendelab.com/og.png', author: { '@type': 'Person', name: 'Cleodon Gomes' }, publisher: { '@id': 'https://rendelab.com/#empresa' } }];
 ---
-<Base title={f.title} description={f.description}>
+<Base title={f.title} description={f.description} tipo="article" data={f.data} schema={schema} migalhas={[['Blog', '/blog/'], [f.title, `${url}/`]]}>
   <Topo pai={{ href: '/blog/', label: 'Blog' }} trilha={f.assunto} titulo={f.title} texto={f.description} />
   <article class="mx-auto max-w-6xl px-5 py-14 md:py-20">
-    <p class="text-sm text-cinza mb-6">Por Cleodon Gomes · {data}</p>
+    <p class="text-sm text-cinza mb-6">Por Cleodon Gomes, em {data}. Leitura de {min} min.</p>
     <div class="texto"><slot /></div>
+    {serv && (<a href={`/servicos/${serv.slug}/`} class="group mt-14 block max-w-[68ch] rounded-2xl bg-superficie border border-white/[.07] hover:border-verde/50 p-7 transition-colors"><p class="text-cinza">Se preferir que a gente faça</p><p class="mt-1 font-titulo font-bold text-2xl tracking-tight group-hover:text-verde transition-colors">{serv.titulo}</p><p class="mt-2 text-cinza leading-relaxed">{serv.resumo}</p></a>)}
+    <h2 class="mt-16 font-titulo font-bold text-2xl tracking-tight">Continue lendo</h2>
+    <ul class="mt-4 max-w-[68ch] divide-y divide-white/[.08] border-y border-white/[.08]">{outros.map((p) => (<li><a href={p.url + '/'} class="block py-4 text-lg hover:text-verde transition-colors">{p.frontmatter.title}</a></li>))}</ul>
   </article>
   <CtaFinal />
 </Base>

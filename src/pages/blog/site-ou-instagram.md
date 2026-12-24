@@ -3,6 +3,7 @@ layout: ../../layouts/Post.astro
 title: Preciso de site se já tenho Instagram?
 description: O Instagram apresenta você. O site responde quem já está procurando. Veja quando cada um basta.
 assunto: Sites
+servico: sites
 data: '2026-12-24'
 ---
 Depende de como o seu cliente chega. Se ele vem só por indicação e já conhece você, o Instagram resolve por um tempo. Se ele procura no Google antes de comprar, sem site você nem entra na conversa.

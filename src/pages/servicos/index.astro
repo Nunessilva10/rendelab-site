@@ -3,9 +3,10 @@ import Base from '../../layouts/Base.astro';
 import Topo from '../../components/Topo.astro';
 import CtaFinal from '../../components/CtaFinal.astro';
 import Icone from '../../components/Icone.astro';
-import { visiveis } from '../../data/servicos';
+import { visiveis, servicos } from '../../data/servicos';
+const tambem = servicos.filter((s) => s.oculto);
 ---
-<Base title="Serviços" description="Sites, aplicativos, anúncios, Google Maps, WhatsApp com IA e redes sociais para pequenos negócios.">
+<Base title="Serviços de site, aplicativo, anúncios e automação" migalhas={[['Serviços', '/servicos/']]} description="Sites, aplicativos, anúncios, Google Maps, WhatsApp com IA, redes sociais, e-mails e logo. Veja demos, casos e o que entra em cada serviço.">
   <Topo trilha="Serviços" titulo="Tudo o que seu negócio precisa para ser encontrado e chamado" texto="Serviços que se encaixam. Você pode começar por um e ir somando conforme o negócio cresce." />
   <section>
     <div class="mx-auto max-w-6xl px-5 py-16 md:py-24">
@@ -24,6 +25,15 @@ import { visiveis } from '../../data/servicos';
           </li>
         ))}
       </ul>
+      <h2 class="mt-20 font-titulo font-bold text-2xl md:text-3xl tracking-tight" data-reveal>Também fazemos</h2>
+      <div class="mt-8 grid md:grid-cols-2 gap-5">
+        {tambem.map((s, i) => (
+          <a href={`/servicos/${s.slug}/`} data-reveal style={`--i:${i}`} class="group rounded-2xl bg-superficie border border-white/[.07] hover:border-verde/50 p-7 md:p-9 transition-colors flex gap-6 items-start">
+            <span class={`peca peca-${i + 1}`}><Icone nome={s.icone} class="w-full h-full" fundo="var(--pb)" /></span>
+            <div><h3 class="font-titulo font-bold text-2xl tracking-tight group-hover:text-verde transition-colors">{s.titulo}</h3><p class="mt-2 text-cinza leading-relaxed">{s.resumo}</p></div>
+          </a>
+        ))}
+      </div>
     </div>
   </section>
   <CtaFinal titulo="Não sabe por onde começar?" texto="Normal. No diagnóstico grátis a gente olha o seu caso e diz qual serviço vai trazer resultado mais rápido." />

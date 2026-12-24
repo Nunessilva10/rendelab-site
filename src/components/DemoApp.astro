@@ -1,0 +1,111 @@
+---
+// Demo do aplicativo de pedidos: celular do cliente e painel do dono conversando. Usada em /demonstracao/ e em /servicos/aplicativos/.
+// Os dois aplicativos só carregam quando a pessoa chega perto da seção.
+const APP = '/demo/hamburgueria/';
+const { curto = false } = Astro.props;
+---
+  <section class={`dm ${curto ? '' : 'dm-so'}`} id="demo">
+    <div class="mx-auto max-w-6xl px-5 py-10 md:py-16">
+      <slot />
+      <div class="dm-bar">
+        <button type="button" class="neon" id="dm-auto">Assistir sozinho</button>
+        <button type="button" class="vidro-b" id="dm-zerar">Recomeçar</button>
+      </div>
+      <div class="dm-abas" role="group" aria-label="Escolher a tela">
+        <button type="button" data-lado="c" aria-pressed="true">Celular do cliente<i hidden></i></button>
+        <button type="button" data-lado="d" aria-pressed="false">Painel do dono<i hidden></i></button>
+      </div>
+      <p id="dm-dica" aria-live="polite">Toque num lanche, monte do seu jeito e envie o pedido.</p>
+      <div class="dm-g" data-ver="c">
+        <div class="dm-c"><p class="dm-t">Celular do cliente · mesa 4</p><div class="dm-fone"><iframe id="dm-cli" data-src={`${APP}?vista=cliente&mesa=4`} title="Aplicativo na visão do cliente"></iframe></div></div>
+        <div class="dm-fio" aria-hidden="true"><b></b></div>
+        <div class="dm-d"><p class="dm-t">Painel do dono</p><div class="dm-tab"><iframe id="dm-dono" data-src={`${APP}?vista=dono`} title="Aplicativo na visão do dono"></iframe></div></div>
+      </div>
+      {!curto && <div class="dm-n">
+        <div><h2>Para experimentar</h2><ul><li>Peça um lanche com complemento e escolha pagar no Pix ou no final.</li><li>Chame o garçom pelo celular e atenda pelo painel.</li><li>No painel, marque um item como esgotado ou mude o preço em Cardápio.</li><li>Abra Vendas para ver o caixa, os horários e os mais pedidos.</li></ul></div>
+        <div><h2>Quer sentir na mão?</h2><p>Abra no seu celular, em tela cheia, do jeito que o seu cliente veria depois de ler o QR code da mesa.</p><a href={`${APP}?vista=cliente&mesa=4`} target="_blank" rel="noopener" class="link-neon mt-4">Abrir só o aplicativo <span aria-hidden="true">→</span></a></div>
+      </div>}
+      {curto && <a href="/demonstracao/" class="link-neon mt-8">Ver a demo em página inteira <span aria-hidden="true">→</span></a>}
+      <p class="mt-8 text-sm text-cinza max-w-[70ch]">Negócio, itens, preços e histórico de vendas inventados. Fotos ilustrativas. Tudo fica só no seu navegador e o Pix é de mentira. No aplicativo de verdade entram a sua marca, as suas fotos e só as funções que o seu negócio precisa.</p>
+    </div>
+  </section>
+
+<script>
+  const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!;
+  const cli = $<HTMLIFrameElement>('#dm-cli'), dono = $<HTMLIFrameElement>('#dm-dono'), grade = $('.dm-g'), fio = $('.dm-fio'), auto = $('#dm-auto');
+  new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); [cli, dono].forEach((f) => { if (!f.src) f.src = f.dataset.src!; }); } }, { rootMargin: '500px' }).observe(grade);
+  // no celular, os botões flutuantes saem da frente enquanto a demo está na tela
+  new IntersectionObserver((e) => document.body.classList.toggle('dm-vendo', e[0].isIntersecting), { rootMargin: '-25% 0px -25% 0px' }).observe(grade);
+  const GUARDA = 'demohm1:', ESTADO = GUARDA + 'B';
+  const dica = (t: string) => { $('#dm-dica').textContent = t; };
+  const bolinha = (l: string) => $(`.dm-abas [data-lado=${l}] i`);
+  const ver = (l: string) => { grade.dataset.ver = l; document.querySelectorAll<HTMLElement>('.dm-abas button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lado === l))); bolinha(l).hidden = true; };
+  const sobe = () => { if (innerWidth >= 1000) return; const y = $('.dm-abas').getBoundingClientRect().top; if (y < 50 || y > 150) scrollTo({ top: scrollY + y - 74, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' }); };
+  const manda = (para: string) => { fio.className = 'dm-fio'; void fio.offsetWidth; fio.className = 'dm-fio vai-' + para; const a = $(para === 'd' ? '.dm-tab' : '.dm-fone'); a.classList.remove('pisca'); setTimeout(() => a.classList.add('pisca'), 350); if (grade.dataset.ver !== para) bolinha(para).hidden = false; };
+  // os dois aparelhos conversam pelo navegador; aqui a página só observa para avisar o que mudou
+  addEventListener('storage', (e) => {
+    if (e.key !== ESTADO || !e.newValue || !e.oldValue) return;
+    try {
+      const a = JSON.parse(e.oldValue), n = JSON.parse(e.newValue);
+      const chamou = (n.chamados || []).length > (a.chamados || []).length, atendeu = (n.chamados || []).some((c: any) => c.ok && !(a.chamados || []).find((x: any) => x.id === c.id)?.ok);
+      if (n.pedidos.length > a.pedidos.length) { manda('d'); dica('O pedido caiu no painel. Toque em Aceitar e produzir e olhe o celular.'); }
+      else if (atendeu) { manda('c'); dica('O cliente foi avisado que o garçom está indo.'); }
+      else if (chamou) { manda('d'); dica('O chamado apareceu no topo do painel.'); }
+      else if (n.pedidos.some((p: any) => { const x = a.pedidos.find((y: any) => y.id === p.id); return x && x.st !== p.st && p.st < 4; })) { manda('c'); dica('O andamento mudou no celular do cliente na mesma hora.'); }
+      else if (n.pedidos.some((p: any) => p.nota && !a.pedidos.find((y: any) => y.id === p.id)?.nota)) { manda('d'); dica('A nota chegou. Veja em Clientes, no painel.'); }
+      else if (JSON.stringify(n.menu) !== JSON.stringify(a.menu)) { manda('c'); dica('O cardápio do cliente já está atualizado.'); }
+    } catch {}
+  });
+  document.querySelectorAll<HTMLElement>('.dm-abas button').forEach((b) => b.addEventListener('click', () => { ver(b.dataset.lado!); sobe(); }));
+  const abriu = (f: HTMLIFrameElement) => new Promise((ok) => { f.addEventListener('load', ok, { once: true }); f.contentWindow!.location.reload(); });
+  const zerar = async () => { if (!dono.src) { dono.src = dono.dataset.src!; await new Promise((ok) => dono.addEventListener('load', ok, { once: true })); } try { Object.keys(localStorage).filter((k) => k.startsWith(GUARDA)).forEach((k) => localStorage.removeItem(k)); } catch {} cli.src = cli.dataset.src!; await new Promise((ok) => cli.addEventListener('load', ok, { once: true })); await abriu(dono); ver('c'); bolinha('d').hidden = true; };
+  let rodada = 0, tocando = false;
+  const espera = (ms: number) => new Promise((ok) => setTimeout(ok, ms));
+  const para = (t: string) => { tocando = false; rodada++; auto.textContent = 'Assistir sozinho'; dica(t); };
+  $('#dm-zerar').addEventListener('click', async () => { if (tocando) para(''); await zerar(); dica('Toque num lanche, monte do seu jeito e envie o pedido.'); });
+  type Passo = [string, string, string, number, string?];
+  const passos: Passo[] = [
+    ['c', '[data-ver="2"]', 'O cliente escolhe o lanche.', 1500], ['c', '[data-ex="bacon"]', 'Junta um complemento.', 1200], ['c', '[data-add]', 'Coloca na sacola.', 1300],
+    ['c', 'nav [data-ir="sacola"]', 'Confere a sacola.', 1200], ['c', '#fnome', 'Escreve o nome.', 700, 'Maria'], ['c', '#enviar', 'Envia o pedido.', 900], ['c', '[data-depois]', 'O contato é opcional.', 1500], ['c', '[data-final]', 'Escolhe pagar no final.', 1000], ['c', '#folha [data-fecha]', 'Agora acompanha o andamento.', 1500],
+    ['d', '.ped:has([data-av]):last-child [data-av]', 'O dono aceita e o cliente vê na hora.', 2600], ['d', '.ped:has([data-av]):last-child [data-av]', 'Entregue na mesa.', 2400],
+    ['c', '[data-est$="|5"]', 'O cliente dá a nota.', 900], ['c', '[data-avaliar]', 'E a nota chega no painel.', 2000],
+    ['d', '[data-aba="vendas"]', 'O dono vê as vendas do dia.', 2200], ['d', '[data-per="mes"]', 'E o mês inteiro no calendário.', 2400],
+  ];
+  auto.addEventListener('click', async () => {
+    if (tocando) { para('Agora é com você.'); return; }
+    tocando = true; const r = ++rodada; auto.textContent = 'Parar'; sobe(); dica('Preparando...'); await zerar(); await espera(900);
+    for (const [lado, sel, t, ms, txt] of passos) {
+      if (r !== rodada) return; ver(lado); await espera(350);
+      const f = lado === 'c' ? cli : dono, w = f.contentWindow!, el = f.contentDocument!.querySelector<HTMLElement>(sel);
+      if (el) {
+        const folha = el.closest<HTMLElement>('#folha');
+        if (folha) folha.scrollTo({ top: folha.scrollTop + el.getBoundingClientRect().top - folha.getBoundingClientRect().top - folha.clientHeight * .6, behavior: 'smooth' });
+        else if (!el.closest('nav')) { const q = el.getBoundingClientRect(); if (q.top < 90 || q.bottom > w.innerHeight - 120) w.scrollTo({ top: w.scrollY + q.top - w.innerHeight * .45, behavior: 'smooth' }); }
+        await espera(500); el.style.outline = '4px solid #2BE38A'; el.style.outlineOffset = '3px'; await espera(550); if (r !== rodada) return;
+        el.style.outline = ''; if (txt) { (el as HTMLInputElement).value = txt; el.dispatchEvent(new Event('input', { bubbles: true })); } else el.click();
+      }
+      dica(t); await espera(ms);
+    }
+    if (r === rodada) { tocando = false; auto.textContent = 'Assistir de novo'; dica('Agora é a sua vez. Comece pelo celular ou pelo painel.'); }
+  });
+</script>
+<style is:global>
+  .dm { background: radial-gradient(50% 40% at 70% 10%, rgba(43,227,138,.1), transparent), var(--color-preto); }
+  .dm-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1rem; } #dm-dica { color: var(--color-verde); font-weight: 500; min-height: 1.5em; margin-top: 1.4rem; }
+  .dm-g { display: grid; grid-template-columns: 384px 62px 1fr; align-items: center; margin-top: 1.2rem; } .dm-c, .dm-d { min-width: 0; align-self: start; } .dm-t { font: 500 .85rem var(--font-code); color: var(--color-cinza); margin-bottom: .8rem; }
+  .dm-fio { height: 3px; border-radius: 9px; background: rgba(244,244,239,.12); position: relative; margin: 0 8px; } .dm-fio b { position: absolute; top: -5px; left: 0; width: 13px; height: 13px; border-radius: 30%; background: var(--color-verde); box-shadow: 0 0 18px 3px rgba(43,227,138,.8); opacity: 0; }
+  .dm-fio.vai-d b { animation: dm-vai .6s ease; } .dm-fio.vai-c b { animation: dm-vai .6s ease reverse; } @keyframes dm-vai { 0% { left: 0; opacity: 1; } 99% { left: calc(100% - 13px); opacity: 1; } 100% { opacity: 0; } }
+  .pisca { animation: dm-p 1s ease; } @keyframes dm-p { 25% { box-shadow: 0 0 0 3px var(--color-verde), 0 0 50px rgba(43,227,138,.5); } }
+  .dm-fone, .dm-tab { background: #131113; overflow: hidden; border: 11px solid #20262E; box-shadow: 0 0 0 1px #39424D, 0 40px 80px -30px #000; height: 770px; } .dm-fone { border-radius: 52px; } .dm-tab { border-radius: 34px; }
+  .dm iframe { display: block; width: 100%; height: 100%; border: 0; background: #131113; }
+  .dm-n { display: grid; grid-template-columns: 1.2fr .8fr; gap: 3rem; margin-top: 3.5rem; } .dm-n h2 { font: 700 1.4rem var(--font-titulo); margin-bottom: .8rem; } .dm-n ul { display: grid; gap: .6rem; } .dm-n li, .dm-n p { color: #C9CED4; line-height: 1.55; } .dm-n li { padding-left: 1.4rem; position: relative; } .dm-n li::before { content: ""; position: absolute; left: 0; top: .5em; width: 8px; height: 8px; background: var(--color-verde); }
+  .dm-abas { display: none; }
+  @media (max-width: 999px) {
+    #dm-dica { min-height: 3em; margin-top: .8rem; line-height: 1.4; display: flex; align-items: center; } .dm-n { grid-template-columns: 1fr; gap: 2.2rem; margin-top: 2.5rem; }
+    .dm-abas { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: var(--color-superficie); border-radius: 16px; padding: 5px; margin-top: 1.2rem; } .dm-abas button { position: relative; min-height: 48px; border-radius: 12px; font-weight: 600; font-size: .92rem; } .dm-abas [aria-pressed=true] { background: var(--color-verde); color: var(--color-preto); } .dm-abas i { position: absolute; right: 8px; top: 8px; width: 11px; height: 11px; border-radius: 50%; background: #F6C445; animation: dm-b 1s infinite alternate; } .dm-abas i[hidden] { display: none; } @keyframes dm-b { to { transform: scale(1.4); } }
+    .dm-g { display: block; margin-top: .4rem; } .dm-fio, .dm-t { display: none; } .dm-g[data-ver=c] .dm-d, .dm-g[data-ver=d] .dm-c { display: none; } .dm-fone, .dm-tab { height: min(660px, calc(100svh - 190px)); min-height: 520px; max-width: 460px; margin: auto; border-width: 6px; border-radius: 34px; }
+    body:has(.dm-so) .wa-float, body:has(.dm-so) #voltar-topo, .dm-vendo .wa-float, .dm-vendo #voltar-topo { display: none; }
+  }
+  @media (max-width: 480px) { .dm-g { margin-inline: -12px; } }
+  @media (prefers-reduced-motion: reduce) { .pisca, .dm-fio b, .dm-abas i { animation: none !important; } }
+</style>

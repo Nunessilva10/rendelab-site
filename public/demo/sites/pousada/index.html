@@ -1,0 +1,54 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Pousada Maré Mansa | Quartos de frente para o mar</title>
+<link rel="preload" href="../fontes/young.woff2" as="font" type="font/woff2" crossorigin><style>
+@font-face{font-family:"Young Serif";src:url(../fontes/young.woff2) format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Figtree";src:url(../fontes/figtree.woff2) format("woff2");font-weight:400 600;font-display:swap}
+html{overflow-x:clip}*{box-sizing:border-box;margin:0}body{--tinta:#173B45;font:400 18px/1.6 Figtree,sans-serif;color:var(--tinta);background:#0C1636;overflow-x:clip}
+h1,h2,h3{font-family:"Young Serif",serif;font-weight:400;line-height:1.06;text-wrap:balance}
+#cena{position:fixed;inset:0;overflow:hidden;z-index:-1}#cena>*{position:absolute}
+#ceu{inset:0}#astro{width:min(22vw,150px);aspect-ratio:1;border-radius:50%;left:0;top:0;will-change:transform}
+#lua{width:min(15vw,96px);aspect-ratio:1;border-radius:50%;background:#FFF3DC;box-shadow:0 0 70px rgba(255,243,220,.5);right:14vw;top:16vh}
+#estrelas{inset:0;opacity:0}#mar{left:0;right:0;bottom:0;height:38vh}#mar svg{position:absolute;left:0;width:200%;height:100%;animation:onda 16s linear infinite}#mar svg:nth-child(2){animation-duration:11s;animation-direction:reverse;top:16%}#mar svg:nth-child(3){animation-duration:7s;top:36%}
+@keyframes onda{to{transform:translateX(-50%)}}
+#jangada{bottom:30vh;left:0;width:min(28vw,170px);will-change:transform}#jangada g{animation:boia 4s ease-in-out infinite;transform-origin:50% 100%}@keyframes boia{50%{transform:rotate(3deg) translateY(4px)}}
+#coq{right:-4vw;bottom:-2vh;height:74vh;transform-origin:70% 100%;animation:vento 7s ease-in-out infinite}@keyframes vento{50%{transform:rotate(-1.6deg)}}
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px clamp(18px,5vw,64px)}nav b{font:400 1.35rem "Young Serif",serif}
+.bt{display:inline-block;border:0;cursor:pointer;font:600 1rem Figtree,sans-serif;background:#FF6B4A;color:#2A0D05;padding:15px 26px;border-radius:8px;text-decoration:none}.bt:hover{background:#FF8265}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+section{min-height:100svh;padding:12vh clamp(18px,5vw,64px);display:flex;flex-direction:column;justify-content:flex-start}
+.ab{min-height:calc(100svh - 130px);padding-top:9vh}.ab h1{font-size:clamp(3rem,9.4vw,8rem);max-width:9ch;letter-spacing:-.02em}.ab p{max-width:36ch;margin:22px 0 28px;font-size:1.2rem}
+.h{font:400 clamp(4.5rem,15vw,12rem)/1.22 "Young Serif",serif;letter-spacing:-.04em}.h small{font-size:.35em}.hora h2{font-size:clamp(1.8rem,4vw,3rem);margin:10px 0 12px}.hora p{max-width:40ch;font-size:1.12rem}.hora:nth-of-type(odd){align-items:flex-start}
+#reserva{color:#FFF3DC;justify-content:center}#reserva h2{font-size:clamp(2.2rem,6vw,4.4rem);max-width:14ch}
+.cx{margin-top:34px;display:grid;gap:22px;max-width:760px;background:#FFF3DC;color:#13243F;padding:clamp(20px,4vw,38px);border-radius:14px}
+.qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}.qs label{cursor:pointer}.qs input{position:absolute;opacity:0}.qs span{display:block;border:2px solid #C9BFA6;border-radius:10px;padding:14px 16px;line-height:1.35}.qs b{display:block}.qs input:checked+span{border-color:#13243F;background:#13243F;color:#FFF3DC}.qs input:focus-visible+span{outline:3px solid #FF6B4A}
+.ln{display:flex;flex-wrap:wrap;gap:16px 34px;align-items:center;justify-content:space-between}.st{display:flex;align-items:center;gap:14px}.st button{width:46px;height:46px;border-radius:50%;border:2px solid #13243F;background:none;font-size:1.4rem;cursor:pointer;color:inherit}.st output{font:400 1.8rem "Young Serif",serif;min-width:1.2em;text-align:center}
+#tot{font:400 2.6rem/1 "Young Serif",serif}
+@media(max-width:640px){#lua{top:1.5vh;right:5vw;width:42px}#coq{height:46vh;right:-24vw}.ab{padding-top:5vh}}
+@media(prefers-reduced-motion:reduce){#cena *{animation:none!important}}
+</style></head><body>
+<div id="cena" aria-hidden="true"><div id="ceu"></div><canvas id="estrelas"></canvas><div id="lua"></div><div id="astro"></div>
+<svg id="jangada" viewBox="0 0 170 150"><g><path d="M78 8C120 40 138 80 142 118H78Z" fill="#FFF8E8"/><path d="M76 4V132" stroke="#5A3420" stroke-width="5"/><path d="M12 128H160L146 142H26Z" fill="#8A4B2A"/></g></svg>
+<div id="mar"></div>
+<svg id="coq" viewBox="0 0 400 640"><path d="M250 640C262 470 238 330 196 214L214 208C262 330 292 470 290 640Z" fill="#23303A"/><g fill="#1D4A45"><path d="M204 212C150 130 70 130 14 186C80 168 140 178 204 212Z"/><path d="M204 212C120 190 60 240 44 320C90 250 140 224 204 212Z"/><path d="M204 212C190 110 120 50 46 50C120 80 170 130 204 212Z"/><path d="M204 212C220 110 290 60 372 78C290 96 240 140 204 212Z"/><path d="M204 212C280 170 360 200 392 270C330 220 270 208 204 212Z"/><path d="M204 212C270 220 310 280 310 350C280 280 250 240 204 212Z"/></g><circle cx="196" cy="222" r="12" fill="#6B3E22"/><circle cx="216" cy="226" r="11" fill="#7A4A2A"/></svg></div>
+<nav><b>Maré Mansa</b><a class="bt" href="#reserva">Ver datas</a></nav>
+<main id="dia">
+<section class="ab"><h1>Acorde com o mar na janela.</h1><p>Oito quartos pé na areia. Role a página e passe um dia inteiro aqui, do café à fogueira.</p><div><a class="bt" href="#reserva">Escolher meu quarto</a></div></section>
+<section class="hora"><div class="h">7<small>h</small></div><h2>Café servido no quintal</h2><p>Tapioca feita na hora, bolo de rolo, fruta da feira e café passado no pano. Vai até as dez, sem pressa.</p></section>
+<section class="hora"><div class="h">12<small>h</small></div><h2>Piscina natural na maré baixa</h2><p>A gente avisa o melhor horário no seu WhatsApp e empresta máscara e snorkel.</p></section>
+<section class="hora"><div class="h">17<small>h</small></div><h2>Pôr do sol na rede</h2><p>Todas as varandas olham para o poente. A água de coco é por nossa conta.</p></section>
+<section id="reserva"><h2>À noite, fogueira e céu aberto.</h2>
+<form class="cx" onsubmit="return false"><div class="qs" role="radiogroup" aria-label="Quarto"><label><input type="radio" name="q" value="290"><span><b>Jardim</b>R$ 290 por noite</span></label><label><input type="radio" name="q" value="380" checked><span><b>Varanda</b>R$ 380 por noite</span></label><label><input type="radio" name="q" value="520"><span><b>Pé na areia</b>R$ 520 por noite</span></label></div>
+<div class="ln"><div class="st"><button type="button" data-n="-1" aria-label="Menos uma noite">−</button><output id="n">2</output><button type="button" data-n="1" aria-label="Mais uma noite">+</button><span>noites</span></div><div><div id="tot" aria-live="polite">R$ 760</div><small>com café da manhã</small></div></div>
+<button class="bt" data-wa="No site de verdade, o pedido chega no WhatsApp da pousada com quarto, noites e valor.">Pedir reserva pelo WhatsApp</button></form></section>
+</main><script src="../demo.js"></script><script>
+var $=function(s){return document.querySelector(s)},calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
+var W='';for(var x=0;x<8;x++)W+='q50 -34 100 0t100 0';$('#mar').innerHTML=[.55,.75,1].map(function(o){return '<svg viewBox="0 0 1600 300" preserveAspectRatio="none"><path style="fill:var(--mar)" opacity="'+o+'" d="M0 40'+W+'V300H0Z"/></svg>'}).join('');
+var K=[[0,'F2A98B','FFE3C2','5BA7A9','173B45'],[.25,'8FD0E8','FFF1D6','2C9FAE','0E3440'],[.5,'2E9FD3','C5EDF3','128C9E','08303C'],[.62,'8C74B8','FFCFAE','3C7F98','1B1D3F'],[.72,'4A2A6B','EF7A45','27466B','FFF3DC'],[.9,'0E1A40','31437A','0B2440','FFF3DC'],[1,'0A1230','22325F','081B33','FFF3DC']];
+function rgb(h){return [0,2,4].map(function(i){return parseInt(h.substr(i,2),16)})}function mix(a,b,k){a=rgb(a);b=rgb(b);return 'rgb('+a.map(function(v,i){return Math.round(v+(b[i]-v)*k)})+')'}
+var cv=$('#estrelas');function ceu(){cv.width=innerWidth;cv.height=innerHeight;var g=cv.getContext('2d');g.fillStyle='#FFF3DC';for(var i=0;i<140;i++){g.globalAlpha=Math.random()*.8+.2;var r=Math.random()*1.6+.4;g.beginPath();g.arc(Math.random()*cv.width,Math.random()*cv.height*.62,r,0,7);g.fill()}}
+function pinta(){var h=document.documentElement,p=Math.min(1,Math.max(0,h.scrollTop/Math.max(1,h.scrollHeight-innerHeight))),i=0;while(i<K.length-2&&p>K[i+1][0])i++;var a=K[i],b=K[i+1],k=(p-a[0])/(b[0]-a[0]);
+$('#ceu').style.background='linear-gradient('+mix(a[1],b[1],k)+','+mix(a[2],b[2],k)+' 66%)';h.style.setProperty('--mar',mix(a[3],b[3],k));document.body.style.setProperty('--tinta',k>.5?'#'+b[4]:'#'+a[4]);
+var d=Math.min(1,p/.86),w=innerWidth,v=innerHeight,s=$('#astro');s.style.transform='translate('+(w*(.52+d*.3))+'px,'+(v*(.66-Math.sin(d*Math.PI)*.56+(d>.9?(d-.9)*2:0)))+'px)';s.style.background=d<.6?'#FFF2B0':'#FFE08A';s.style.boxShadow='0 0 90px 20px rgba(255,226,140,.55)';
+$('#jangada').style.transform='translateX('+(w*(-.12+p*.95))+'px)';var n=Math.max(0,(p-.8)/.2);cv.style.opacity=n;$('#lua').style.opacity=n;$('#lua').style.transform='translateY('+(1-n)*40+'vh)'}
+var viva=false;addEventListener('scroll',function(){if(!viva){viva=true;requestAnimationFrame(function(){viva=false;pinta()})}},{passive:true});var lg=0;function mede(){if(innerWidth!==lg){lg=innerWidth;ceu();pinta()}}addEventListener('resize',mede);mede();
+var n=2;function conta(){$('#n').textContent=n;$('#tot').textContent='R$ '+(n*+document.querySelector('[name=q]:checked').value).toLocaleString('pt-BR')}document.querySelectorAll('[data-n]').forEach(function(b){b.onclick=function(){n=Math.min(14,Math.max(1,n+ +b.dataset.n));conta()}});document.querySelectorAll('[name=q]').forEach(function(r){r.onchange=conta});
+</script></body></html>
