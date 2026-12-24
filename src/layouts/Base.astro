@@ -157,7 +157,7 @@ const fone = WHATSAPP ? `(${WHATSAPP.slice(2,4)}) ${WHATSAPP.slice(4,9)}-${WHATS
       });
       var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
         es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); } });
-      }, { rootMargin: '0px 0px -12% 0px' }) : null;
+      }, { rootMargin: innerWidth < 768 ? '0px 0px -3% 0px' : '0px 0px -12% 0px' }) : null;
       document.querySelectorAll('[data-reveal]').forEach(function (el) { io ? io.observe(el) : el.classList.add('visto'); });
       document.querySelectorAll('[data-conta]').forEach(function (el) {
         var fim = +el.dataset.conta, ini = null;
