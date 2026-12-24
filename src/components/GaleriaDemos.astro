@@ -6,14 +6,14 @@ import { demos } from '../data/servicos';
 <section class="claro" id="demos">
   <div class="mx-auto max-w-6xl px-5 py-16 md:py-24">
     <div class="grid lg:grid-cols-[1.25fr_.75fr] gap-6 items-end">
-      <Titulo olho="Demos para abrir e mexer" linha="Seis negócios," verde="seis sites diferentes." />
-      <p class="text-lg leading-relaxed" data-reveal>Toque em qualquer um para entrar. Os negócios são inventados, mas os sites funcionam: dá para agendar, montar, calcular e pôr na sacola.</p>
+      <Titulo olho="Demos para abrir e mexer" linha="Entre, mexa" verde="e sinta como fica." />
+      <p class="text-lg leading-relaxed" data-reveal>Os negócios são inventados, mas os sites funcionam de verdade: dá para montar o lanche, simular a obra e escolher as datas da viagem.</p>
     </div>
     <ul class="gd mt-12">
       {demos.map((d, i) => (
         <li data-reveal style={`--i:${i % 2}`}>
           <a href={`/demo/sites/${d.slug}/`} class="gd-a">
-            <span class="gd-v"><img src={`/img/demos/${d.slug}.webp`} alt={`Tela do site de demonstração ${d.nome}`} width="800" height="500" loading="lazy" /><video data-src={`/img/demos/${d.slug}.mp4`} muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video></span>
+            <span class="gd-v"><img src={`/img/demos/${d.slug}.webp`} alt={`Tela do site de demonstração ${d.nome}`} width="1200" height="675" loading="lazy" /><video data-src={`/img/demos/${d.slug}.mp4`} muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video></span>
             <span class="gd-t"><span><b>{d.nome}</b><i>{d.tipo}</i></span><em>Abrir site</em></span>
             <span class="gd-d">{d.texto}</span>
             <span class="gd-c">{d.tem.map((t) => <span>{t}</span>)}</span>
@@ -35,7 +35,7 @@ import { demos } from '../data/servicos';
 </script>
 <style is:global>
   .gd { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3.2rem 2rem; } @media (max-width: 719px) { .gd { grid-template-columns: 1fr; gap: 2.6rem; } }
-  .gd-a { display: block; } .gd-v { display: block; position: relative; overflow: hidden; border-radius: 18px; background: #DFE1D9; aspect-ratio: 8 / 5; box-shadow: 0 0 0 1px #DFE1D9; transition: box-shadow .3s; }
+  .gd li:first-child { grid-column: 1 / -1; } @media (min-width: 720px) { .gd li:first-child .gd-v { aspect-ratio: 16 / 8; } } .gd-a { display: block; } .gd-v { display: block; position: relative; overflow: hidden; border-radius: 18px; background: #DFE1D9; aspect-ratio: 16 / 9; box-shadow: 0 0 0 1px #DFE1D9; transition: box-shadow .3s; }
   .gd-v img, .gd-v video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } .gd-v video { opacity: 0; transition: opacity .4s; } .gd-v video.on { opacity: 1; }
   .gd-a:hover .gd-v { box-shadow: 0 0 0 3px #12A866, 0 30px 50px -28px rgba(18,168,102,.8); }
   .gd-t { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: 1.1rem; } .gd-t b { display: block; font: 700 1.5rem/1.2 var(--font-titulo); letter-spacing: -.02em; } .gd-t i { font-style: normal; color: #0F7A4A; font-weight: 500; }

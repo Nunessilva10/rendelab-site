@@ -303,12 +303,9 @@ export const visiveis = servicos.filter((s) => !s.oculto);
 
 // demos de sites (public/demo/sites). Prévia em movimento em /img/demos: foto .webp e vídeo .mp4
 export const demos = [
-  { slug: 'pousada', nome: 'Maré Mansa', tipo: 'Pousada e turismo', texto: 'O dia passa enquanto você rola: amanhece, o sol sobe e a noite chega. No fim, a reserva com o total calculado.', tem: ['Reserva', 'História na rolagem'] },
-  { slug: 'clinica', nome: 'Clínica Sorella', tipo: 'Clínica e consultório', texto: 'Antes e depois que a pessoa arrasta com o dedo, e agendamento em três toques.', tem: ['Agendamento', 'Antes e depois'] },
-  { slug: 'barbearia', nome: 'Navalha 81', tipo: 'Beleza e serviço local', texto: 'O cliente monta corte, barba e cor no desenho e já vê quanto custa.', tem: ['Simulador', 'Tabela de preços'] },
-  { slug: 'academia', nome: 'Motriz', tipo: 'Página de campanha', texto: 'Landing page para anúncio: uma ideia forte, plano calculado e um formulário só.', tem: ['Landing page', 'Captação de contatos'] },
-  { slug: 'cafe', nome: 'Café do Alto', tipo: 'Loja virtual', texto: 'A página inteira muda de cor com o produto. Tem sacola e aviso de frete grátis.', tem: ['Sacola', 'Vitrine animada'] },
-  { slug: 'arquitetura', nome: 'Vão Arquitetura', tipo: 'Portfólio e projetos', texto: 'Uma casa sai do papel traço por traço, até ficar pronta, conforme você rola.', tem: ['Portfólio', 'Desenho animado'] },
+  { slug: 'burger', nome: 'Brasa 12', tipo: 'Hamburgueria com pedido', texto: 'O lanche se abre em camadas conforme você rola. Depois o cliente monta o dele, vê o preço mudar e fecha o pedido.', tem: ['Monte seu lanche', 'Cardápio', 'Sacola'] },
+  { slug: 'arquitetura', nome: 'Vão Arquitetura', tipo: 'Arquitetura e construção', texto: 'A obra vira casa pronta na sua frente e depois anoitece. No fim, um simulador de quanto custa.', tem: ['Antes e depois', 'Simulador de preço'] },
+  { slug: 'pousada', nome: 'Maré Mansa', tipo: 'Pousada e turismo', texto: 'Um dia inteiro na varanda, da manhã à fogueira. O hóspede escolhe quarto e datas e já vê o total.', tem: ['Calendário', 'Reserva com total'] },
 ];
 
 export const passos = [
