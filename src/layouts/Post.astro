@@ -1,0 +1,15 @@
+---
+import Base from './Base.astro';
+import Topo from '../components/Topo.astro';
+import CtaFinal from '../components/CtaFinal.astro';
+const { frontmatter: f } = Astro.props;
+const data = new Date(f.data + 'T12:00:00').toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<Base title={f.title} description={f.description}>
+  <Topo pai={{ href: '/blog/', label: 'Blog' }} trilha={f.assunto} titulo={f.title} texto={f.description} />
+  <article class="mx-auto max-w-6xl px-5 py-14 md:py-20">
+    <p class="text-sm text-cinza mb-6">Por Cleodon Gomes · {data}</p>
+    <div class="texto"><slot /></div>
+  </article>
+  <CtaFinal />
+</Base>

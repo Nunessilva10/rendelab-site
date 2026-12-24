@@ -3,16 +3,16 @@ import Base from '../../layouts/Base.astro';
 import Topo from '../../components/Topo.astro';
 import Faq from '../../components/Faq.astro';
 import CtaFinal from '../../components/CtaFinal.astro';
-import { servicos } from '../../data/servicos';
+import { servicos, visiveis } from '../../data/servicos';
 import { LINK_CONTATO } from '../../config';
 export function getStaticPaths() { return servicos.map((s) => ({ params: { slug: s.slug }, props: { s } })); }
 const { s } = Astro.props;
-const outros = servicos.filter((o) => o.slug !== s.slug);
+const outros = visiveis.filter((o) => o.slug !== s.slug);
 ---
-<Base title={`Rendelab ${s.nome}: ${s.titulo}`} description={s.resumo}>
+<Base title={`${s.nome}: ${s.titulo}`} description={s.resumo}>
   <Topo pai={{ href: '/servicos/', label: 'Serviços' }} trilha={s.nome} titulo={s.titulo} texto={s.descricao}>
     <div class="mt-8 flex flex-wrap gap-3">
-      <a href={LINK_CONTATO} target="_blank" rel="noopener" class="inline-flex items-center rounded-md bg-verde hover:bg-verde-hover text-preto font-semibold px-6 h-12 transition-colors">Quero {s.nome} no meu negócio</a>
+      <a href={LINK_CONTATO} target="_blank" rel="noopener" class="inline-flex items-center rounded-full bg-verde hover:bg-verde-hover text-preto font-semibold px-6 h-12 transition-colors">Quero isso no meu negócio</a>
       <span class="inline-flex items-center rounded-md border border-white/10 px-4 h-12 text-sm text-cinza">Prazo: <strong class="ml-1.5 text-branco font-medium">{s.prazo}</strong></span>
     </div>
   </Topo>
@@ -64,7 +64,7 @@ const outros = servicos.filter((o) => o.slug !== s.slug);
     <div class="mx-auto max-w-6xl px-5 py-16">
       <p class="font-titulo font-medium text-lg mb-6">Combina bem com</p>
       <div class="flex flex-wrap gap-3">
-        {outros.map((o) => (<a href={`/servicos/${o.slug}/`} class="rounded-full border border-white/15 hover:border-verde hover:text-verde px-5 h-11 inline-flex items-center transition-colors">Rendelab {o.nome}</a>))}
+        {outros.map((o) => (<a href={`/servicos/${o.slug}/`} class="rounded-full border border-white/15 hover:border-verde hover:text-verde px-5 h-11 inline-flex items-center transition-colors">{o.nome}</a>))}
       </div>
     </div>
   </section>

@@ -1,32 +1,60 @@
 ---
 import Base from '../layouts/Base.astro';
 import CtaFinal from '../components/CtaFinal.astro';
-import { LINK_CONTATO } from '../config';
-import Mockups from '../components/Mockups.astro';
-import Historia from '../components/Historia.astro';
-import { servicos, passos, planos, nichos } from '../data/servicos';
+import Titulo from '../components/Titulo.astro';
+import Icone from '../components/Icone.astro';
+import Diagnostico from '../components/Diagnostico.astro';
+import Pixels from '../components/Pixels.astro';
+import Faq from '../components/Faq.astro';
+import { LINK_CONTATO, FOTO_CLEODON } from '../config';
+import { servicos, nichos } from '../data/servicos';
 
-const principais = servicos.filter((s) => s.slug !== 'social');
+const S = (slug) => servicos.find((s) => s.slug === slug);
+const grade = [
+  { s: S('sites'), g: 'g-a', extra: 'site' }, { s: S('aplicativos'), g: 'g-b', extra: 'app' },
+  { s: S('ads'), g: 'g-c' }, { s: S('whatsapp'), g: 'g-c' }, { s: S('social'), g: 'g-c' },
+  { s: S('local'), g: 'g-c' },
+];
+const apps = [
+  { aba: 'Cardápio com pedido', t: 'O cliente pede pela mesa ou de casa.', d: 'Ele aponta a câmera para o QR code, escolhe e envia. O pedido cai pronto no painel, sem ninguém anotar errado.', itens: ['Entrega, retirada ou mesa', 'Preço e produto que você mesmo muda', 'Cartão fidelidade se quiser'],
+    painel: 'Pedidos de hoje', linhas: [['Mesa 04', '2 tapiocas, 1 suco', 'Novo'], ['Entrega', '1 combo família', 'Preparando'], ['Retirada', '3 cocadas', 'Pronto']] },
+  { aba: 'Entrega com rastreio', t: 'O gás acabou? Dois toques e o pedido saiu.', d: 'Feito para distribuidora de gás e água: o cliente repete o último pedido e acompanha o entregador até a porta.', itens: ['Pedido repetido em dois toques', 'Entregador com rota na tela', 'Aviso quando está chegando'],
+    painel: 'Entregas na rua', linhas: [['Rua das Flores', '1 botijão', 'A caminho'], ['Av. Central', '2 galões de água', 'Saindo'], ['Rua do Sol', '1 botijão', 'Entregue']] },
+  { aba: 'Reserva e agenda', t: 'Sua agenda enche sem você parar para responder.', d: 'O cliente vê os horários livres, reserva e recebe um lembrete. Você abre o dia já sabendo quem vem.', itens: ['Horários livres em tempo real', 'Lembrete automático no WhatsApp', 'Sinal por Pix para evitar falta'],
+    painel: 'Reservas de sábado', linhas: [['18h30', 'Mesa para 4', 'Confirmada'], ['19h00', 'Mesa para 2', 'Confirmada'], ['20h00', 'Mesa para 6', 'Pendente']] },
+];
+const etapas = [
+  { q: 'Dia 1', t: 'Diagnóstico grátis', d: 'A gente olha seu site, seu Google e seu Instagram e aponta as 3 melhorias que mais vão trazer cliente.' },
+  { q: 'Primeira semana', t: 'Você vê antes de pagar', d: 'A página inicial ou o modelo do aplicativo fica num link de teste para você mexer.' },
+  { q: 'Aprovou', t: 'No ar', d: 'Entra no seu domínio, com WhatsApp e medição funcionando.' },
+  { q: 'Todo mês', t: 'Números e melhoria', d: 'Você recebe o relatório e a gente combina o que testar em seguida.' },
+];
+const faq = [
+  { p: 'Quanto custa?', r: 'Depende do que você precisa e do que já tem pronto. No diagnóstico grátis a gente entende o caso e passa o valor fechado, sem surpresa depois.' },
+  { p: 'Preciso contratar tudo?', r: 'Não. Dá para começar só com o site, só com o aplicativo ou só com os anúncios, e somar o resto quando fizer sentido.' },
+  { p: 'Em quais plataformas vocês anunciam?', r: 'Instagram, Facebook e Google são o nosso foco. TikTok, Pinterest e outras a gente avalia quando o seu público e a sua verba justificam.' },
+  { p: 'Não tenho logo. Dá para fazer?', r: 'Dá. A gente cria ou refaz o logo e entrega com o manual da marca, avulso ou junto com o site e o aplicativo.' },
+  { p: 'Atendem fora de Paulista?', r: 'Sim. Fazemos tudo online e atendemos o Brasil inteiro.' },
+];
 ---
-<Base description="Agência de crescimento para pequenos negócios em Paulista-PE: anúncios, Google Maps, sites rápidos e automação de WhatsApp trabalhando juntos. Diagnóstico grátis.">
-  <section id="hero" class="relative overflow-hidden">
-    <div class="absolute inset-0 pointer-events-none opacity-[.06]" style="background-image:linear-gradient(#F4F4EF 1px,transparent 1px),linear-gradient(90deg,#F4F4EF 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse at 70% 40%,#000 20%,transparent 70%)"></div>
-    <div class="relative mx-auto max-w-6xl px-5 pt-10 pb-14 md:pt-20 md:pb-24 grid lg:grid-cols-[1.05fr_.95fr] gap-10 lg:gap-12 items-center">
-      <div class="hero-copy">
-        <p style="--i:0" class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-superficie/70 px-3 py-1.5 text-sm text-cinza mb-6"><span class="w-1.5 h-1.5 rounded-full bg-verde"></span>Agência de crescimento para pequenos negócios</p>
-        <h1 style="--i:1" aria-label="Mais gente vendo, chamando e comprando de você." class="font-titulo font-bold text-[2.5rem] leading-[1.03] sm:text-6xl lg:text-[4.1rem] tracking-[-0.035em] max-w-[14ch]">Mais gente <span class="hl">vendo<i class="hl-bar"></i></span>, <span class="hl">chamando<i class="hl-bar"></i></span> e <span class="hl">comprando<i class="hl-bar"></i></span> de você.</h1>
-        <p style="--i:2" class="mt-6 text-lg text-cinza max-w-[48ch] leading-relaxed">Anúncios, Google, site e WhatsApp trabalhando juntos para o seu negócio ser encontrado e escolhido. A gente cuida de tudo e mostra os números todo mês.</p>
-        <div style="--i:3" class="mt-9 flex flex-wrap items-center gap-3">
-          <a id="hero-cta" href={LINK_CONTATO} target="_blank" rel="noopener" class="inline-flex items-center rounded-md bg-verde hover:bg-verde-hover text-preto font-semibold px-6 h-12 transition-colors">Quero o diagnóstico grátis</a>
-          <a href="/servicos/" class="inline-flex items-center rounded-md border border-white/15 hover:border-white/40 px-6 h-12 transition-colors">Ver os serviços</a>
-        </div>
-        <ul style="--i:4" class="mt-9 flex flex-wrap gap-x-6 gap-y-2 text-sm text-cinza">
-          <li class="flex items-center gap-2"><span class="text-verde">✓</span> Diagnóstico grátis</li>
-          <li class="flex items-center gap-2"><span class="text-verde">✓</span> Site-demo antes de pagar</li>
-          <li class="flex items-center gap-2"><span class="text-verde">✓</span> Relatório todo mês</li>
-        </ul>
+<Base description="Agência em Paulista-PE para pequenos negócios: sites, aplicativos, anúncios, WhatsApp com IA e redes sociais trabalhando juntos. Diagnóstico grátis.">
+  <!-- 1 · abertura -->
+  <section id="hero" class="hero">
+    <div class="hero-luz" aria-hidden="true"></div>
+    <Pixels />
+    <div class="relative mx-auto max-w-6xl px-5 w-full">
+      <p class="olho"><i></i>Tecnologia e marketing em Paulista, PE</p>
+      <h1 class="hero-t" aria-label="Mais gente vendo, chamando e comprando de você.">
+        <span class="lin"><span style="--d:0">Mais gente vendo,</span></span>
+        <span class="lin"><span style="--d:1">chamando e</span></span>
+        <span class="lin"><em style="--d:2">comprando de você.</em></span>
+      </h1>
+      <p class="mt-7 text-lg md:text-xl text-[#C3C8CE] max-w-[46ch] leading-relaxed">Sites, aplicativos, anúncios e WhatsApp trabalhando juntos para o seu negócio ser encontrado e escolhido.</p>
+      <div class="mt-9 flex flex-wrap items-center gap-4">
+        <a id="hero-cta" href="#diagnostico" class="neon">Quero meu diagnóstico grátis <span aria-hidden="true">→</span></a>
+        <a href={LINK_CONTATO} target="_blank" rel="noopener" class="vidro-b">Falar no WhatsApp</a>
       </div>
-      <Mockups tipo="hero" />
+      <p class="mt-7 text-sm text-cinza flex items-center gap-2"><span class="text-verde">✓</span> Você vê funcionando antes de pagar</p>
     </div>
   </section>
 
@@ -36,119 +64,138 @@ const principais = servicos.filter((s) => s.slug !== 'social');
     </div>
   </section>
 
-  <Historia />
-
-  <section>
+  <!-- 2 · serviços (claro) -->
+  <section class="claro" id="servicos">
     <div class="mx-auto max-w-6xl px-5 py-20 md:py-28">
-      <div class="flex flex-wrap items-end justify-between gap-6" data-reveal>
-        <div class="max-w-2xl">
-          <h2 class="font-titulo font-bold text-3xl md:text-[2.6rem] leading-tight tracking-tight">O que a gente faz</h2>
-          <p class="mt-4 text-cinza text-lg leading-relaxed">Começamos pelo site e pelos anúncios, que é o que traz cliente. O resto entra quando fizer sentido para o seu negócio.</p>
-        </div>
-        <a href="/servicos/" class="text-verde font-medium hover:underline underline-offset-4">Ver todos os serviços</a>
+      <div class="grid lg:grid-cols-[1.25fr_.75fr] gap-6 items-end">
+        <Titulo olho="O que a gente faz" linha="Tudo que traz cliente," verde="num lugar só." />
+        <p class="text-lg leading-relaxed" data-reveal>Comece pelo que está fazendo mais falta. O resto se encaixa depois, sem trocar de fornecedor.</p>
       </div>
-      <div class="mt-12 grid sm:grid-cols-2 gap-4">
-        {principais.map((s, i) => (
-          <a href={`/servicos/${s.slug}/`} data-reveal style={`--i:${i}`} class="group rounded-xl bg-superficie border border-white/[.07] hover:border-verde/50 p-7 md:p-8 transition-colors flex flex-col">
-            <div class="flex items-baseline justify-between gap-4">
-              <p class="font-titulo font-bold text-4xl md:text-5xl tracking-tight text-verde">{s.nome}</p>
-              <span class="text-sm text-cinza">{s.prazo}</span>
+      <div class="bento mt-12">
+        {grade.map(({ s, g, extra }, i) => (
+          <a href={`/servicos/${s.slug}/`} class={`bloco ${g}`} data-reveal style={`--i:${i % 3}`}>
+            <span class={`peca peca-${i === 0 ? 0 : 2}`}><Icone nome={s.icone} class="w-full h-full" fundo="var(--pb)" /></span>
+            <div class="bloco-t">
+              <h3>{s.nome}</h3>
+              <p>{s.resumo}</p>
             </div>
-            <h3 class="mt-5 font-titulo font-medium text-xl">{s.titulo}</h3>
-            <p class="mt-2 text-cinza leading-relaxed flex-1">{s.resumo}</p>
-            <div class="barra mt-7"></div>
-            <p class="mt-4 text-sm font-medium group-hover:text-verde transition-colors">Saiba mais sobre {s.nome}</p>
+            {extra === 'site' && (<div class="mini-site" aria-hidden="true"><div class="ms-b"><i></i><i></i><i></i><span>seunegocio.com.br</span></div><div class="ms-c"><b></b><b></b><u>Chamar no WhatsApp</u><div><s></s><s></s><s></s></div></div></div>)}
+            {extra === 'app' && (<div class="mini-ped" aria-hidden="true"><p><b>Novo pedido</b><span>agora</span></p><p>Mesa 04 · 2 tapiocas</p><p class="mp-t"><span>Total</span><b>R$ 32,00</b></p></div>)}
+            <span class="seta" aria-hidden="true">→</span>
           </a>
         ))}
       </div>
     </div>
   </section>
 
-  <section class="bg-superficie/60 border-y border-white/[.06]">
+  <!-- 3 · aplicativos (degradê) -->
+  <section class="verde" id="aplicativos">
     <div class="mx-auto max-w-6xl px-5 py-20 md:py-28">
-      <h2 data-reveal class="font-titulo font-bold text-3xl md:text-[2.6rem] leading-tight tracking-tight max-w-xl">Do primeiro papo ao site no ar, sem surpresa</h2>
-      <ol class="mt-14 grid md:grid-cols-3 gap-10 md:gap-8">
-        {passos.map((p, i) => (
-          <li data-reveal style={`--i:${i}`} class="relative pt-8">
-            <div class="barra absolute top-0 inset-x-0" data-reveal style={`--i:${i}`}></div>
-            <span class="font-titulo font-bold text-verde text-lg">Passo {i + 1}</span>
-            <h3 class="mt-3 font-titulo font-medium text-2xl">{p.titulo}</h3>
-            <p class="mt-3 text-cinza leading-relaxed">{p.texto}</p>
-          </li>
+      <div class="grid lg:grid-cols-[1.25fr_.75fr] gap-6 items-end">
+        <Titulo olho="Aplicativos sob medida" linha="Seu negócio num aplicativo" verde="que é só seu." />
+        <div data-reveal><p class="text-lg leading-relaxed">Abre pelo link ou QR code, sem baixar nada na loja. Temos modelos prontos para adaptar à sua rotina.</p></div>
+      </div>
+      <div class="abas mt-10" role="tablist" aria-label="Modelos de aplicativo">
+        {apps.map((a, i) => (<button role="tab" type="button" id={`aba-${i}`} aria-controls={`app-${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}><span>0{i + 1}</span>{a.aba}</button>))}
+      </div>
+      <div class="apps mt-10">
+        {apps.map((a, i) => (
+          <div role="tabpanel" id={`app-${i}`} aria-labelledby={`aba-${i}`} class="app-p" hidden={i !== 0}>
+            <div>
+              <h3 class="font-titulo font-bold text-2xl md:text-4xl tracking-tight leading-[1.1] max-w-[18ch]">{a.t}</h3>
+              <p class="mt-4 text-lg leading-relaxed max-w-[44ch]">{a.d}</p>
+              <ul class="mt-6 space-y-2.5">{a.itens.map((x) => (<li class="flex gap-3 items-start"><span class="mt-[.5em] w-2 h-2 bg-preto shrink-0"></span>{x}</li>))}</ul>
+            </div>
+            <div class="painel" aria-hidden="true">
+              <p class="pn-h"><b>{a.painel}</b><span>exemplo</span></p>
+              {a.linhas.map(([x, y, z], k) => (<div class="pn-l" style={`--k:${k}`}><div><b>{x}</b><span>{y}</span></div><em class={k === 0 ? 'on' : ''}>{z}</em></div>))}
+            </div>
+          </div>
         ))}
-      </ol>
-      <a href="/como-funciona/" data-reveal class="mt-12 inline-flex text-verde font-medium hover:underline underline-offset-4">Entender o processo completo</a>
+      </div>
+      <a href="/servicos/aplicativos/" class="escuro-b mt-12">Quero um aplicativo <span aria-hidden="true">→</span></a>
     </div>
   </section>
+
+  <!-- 4 · resultado (escuro com vidro) -->
+  <section class="noite" id="resultado">
+    <div class="mx-auto max-w-6xl px-5 py-20 md:py-28">
+      <Titulo olho="Como você acompanha" linha="Sem termo difícil." verde="Só o que importa." class="max-w-4xl" />
+      <article class="vidro mt-12 grid lg:grid-cols-[1fr_.95fr] gap-10 items-center overflow-hidden" data-reveal>
+        <div class="p-7 md:p-12">
+          <h3 class="font-titulo font-bold text-2xl md:text-4xl tracking-tight leading-[1.1]">Quanto entrou, quantos chamaram e quanto custou.</h3>
+          <p class="mt-4 text-cinza text-lg leading-relaxed max-w-[44ch]">Todo mês você recebe um relatório que dá para ler em dois minutos, com o que funcionou e o que a gente vai mudar.</p>
+          <a href="#diagnostico" class="neon mt-8">Quero ver meus números <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="fone-a">
+          <div class="fone" role="img" aria-label="Exemplo de relatório no celular">
+            <div class="fn-top"><span>09:41</span><i></i><span>5G</span></div>
+            <p class="fn-tag"><i></i>exemplo de relatório</p>
+            <p class="fn-l">Contatos no WhatsApp</p>
+            <p class="fn-n"><b data-conta="128">128</b><em>▲ 42%</em></p>
+            <svg viewBox="0 0 260 96" class="fn-g"><defs><linearGradient id="fg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2BE38A" stop-opacity=".45"/><stop offset="1" stop-color="#2BE38A" stop-opacity="0"/></linearGradient></defs><path class="fn-a" d="M0 82C30 78 40 66 66 68S104 50 130 52S170 30 196 32S236 12 260 8V96H0Z" fill="url(#fg)"/><path class="fn-c" pathLength="1" d="M0 82C30 78 40 66 66 68S104 50 130 52S170 30 196 32S236 12 260 8" fill="none" stroke="#2BE38A" stroke-width="3"/><circle cx="257" cy="9" r="4.500" fill="#F4F4EF"/></svg>
+            <div class="fn-k"><div><span>Investido</span><b>R$ 600</b></div><div><span>Por contato</span><b>R$ 4,69</b></div></div>
+            {[['Instagram', 58], ['Google', 31], ['Indicação', 11]].map(([n, v], k) => (<div class="fn-b" style={`--v:${v}%;--k:${k}`}><span>{n}</span><i></i><b>{v}%</b></div>))}
+          </div>
+        </div>
+      </article>
+
+      <p class="vidro mt-6 px-7 md:px-12 py-7 flex items-center gap-x-6 gap-y-2 flex-wrap" data-reveal><b id="tempo" class="font-titulo text-4xl md:text-5xl tracking-tight text-verde">…</b><span class="text-cinza text-lg">foi o tempo que este site levou para abrir no seu aparelho.</span></p>
+    </div>
+  </section>
+
+  <!-- 5 · quem faz + passo a passo (claro) -->
+  <section class="claro" id="quem">
+    <div class="mx-auto max-w-6xl px-5 py-20 md:py-28">
+      <div class="grid lg:grid-cols-[.8fr_1.2fr] gap-10 lg:gap-16 items-center">
+        <figure class="retrato" data-reveal>
+          {FOTO_CLEODON ? <img src={FOTO_CLEODON} alt="Cleodon Gomes, fundador da Rendelab" loading="lazy" /> : <div class="ret-v"><svg viewBox="0 0 96 96"><path d="M0 0H56A28 28 0 0 1 75.600 48H52.800L50.400 42H56A9 9 0 0 0 56 24H24ZM56 56H80L96 96H72ZM32.800 68H52.800L64 96H44ZM9.600 80H29.600L36 96H16Z" fill="currentColor"/></svg><span>sua foto entra aqui</span></div>}
+          <figcaption><b>Cleodon Gomes</b><span>Analista de marketing e fundador</span></figcaption>
+        </figure>
+        <div>
+          <Titulo olho="Quem cuida do seu projeto" linha="Você fala direto" verde="com quem faz." />
+          <p class="mt-6 text-lg md:text-xl leading-relaxed max-w-[50ch]" data-reveal>Sou o Cleodon, analista de marketing há mais de 5 anos. Já trabalhei em projetos de grandes empresas e hoje uso essa bagagem para criar sites, aplicativos e campanhas que trazem cliente para pequenos negócios.</p>
+          <ul class="fichas mt-7" data-reveal><li><b>+5 anos</b>em marketing digital</li><li><b>Sites e apps</b>feitos em código</li><li><b>Automação e IA</b>no WhatsApp e no e-mail</li></ul>
+          <a href={LINK_CONTATO} target="_blank" rel="noopener" class="escuro-b mt-8">Falar com o Cleodon <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <div class="mt-24">
+        <Titulo olho="Sem letra miúda" linha="O que acontece" verde="depois que você chama." />
+        <ol class="linha-t mt-12">
+          {etapas.map((e, i) => (<li data-reveal style={`--i:${i}`}><i></i><span>{e.q}</span><h3>{e.t}</h3><p>{e.d}</p></li>))}
+        </ol>
+        <a href="/planos/" class="inline-flex mt-12 font-semibold border-b-2 border-preto pb-1">Comparar os planos mensais</a>
+      </div>
+    </div>
+  </section>
+
+  <Diagnostico />
 
   <section>
-    <div class="mx-auto max-w-6xl px-5 py-20 md:py-28 grid lg:grid-cols-[.9fr_1.1fr] gap-12 items-center">
-      <div data-reveal>
-        <h2 class="font-titulo font-bold text-3xl md:text-[2.6rem] leading-tight tracking-tight">Planos que crescem junto com você</h2>
-        <p class="mt-4 text-cinza text-lg leading-relaxed">Como em todo bom software, cada versão traz tudo da anterior e mais um pouco.</p>
-        <a href="/planos/" class="mt-8 inline-flex items-center rounded-md border border-white/15 hover:border-verde hover:text-verde px-6 h-12 transition-colors">Comparar os planos</a>
-      </div>
-      <div class="grid gap-3">
-        {planos.map((p, i) => (
-          <a href="/planos/" data-reveal style={`--i:${i}`} class={`rounded-xl px-6 py-5 flex items-center gap-6 transition-colors ${p.destaque ? 'bg-verde text-preto' : 'bg-superficie border border-white/[.07] hover:border-verde/50'}`}>
-            <span class={`font-code text-sm ${p.destaque ? 'text-preto/70' : 'text-verde'}`}>{p.v}</span>
-            <span class="font-titulo font-bold text-2xl tracking-tight w-36 shrink-0">{p.nome}</span>
-            <span class={`text-sm hidden sm:block ${p.destaque ? 'text-preto/75' : 'text-cinza'}`}>{p.para}</span>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="border-t border-white/[.06]">
-    <div class="mx-auto max-w-6xl px-5 py-20 grid md:grid-cols-2 gap-10 items-center">
-      <div data-reveal>
-        <h2 class="font-titulo font-bold text-3xl md:text-[2.6rem] leading-tight tracking-tight">Ferramentas grátis do lab</h2>
-        <p class="mt-4 text-cinza text-lg leading-relaxed max-w-[48ch]">Tudo que a gente cria para uso próprio e pode ajudar outros negócios vira ferramenta gratuita, com tutorial em vídeo.</p>
-        <a href="/lab/" class="mt-6 inline-flex text-verde font-medium hover:underline underline-offset-4">Conhecer o lab</a>
-      </div>
-      <div data-reveal style="--i:1" class="rounded-xl border border-dashed border-white/15 p-7">
-        <p class="font-code text-sm text-cinza">em breve</p>
-        <h3 class="mt-2 font-titulo font-medium text-xl">Buscador de nomes e domínios</h3>
-        <p class="mt-2 text-cinza leading-relaxed">Gera ideias de nome para a sua marca e já confere se o .com, o .com.br e o registro no INPI estão livres.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="border-t border-white/[.06]">
-    <div class="mx-auto max-w-6xl px-5 py-20 md:py-28 grid lg:grid-cols-2 gap-12 items-center">
-      <div data-reveal>
-        <h2 class="font-titulo font-bold text-3xl md:text-[2.6rem] leading-tight tracking-tight">Por que a Rendelab</h2>
-        <ul class="mt-8 space-y-6">
-          <li><p class="font-titulo font-medium text-xl">Você vê antes de pagar</p><p class="mt-1 text-cinza leading-relaxed">A página inicial do seu site fica pronta num link de teste antes de fechar.</p></li>
-          <li><p class="font-titulo font-medium text-xl">Números, não achismo</p><p class="mt-1 text-cinza leading-relaxed">Relatório simples todo mês: quanto investiu, quantos chamaram e quanto custou cada contato.</p></li>
-          <li><p class="font-titulo font-medium text-xl">Feito em código, não em template</p><p class="mt-1 text-cinza leading-relaxed">Sites leves que abrem rápido no celular e vão bem no Google.</p></li>
-          <li><p class="font-titulo font-medium text-xl">Perto de você</p><p class="mt-1 text-cinza leading-relaxed">Atendimento direto pelo WhatsApp, sem linguagem difícil e sem sumir depois de entregar.</p></li>
-        </ul>
-      </div>
-      <div data-reveal style="--i:1" class="rounded-2xl bg-superficie border border-white/[.07] p-8 md:p-10">
-        <p class="text-cinza">Este site abriu no seu aparelho em</p>
-        <p id="tempo" class="mt-2 font-titulo font-bold text-7xl md:text-8xl tracking-tight text-verde">…</p>
-        <div class="barra mt-6" data-reveal></div>
-        <p class="mt-6 text-cinza leading-relaxed">Site lento perde cliente antes mesmo de mostrar o que você vende. Todo site que a gente entrega é feito para abrir assim, rápido.</p>
-      </div>
+    <div class="mx-auto max-w-6xl px-5 pb-20 md:pb-28 grid lg:grid-cols-[.8fr_1.2fr] gap-12">
+      <Titulo olho="Perguntas frequentes" linha="O que todo mundo" verde="pergunta antes." class="tit-p" />
+      <div data-reveal><Faq itens={faq} /></div>
     </div>
   </section>
 
   <CtaFinal />
 
-  <script>
-    import { iniciarAnimacoes } from '../scripts/animacoes';
-    iniciarAnimacoes();
-  </script>
-
   <script is:inline>
-        window.addEventListener('load', function () {
-      setTimeout(function () {
-        var n = performance.getEntriesByType('navigation')[0];
-        var ms = n && n.loadEventEnd > 0 ? n.loadEventEnd : performance.now();
+    (function () {
+      var abas = [].slice.call(document.querySelectorAll('.abas [role=tab]'));
+      function abre(i, foca) { abas.forEach(function (a, k) { var on = k === i; a.setAttribute('aria-selected', on); a.tabIndex = on ? 0 : -1; document.getElementById('app-' + k).hidden = !on; }); if (foca) abas[i].focus(); }
+      abas.forEach(function (a, i) {
+        a.addEventListener('click', function () { abre(i); });
+        a.addEventListener('keydown', function (e) { var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { e.preventDefault(); abre((i + d + abas.length) % abas.length, true); } });
+      });
+      addEventListener('load', function () { setTimeout(function () {
+        var n = performance.getEntriesByType('navigation')[0], ms = n && n.loadEventEnd > 0 ? n.loadEventEnd : performance.now();
         document.getElementById('tempo').textContent = (ms / 1000).toFixed(2).replace('.', ',') + ' s';
-      }, 0);
-    });
+      }, 0); });
+      document.addEventListener('DOMContentLoaded', function () {
+        var cta = document.getElementById('hero-cta'), wa = document.querySelector('.wa-float');
+      if (cta && wa && 'IntersectionObserver' in window) new IntersectionObserver(function (e) { wa.classList.toggle('wa-off', e[0].isIntersecting); }).observe(cta);
+      });
+    })();
   </script>
 </Base>

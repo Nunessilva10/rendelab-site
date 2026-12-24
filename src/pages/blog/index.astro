@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import Topo from '../../components/Topo.astro';
+import CtaFinal from '../../components/CtaFinal.astro';
+// Para publicar um texto novo: crie um arquivo .md nesta pasta com o mesmo cabeçalho dos outros. E some o link no sitemap.xml.ts
+const posts = Object.values(import.meta.glob('./*.md', { eager: true })).sort((a, b) => b.frontmatter.data.localeCompare(a.frontmatter.data));
+---
+<Base title="Blog" description="Dicas curtas de site, anúncio, aplicativo e WhatsApp para pequenos negócios.">
+  <Topo trilha="Blog" titulo="Dicas para vender mais, sem enrolação" texto="Textos curtos sobre site, anúncio, aplicativo e WhatsApp, escritos para quem toca o próprio negócio." />
+  <section class="mx-auto max-w-6xl px-5 py-16 md:py-24 grid md:grid-cols-2 gap-5">
+    {posts.map((p, i) => (
+      <a href={p.url + '/'} data-reveal style={`--i:${i}`} class="group rounded-2xl bg-superficie border border-white/[.07] hover:border-verde/50 p-7 md:p-9 transition-colors">
+        <p class="font-code text-sm text-verde">{p.frontmatter.assunto}</p>
+        <h2 class="mt-4 font-titulo font-bold text-2xl md:text-3xl tracking-tight leading-tight">{p.frontmatter.title}</h2>
+        <p class="mt-3 text-cinza leading-relaxed">{p.frontmatter.description}</p>
+        <p class="mt-6 font-medium group-hover:text-verde transition-colors">Ler o texto</p>
+      </a>
+    ))}
+  </section>
+  <CtaFinal />
+</Base>

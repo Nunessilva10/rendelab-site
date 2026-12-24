@@ -1,0 +1,8 @@
+---
+// Título padrão das seções: linha pequena, frase branca e a quebra em verde
+const { olho, linha, verde, tag: Tag = 'h2', class: c = '' } = Astro.props;
+---
+<div class={c} data-reveal>
+  <p class="olho"><i></i>{olho}</p>
+  <Tag class="tit"><span class="lin"><span>{linha}</span></span> <span class="lin"><em>{verde}</em></span></Tag>
+</div>

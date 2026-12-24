@@ -1,0 +1,50 @@
+---
+// Pedido de diagnóstico por e-mail ou WhatsApp. Com WEBHOOK_DIAGNOSTICO vazio, o e-mail abre no programa da pessoa.
+import Titulo from './Titulo.astro';
+import { WHATSAPP, EMAIL, WEBHOOK_DIAGNOSTICO } from '../config';
+const precisa = ['Site', 'Aplicativo', 'Anúncios', 'WhatsApp com IA', 'Redes sociais', 'Google Maps', 'Logo', 'Ainda não sei'];
+const recebe = [['Site e celular', 'Se abre rápido e se convida a chamar.'], ['Google', 'Como você aparece para quem procura perto.'], ['Instagram e anúncios', 'O que ajuda e o que está jogando verba fora.'], ['3 melhorias', 'Em ordem do que fazer primeiro.']];
+---
+<section class="noite" id="diagnostico">
+  <div class="mx-auto max-w-6xl px-5 py-20 md:py-28">
+    <div class="vidro vidro-luz p-6 md:p-12 grid lg:grid-cols-2 gap-12">
+      <div>
+        <Titulo olho="Comece sem risco" linha="Peça seu diagnóstico." verde="É grátis." />
+        <p class="mt-5 text-cinza text-lg leading-relaxed" data-reveal>Você recebe por e-mail ou pelo WhatsApp, contratando ou não.</p>
+        <ul class="mt-8 space-y-4">{recebe.map(([a, b]) => (<li class="flex gap-3.5"><span class="ok-n">✓</span><p><b class="font-titulo font-medium">{a}</b><br /><span class="text-cinza">{b}</span></p></li>))}</ul>
+      </div>
+      <form id="form-diag" class="dg-form" novalidate>
+        <label><span>Seu nome</span><input name="nome" required autocomplete="name" placeholder="Ex.: Maria" /></label>
+        <label><span>Seu e-mail</span><input name="email" type="email" required autocomplete="email" placeholder="voce@email.com" /></label>
+        <label><span>Site ou Instagram do negócio</span><input name="negocio" required placeholder="@seunegocio ou seunegocio.com.br" /></label>
+        <fieldset><legend>O que está fazendo mais falta?</legend><div>{precisa.map((p) => (<label class="chip"><input type="checkbox" name="precisa" value={p} /><span>{p}</span></label>))}</div></fieldset>
+        <input name="site_extra" tabindex="-1" autocomplete="off" class="mel" aria-hidden="true" />
+        <p class="dg-msg" role="status" aria-live="polite"></p>
+        <div class="flex flex-wrap gap-3">
+          <button type="submit" value="email" class="neon">Receber por e-mail <span aria-hidden="true">→</span></button>
+          <button type="submit" value="whats" class="vidro-b">Prefiro WhatsApp</button>
+        </div>
+        <p class="text-sm text-cinza">Usamos seus dados só para responder o pedido. Veja a <a href="/politica-de-privacidade/" class="underline underline-offset-4 hover:text-branco">política de privacidade</a>.</p>
+      </form>
+    </div>
+  </div>
+  <script define:vars={{ WHATSAPP, EMAIL, WEBHOOK_DIAGNOSTICO }}>
+    (function () {
+      var f = document.getElementById('form-diag'), msg = f.querySelector('.dg-msg');
+      f.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var whats = e.submitter && e.submitter.value === 'whats', d = new FormData(f);
+        f.email.required = !whats;
+        if (!f.checkValidity()) { var r = f.querySelector(':invalid:not(fieldset)'); msg.textContent = r === f.email ? 'Confere o e-mail, por favor.' : 'Falta preencher um campo.'; r.focus(); return; }
+        if (d.get('site_extra')) return;
+        var texto = 'Oi! Sou ' + d.get('nome') + ' e quero o diagnóstico grátis.\nNegócio: ' + d.get('negocio') + (d.getAll('precisa').length ? '\nPreciso de: ' + d.getAll('precisa').join(', ') : '') + (d.get('email') ? '\nE-mail: ' + d.get('email') : '');
+        if (whats) { window.open('https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(texto), '_blank', 'noopener'); msg.textContent = 'Abrimos o WhatsApp com a mensagem pronta. É só enviar.'; return; }
+        if (!WEBHOOK_DIAGNOSTICO) { location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Diagnóstico grátis: ' + d.get('negocio')) + '&body=' + encodeURIComponent(texto); msg.textContent = 'Abrimos o seu e-mail com tudo pronto. É só enviar.'; return; }
+        msg.textContent = 'Enviando...';
+        fetch(WEBHOOK_DIAGNOSTICO, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ nome: d.get('nome'), email: d.get('email'), negocio: d.get('negocio'), precisa: d.getAll('precisa') }) })
+          .then(function (r) { if (!r.ok) throw 0; f.reset(); msg.textContent = 'Recebemos! A resposta chega no seu e-mail.'; })
+          .catch(function () { msg.textContent = 'Não conseguimos enviar agora. Tenta pelo botão do WhatsApp.'; });
+      });
+    })();
+  </script>
+</section>

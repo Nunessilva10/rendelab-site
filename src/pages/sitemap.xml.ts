@@ -1,4 +1,4 @@
-import { servicos } from '../data/servicos';
+import { visiveis } from '../data/servicos';
 
 // Sitemap gerado no build. Lista as paginas publicas do site (sem /demo/ e /proposta/).
 const SITE = 'https://rendelab.com';
@@ -6,11 +6,15 @@ const SITE = 'https://rendelab.com';
 const paginas = [
   '/',
   '/servicos/',
-  ...servicos.map((s) => `/servicos/${s.slug}/`),
+  ...visiveis.map((s) => `/servicos/${s.slug}/`),
   '/como-funciona/',
   '/planos/',
   '/cases/',
   '/lab/',
+  '/blog/',
+  '/blog/site-ou-instagram/',
+  '/blog/quanto-investir-em-anuncio/',
+  '/politica-de-privacidade/',
   '/contato/',
 ];
 

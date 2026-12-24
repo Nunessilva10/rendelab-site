@@ -1,0 +1,5 @@
+---
+import { icones } from '../data/icones';
+const { nome, class: c = '', fundo = '#1A1F25' } = Astro.props;
+---
+<svg viewBox="0 0 96 96" class={c} style={`--ib:${fundo}`} aria-hidden="true" set:html={icones[nome]} />

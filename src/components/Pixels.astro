@@ -1,0 +1,8 @@
+---
+// Escada de pixels que cresce para a direita (abertura da home e topo das páginas)
+const { colunas = 13, topo = 12, class: c = '' } = Astro.props;
+const barras = Array.from({ length: colunas }, (_, i) => ({ h: Math.round(2 + Math.pow(i / (colunas - 1), 1.55) * topo), i }));
+---
+    <div class={`pixels ${c}`} aria-hidden="true">
+      {barras.map((b) => (<div class="px-col" style={`--i:${b.i}`}>{Array.from({ length: b.h }).map((_, k) => (<i style={`--k:${k}`} class={(b.i * 7 + k * 5) % 11 === 0 ? 'px-b' : (b.i * 3 + k * 7) % 9 === 0 ? 'px-e' : ''}></i>))}</div>))}
+    </div>
