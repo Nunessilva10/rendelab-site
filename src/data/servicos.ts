@@ -304,7 +304,9 @@ export const visiveis = servicos.filter((s) => !s.oculto);
 // demos de sites (public/demo/sites). Prévia em movimento em /img/demos: foto .webp e vídeo .mp4
 export const demos = [
   { slug: 'burger', nome: 'Brasa 12', tipo: 'Hamburgueria com pedido', texto: 'O lanche se abre em camadas conforme você rola. Depois o cliente monta o dele, vê o preço mudar e fecha o pedido.', tem: ['Monte seu lanche', 'Cardápio', 'Sacola'] },
+  { slug: 'cafe', nome: 'Café do Alto', tipo: 'Loja online', texto: 'O pacote troca, a cor da página troca junto. Tem sacola, assinatura mensal, Pix e um cronômetro para passar o café.', tem: ['Loja com sacola', 'Assinatura', 'Acompanhamento'] },
   { slug: 'arquitetura', nome: 'Vão Arquitetura', tipo: 'Arquitetura e construção', texto: 'A obra vira casa pronta na sua frente e depois anoitece. No fim, um simulador de quanto custa.', tem: ['Antes e depois', 'Simulador de preço'] },
+  { slug: 'barbearia', nome: 'Navalha 81', tipo: 'Barbearia com agenda', texto: 'O mesmo rosto em quatro visuais. O cliente escolhe o dele, soma os extras e marca barbeiro, dia e hora.', tem: ['Troca de visual', 'Agenda', 'Cartão fidelidade'] },
   { slug: 'pousada', nome: 'Maré Mansa', tipo: 'Pousada e turismo', texto: 'Um dia inteiro na varanda, da manhã à fogueira. O hóspede escolhe quarto e datas e já vê o total.', tem: ['Calendário', 'Reserva com total'] },
 ];
 
