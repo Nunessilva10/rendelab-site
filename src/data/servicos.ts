@@ -308,6 +308,8 @@ export const demos = [
   { slug: 'arquitetura', nome: 'Vão Arquitetura', tipo: 'Arquitetura e construção', texto: 'A obra vira casa pronta na sua frente e depois anoitece. No fim, um simulador de quanto custa.', tem: ['Antes e depois', 'Simulador de preço'] },
   { slug: 'barbearia', nome: 'Navalha 81', tipo: 'Barbearia com agenda', texto: 'O mesmo rosto em quatro visuais. O cliente escolhe o dele, soma os extras e marca barbeiro, dia e hora.', tem: ['Troca de visual', 'Agenda', 'Cartão fidelidade'] },
   { slug: 'pousada', nome: 'Maré Mansa', tipo: 'Pousada e turismo', texto: 'Um dia inteiro na varanda, da manhã à fogueira. O hóspede escolhe quarto e datas e já vê o total.', tem: ['Calendário', 'Reserva com total'] },
+  { slug: 'clinica', nome: 'Sorella', tipo: 'Clínica odontológica', texto: 'O visitante arrasta para ver o antes e depois, confere se o convênio entra e marca a consulta em três toques.', tem: ['Antes e depois', 'Convênios', 'Agenda'] },
+  { slug: 'academia', nome: 'Motriz', tipo: 'Academia com reserva de aula', texto: 'A pessoa reserva vaga na aula, escolhe quantos dias treina, vê o plano certo e garante a semana de teste.', tem: ['Grade de aulas', 'Planos', 'Semana de teste'] },
 ];
 
 export const passos = [
