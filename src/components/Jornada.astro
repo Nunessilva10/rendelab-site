@@ -1,0 +1,2850 @@
+---
+// O caminho de quem vira cliente: a Camila conhece, confia, chama, compra e volta, vista pela tela do celular dela.
+// Usado em /servicos/social/ (modo="organico") e /servicos/ads/ (modo="pago"). As cenas estao no script. Negocio inventado.
+import Titulo from './Titulo.astro';
+const { modo = 'organico' } = Astro.props;
+---
+<section class="noite border-t border-white/[.06]" id="funil">
+  <div class="mx-auto max-w-6xl px-5 py-16 md:py-24">
+    <div class="grid lg:grid-cols-[1.25fr_.75fr] gap-6 items-end">
+      <Titulo olho="Funil de vendas" linha="O caminho de quem" verde="vira cliente." />
+      <p class="text-lg text-cinza leading-relaxed" data-reveal>Acompanhe a Camila do primeiro contato até a volta com uma amiga. Troque entre orgânico e tráfego pago, ou toque em qualquer etapa.</p>
+    </div>
+    <div class="jc mt-10" id="jc" data-modo={modo}>
+      <div class="controles-topo">
+        <div class="modos" role="group" aria-label="Escolher o caminho">
+          <button type="button" class="btn-modo" id="btn-organico" data-modo="organico" aria-pressed={modo === 'organico' ? 'true' : 'false'}>Orgânico</button>
+          <button type="button" class="btn-modo" id="btn-pago" data-modo="pago" aria-pressed={modo === 'pago' ? 'true' : 'false'}>Tráfego pago</button>
+        </div>
+        <button type="button" class="btn-acao" id="btn-pausar" aria-pressed="false">Pausar</button>
+        <button type="button" class="btn-acao" id="btn-recomecar">Recomeçar</button>
+      </div>
+      <div class="palco" role="group" aria-label="Simulação interativa do caminho do cliente">
+      <!-- Lado esquerdo: etapa e explicação -->
+      <div class="col-info">
+        <div class="etapa-meta">
+          <span class="etapa-numero" id="etapa-numero">Etapa 1 de 5</span>
+          <div class="etapa-redes" id="etapa-redes"></div>
+        </div>
+
+        <div class="info-bloco" id="info-bloco">
+          <h3 class="etapa-titulo" id="etapa-titulo">1. Conhecer</h3>
+          <p class="etapa-agencia" id="etapa-agencia">Post que responde à dúvida de quem ainda não segue você.</p>
+        </div>
+
+        <div class="camila-nota">
+          <span class="camila-ponto" aria-hidden="true"></span>
+          <p id="camila-nota"><strong>Na tela da Camila:</strong> ela rola o feed e para no conteúdo da cafeteria.</p>
+        </div>
+
+        <div class="barra-tempo" aria-hidden="true">
+          <div class="barra-tempo-fill" id="barra-tempo-fill"></div>
+        </div>
+      </div>
+
+      <!-- Centro: celular da Camila -->
+      <div class="col-celular">
+        <div class="celular" aria-label="Tela do celular da Camila">
+          <div class="tela-moldura" id="tela-moldura">
+            <div class="status-bar" aria-hidden="true">
+              <span id="relogio-celular">09:14</span>
+              <span class="ilha"></span>
+              <span class="status-icones">
+                <svg width="15" height="12" viewBox="0 0 15 12" fill="currentColor"><rect x="0" y="8" width="2.5" height="4" rx="1"/><rect x="4" y="5" width="2.5" height="7" rx="1"/><rect x="8" y="3" width="2.5" height="9" rx="1"/><rect x="12" y="0" width="2.5" height="12" rx="1"/></svg>
+                <svg width="19" height="11" viewBox="0 0 19 11" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="0.8" y="1" width="15" height="9" rx="2.2"/><rect x="2.5" y="2.8" width="10.5" height="5.4" rx="1" fill="currentColor" stroke="none"/><path d="M17.2 3.8v3.4" stroke-linecap="round"/></svg>
+              </span>
+            </div>
+            <div class="telas-camada" id="telas-camada" aria-live="off"></div>
+            <span class="dedo" id="dedo" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lado direito: funil vertical de 5 degraus -->
+      <div class="col-funil">
+        <div class="funil-cabecalho">
+          <h3 class="funil-titulo">Funil em 5 degraus</h3>
+          <span class="funil-sub">Toque em qualquer etapa</span>
+        </div>
+
+        <ol class="funil-lista" id="funil-lista">
+          <li class="funil-item">
+            <button type="button" class="degrau" style="--largura: 100%" data-etapa="0" aria-pressed="true">
+              <span class="degrau-fill" aria-hidden="true"></span>
+              <span class="degrau-conteudo">
+                <span class="degrau-num">1</span>
+                <span class="degrau-texto">
+                  <span class="degrau-nome">Conhecer</span>
+                  <span class="degrau-sub" id="sub-0">Descobre no feed</span>
+                </span>
+              </span>
+              <span class="degrau-lado">
+                <span class="degrau-check" aria-hidden="true">✓</span>
+              </span>
+            </button>
+          </li>
+          <li class="funil-item">
+            <button type="button" class="degrau" style="--largura: 94%" data-etapa="1" aria-pressed="false">
+              <span class="degrau-fill" aria-hidden="true"></span>
+              <span class="degrau-conteudo">
+                <span class="degrau-num">2</span>
+                <span class="degrau-texto">
+                  <span class="degrau-nome">Confiar</span>
+                  <span class="degrau-sub" id="sub-1">Avalia o perfil</span>
+                </span>
+              </span>
+              <span class="degrau-lado">
+                <span class="degrau-check" aria-hidden="true">✓</span>
+              </span>
+            </button>
+          </li>
+          <li class="funil-item">
+            <button type="button" class="degrau" style="--largura: 88%" data-etapa="2" aria-pressed="false">
+              <span class="degrau-fill" aria-hidden="true"></span>
+              <span class="degrau-conteudo">
+                <span class="degrau-num">3</span>
+                <span class="degrau-texto">
+                  <span class="degrau-nome">Entrar em contato</span>
+                  <span class="degrau-sub" id="sub-2">Chama no WhatsApp</span>
+                </span>
+              </span>
+              <span class="degrau-lado">
+                <span class="degrau-check" aria-hidden="true">✓</span>
+              </span>
+            </button>
+          </li>
+          <li class="funil-item">
+            <button type="button" class="degrau" style="--largura: 82%" data-etapa="3" aria-pressed="false">
+              <span class="degrau-fill" aria-hidden="true"></span>
+              <span class="degrau-conteudo">
+                <span class="degrau-num">4</span>
+                <span class="degrau-texto">
+                  <span class="degrau-nome">Comprar</span>
+                  <span class="degrau-sub" id="sub-3">Paga no balcão</span>
+                </span>
+              </span>
+              <span class="degrau-lado">
+                <span class="quads-marca" id="quads-funil" aria-hidden="true">
+                  <i class="quad-marca"></i>
+                  <i class="quad-marca"></i>
+                  <i class="quad-marca"></i>
+                </span>
+                <span class="degrau-check" aria-hidden="true">✓</span>
+              </span>
+            </button>
+          </li>
+          <li class="funil-item">
+            <button type="button" class="degrau" style="--largura: 76%" data-etapa="4" aria-pressed="false">
+              <span class="degrau-fill" aria-hidden="true"></span>
+              <span class="degrau-conteudo">
+                <span class="degrau-num">5</span>
+                <span class="degrau-texto">
+                  <span class="degrau-nome">Voltar</span>
+                  <span class="degrau-sub" id="sub-4">Indica uma amiga</span>
+                </span>
+              </span>
+              <span class="degrau-lado">
+                <span class="degrau-check" aria-hidden="true">✓</span>
+              </span>
+            </button>
+          </li>
+        </ol>
+
+        <div class="funil-retorno" id="funil-retorno">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+            <path d="M3 3v5h5" />
+          </svg>
+          <span id="funil-retorno-txt">Quando ela volta, traz uma amiga para o começo do caminho.</span>
+        </div>
+      </div>
+    </div>
+    </div>
+    <p class="mt-5 text-sm text-cinza">Negócio, nomes e conversas inventados para mostrar o caminho.</p>
+  </div>
+</section>
+<script>
+  // @ts-nocheck
+  (() => {
+    const RAIZ = document.getElementById('jc');
+    const SVG = {
+      instagram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>',
+      facebook: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M14 8h-1.5A2.5 2.5 0 0 0 10 10.5V21"/><path d="M8 14h6"/></svg>',
+      google: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 12h9"/><path d="M17.5 6.8A8.5 8.5 0 1 0 20 15"/></svg>',
+      whatsapp: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.4-4A8 8 0 1 1 8.6 19L4 20Z"/><path d="M9.5 9.5c.3 2 2.4 4.2 4.5 4.5l1.3-1.1 2 .8-.6 1.5c-.4.7-1.4 1-2.4.8-3-.7-5.6-3.3-6.3-6.3-.2-1 .1-2 .8-2.4L10.3 7l.8 2-1.6.5Z"/></svg>',
+      coracao: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7-4.5-9-8.8C1.4 8.3 3.8 5 7.3 5c2 0 3.7 1.1 4.7 2.7C13 6.1 14.7 5 16.7 5 20.2 5 22.6 8.3 21 11.7c-2 4.3-9 8.8-9 8.8Z"/></svg>',
+      salvar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12a1 1 0 0 1 1 1v16l-7-4.2L5 21V5a1 1 0 0 1 1-1Z"/></svg>',
+      enviar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="m13 6 6 6-6 6"/></svg>',
+      site: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>',
+      loja: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h16v10H4z"/><path d="M3 10l2-5h14l2 5"/><path d="M9 20v-6h6v6"/></svg>'
+    };
+
+    const HISTORIAS = {
+      organico: {
+        subEtapas: ['Descobre no feed', 'Olha o perfil', 'Chama no WhatsApp', 'Paga no balcão', 'Indica uma amiga'],
+        etapas: [
+          {
+            titulo: '1. Conhecer',
+            agencia: 'Post que responde à dúvida de quem ainda não segue você.',
+            camila: '<strong>Na tela da Camila:</strong> ela rola o feed do Instagram, para num post sobre café amargo, curte e salva.',
+            redes: [['instagram', 'Instagram']],
+            hora: '09:14',
+            topoEscuro: false,
+            duracao: 6200,
+            rodar: cenaOrganico1
+          },
+          {
+            titulo: '2. Confiar',
+            agencia: 'Perfil organizado com bio clara, destaques e prova de quem já foi.',
+            camila: '<strong>Na tela da Camila:</strong> ela abre o perfil do Café Serra Clara, lê um comentário real e toca em Seguir.',
+            redes: [['instagram', 'Instagram']],
+            hora: '09:16',
+            topoEscuro: false,
+            duracao: 6200,
+            rodar: cenaOrganico2
+          },
+          {
+            titulo: '3. Entrar em contato',
+            agencia: 'Atalho direto do perfil para o WhatsApp, com resposta rápida na conversa.',
+            camila: '<strong>Na tela da Camila:</strong> ela toca no botão da bio, envia a dúvida no WhatsApp e recebe resposta na hora.',
+            redes: [['whatsapp', 'WhatsApp']],
+            hora: '09:18',
+            topoEscuro: true,
+            duracao: 6400,
+            rodar: cenaOrganico3
+          },
+          {
+            titulo: '4. Comprar',
+            agencia: 'Atendimento que tira a dúvida e leva o cliente até o balcão.',
+            camila: '<strong>Na tela da Camila:</strong> com a mesa confirmada, ela vai à cafeteria e paga o pedido no balcão.',
+            redes: [['loja', 'Balcão']],
+            hora: '10:22',
+            topoEscuro: true,
+            duracao: 6000,
+            rodar: (v) => cenaCompra(v, 'Sábado, 10h')
+          },
+          {
+            titulo: '5. Voltar',
+            agencia: 'Conteúdo frequente que traz quem já comprou de volta com indicação.',
+            camila: '<strong>Dias depois:</strong> Camila vê um story de lote novo, responde e marca uma amiga para começar o mesmo caminho.',
+            redes: [['instagram', 'Instagram']],
+            hora: '16:40',
+            topoEscuro: true,
+            duracao: 6400,
+            rodar: cenaOrganico5
+          }
+        ]
+      },
+      pago: {
+        subEtapas: ['Vê o anúncio', 'Entra no site', 'Chama no WhatsApp', 'Paga no balcão', 'Volta com amiga'],
+        etapas: [
+          {
+            titulo: '1. Conhecer',
+            agencia: 'Anúncio certo para quem está por perto e pronto para conhecer você.',
+            camila: '<strong>Na tela da Camila:</strong> aparece um anúncio com a etiqueta Patrocinado. Pode vir de Instagram, Facebook ou Google.',
+            redes: [['instagram', 'Instagram'], ['facebook', 'Facebook'], ['google', 'Google']],
+            hora: '08:42',
+            topoEscuro: false,
+            duracao: 6400,
+            rodar: cenaPago1
+          },
+          {
+            titulo: '2. Confiar',
+            agencia: 'Página rápida com fotos reais, cardápio, avaliações e endereço.',
+            camila: '<strong>Na tela da Camila:</strong> ao tocar no anúncio, ela cai no site com fotos, cardápio, notas e endereço.',
+            redes: [['site', 'Site da cafeteria']],
+            hora: '08:43',
+            topoEscuro: false,
+            duracao: 6400,
+            rodar: cenaPago2
+          },
+          {
+            titulo: '3. Entrar em contato',
+            agencia: 'Conversa pronta no WhatsApp para responder na hora sem perder o interesse.',
+            camila: '<strong>Na tela da Camila:</strong> ela toca em Chamar no WhatsApp, pergunta pela mesa de sábado e recebe resposta imediata.',
+            redes: [['whatsapp', 'WhatsApp']],
+            hora: '08:45',
+            topoEscuro: true,
+            duracao: 6400,
+            rodar: cenaPago3
+          },
+          {
+            titulo: '4. Comprar',
+            agencia: 'Confirmação simples que transforma o clique do anúncio em venda real.',
+            camila: '<strong>Na tela da Camila:</strong> mesa confirmada para sábado e o pedido pago no balcão.',
+            redes: [['loja', 'Balcão']],
+            hora: '10:35',
+            topoEscuro: true,
+            duracao: 6000,
+            rodar: (v) => cenaCompra(v, 'Sábado, 10h30')
+          },
+          {
+            titulo: '5. Voltar',
+            agencia: 'Campanha para quem já comprou voltar e trazer mais gente junto.',
+            camila: '<strong>Dias depois:</strong> Camila recebe uma oferta para quem já comprou, chama a amiga e volta com ela.',
+            redes: [['instagram', 'Instagram'], ['facebook', 'Facebook'], ['google', 'Google']],
+            hora: '11:15',
+            topoEscuro: true,
+            duracao: 6400,
+            rodar: cenaPago5
+          }
+        ]
+      }
+    };
+
+    const CAMADA = document.getElementById('telas-camada');
+    const MOLDURA = document.getElementById('tela-moldura');
+    const DEDO = document.getElementById('dedo');
+    const RELOGIO = document.getElementById('relogio-celular');
+    const BTN_ORG = document.getElementById('btn-organico');
+    const BTN_PAGO = document.getElementById('btn-pago');
+    const BTN_PAUSAR = document.getElementById('btn-pausar');
+    const BTN_RECOMECAR = document.getElementById('btn-recomecar');
+    const INFO_BLOCO = document.getElementById('info-bloco');
+    const EL_NUM = document.getElementById('etapa-numero');
+    const EL_REDES = document.getElementById('etapa-redes');
+    const EL_TITULO = document.getElementById('etapa-titulo');
+    const EL_AGENCIA = document.getElementById('etapa-agencia');
+    const EL_CAMILA = document.getElementById('camila-nota');
+    const BARRA_TEMPO = document.getElementById('barra-tempo-fill');
+    const QUADS_FUNIL = document.getElementById('quads-funil');
+    const FUNIL_RETORNO = document.getElementById('funil-retorno');
+    const DEGRAUS = Array.from(document.querySelectorAll('.degrau'));
+
+    const reduzMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const FIM = Symbol('FIM');
+
+    const estado = {
+      modo: RAIZ.dataset.modo === 'pago' ? 'pago' : 'organico',
+      etapa: 0,
+      pausa: false,
+      visivel: false,
+      vez: 0,
+      rapido: false,
+      animBarra: null,
+      animFundoDegrau: null,
+      timerInfo: null
+    };
+
+    function criarEl(html) {
+      const box = document.createElement('div');
+      box.innerHTML = html.trim();
+      return box.firstElementChild;
+    }
+
+    const dorme = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+    async function esperar(ms, vezAtual) {
+      if (vezAtual !== estado.vez) throw FIM;
+      if (estado.rapido) return;
+      let decorrido = 0;
+      let ultimo = performance.now();
+      while (decorrido < ms) {
+        await dorme(32);
+        if (vezAtual !== estado.vez) throw FIM;
+        const agora = performance.now();
+        if (!estado.pausa && estado.visivel) {
+          decorrido += agora - ultimo;
+        }
+        ultimo = agora;
+      }
+    }
+
+    function limparDedo() {
+      DEDO.classList.remove('visivel', 'tocando');
+    }
+
+    async function tocarEm(alvo, vezAtual, pausaAntes = 550) {
+      const el = typeof alvo === 'string' ? CAMADA.lastElementChild?.querySelector(alvo) : alvo;
+      if (!el) return;
+      if (estado.rapido || reduzMovimento) {
+        el.classList.add('apertado');
+        return;
+      }
+      const mRect = MOLDURA.getBoundingClientRect();
+      const aRect = el.getBoundingClientRect();
+      const x = aRect.left - mRect.left + aRect.width * 0.52;
+      const y = aRect.top - mRect.top + aRect.height * 0.52;
+      DEDO.style.transform = `translate(${x}px, ${y}px)`;
+      DEDO.classList.add('visivel');
+      await esperar(pausaAntes, vezAtual);
+      DEDO.classList.add('tocando');
+      el.classList.add('apertado');
+      await esperar(360, vezAtual);
+      el.classList.remove('apertado');
+      DEDO.classList.remove('tocando', 'visivel');
+    }
+
+    async function digitarTexto(el, texto, vezAtual, passoMs = 34) {
+      if (!el) return;
+      if (estado.rapido || reduzMovimento) {
+        el.textContent = texto;
+        return;
+      }
+      for (let i = 1; i <= texto.length; i += 2) {
+        el.textContent = texto.slice(0, i + 1);
+        await esperar(passoMs, vezAtual);
+      }
+      el.textContent = texto;
+    }
+
+    function montarTela(el, animarEntrada = true) {
+      const anterior = CAMADA.lastElementChild;
+      CAMADA.appendChild(el);
+      if (animarEntrada && !estado.rapido && !reduzMovimento) {
+        el.classList.add('tela-entra');
+        if (anterior) {
+          setTimeout(() => {
+            if (anterior.parentNode === CAMADA && CAMADA.lastElementChild !== anterior) {
+              anterior.remove();
+            }
+          }, 480);
+        }
+      } else if (anterior && anterior !== el) {
+        anterior.remove();
+      }
+    }
+
+    function atualizarAnimacoesPausa() {
+      const acao = estado.pausa || !estado.visivel ? 'pause' : 'play';
+      [estado.animBarra, estado.animFundoDegrau].forEach((anim) => {
+        if (anim && anim.playState !== 'finished') {
+          anim[acao]();
+        }
+      });
+      CAMADA.querySelectorAll('*').forEach((node) => {
+        node.getAnimations().forEach((anim) => {
+          if (anim.playState !== 'finished') {
+            anim[acao]();
+          }
+        });
+      });
+    }
+
+    function atualizarUIControles() {
+      BTN_ORG.setAttribute('aria-pressed', String(estado.modo === 'organico'));
+      BTN_PAGO.setAttribute('aria-pressed', String(estado.modo === 'pago'));
+      BTN_PAUSAR.setAttribute('aria-pressed', String(estado.pausa));
+      BTN_PAUSAR.textContent = estado.pausa ? 'Continuar' : 'Pausar';
+      if (reduzMovimento) {
+        BTN_PAUSAR.hidden = true;
+      }
+    }
+
+    function atualizarPainelEEtapa(indice, completoInstantaneo = false) {
+      const historia = HISTORIAS[estado.modo];
+      const etapa = historia.etapas[indice];
+
+      RELOGIO.textContent = etapa.hora;
+      MOLDURA.classList.toggle('topo-escuro', etapa.topoEscuro);
+
+      EL_NUM.textContent = `Etapa ${indice + 1} de 5`;
+      EL_REDES.innerHTML = etapa.redes
+        .map(([ic, nome]) => `<span class="rede-pill">${SVG[ic]}<span>${nome}</span></span>`)
+        .join('');
+
+      clearTimeout(estado.timerInfo);
+      if (!estado.rapido && !reduzMovimento) {
+        const vezSnapshot = estado.vez;
+        INFO_BLOCO.classList.add('trocando');
+        estado.timerInfo = setTimeout(() => {
+          if (vezSnapshot !== estado.vez) return;
+          EL_TITULO.textContent = etapa.titulo;
+          EL_AGENCIA.textContent = etapa.agencia;
+          INFO_BLOCO.classList.remove('trocando');
+        }, 140);
+      } else {
+        INFO_BLOCO.classList.remove('trocando');
+        EL_TITULO.textContent = etapa.titulo;
+        EL_AGENCIA.textContent = etapa.agencia;
+      }
+
+      EL_CAMILA.innerHTML = etapa.camila;
+
+      historia.subEtapas.forEach((txt, k) => {
+        const sub = document.getElementById(`sub-${k}`);
+        if (sub) sub.textContent = txt;
+      });
+
+      if (estado.animBarra) estado.animBarra.cancel();
+      if (estado.animFundoDegrau) estado.animFundoDegrau.cancel();
+
+      DEGRAUS.forEach((btn, k) => {
+        btn.setAttribute('aria-pressed', String(k === indice));
+        const fill = btn.querySelector('.degrau-fill');
+        if (k < indice) {
+          btn.dataset.estado = 'concluido';
+          fill.style.transform = 'scaleX(1)';
+        } else if (k === indice) {
+          btn.dataset.estado = completoInstantaneo ? 'concluido' : 'ativo';
+          fill.style.transform = completoInstantaneo ? 'scaleX(1)' : 'scaleX(0)';
+        } else {
+          btn.dataset.estado = 'pendente';
+          fill.style.transform = 'scaleX(0)';
+        }
+      });
+
+      QUADS_FUNIL.classList.toggle('visivel', indice >= 3);
+      FUNIL_RETORNO.classList.toggle('ativo', indice === 4);
+
+      if (completoInstantaneo || reduzMovimento) {
+        BARRA_TEMPO.style.transform = 'scaleX(1)';
+      } else {
+        BARRA_TEMPO.style.transform = 'scaleX(0)';
+        estado.animBarra = BARRA_TEMPO.animate(
+          [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }],
+          { duration: etapa.duracao, easing: 'linear', fill: 'forwards' }
+        );
+        const fillAtivo = DEGRAUS[indice].querySelector('.degrau-fill');
+        estado.animFundoDegrau = fillAtivo.animate(
+          [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }],
+          { duration: etapa.duracao, easing: 'linear', fill: 'forwards' }
+        );
+        if (estado.pausa || !estado.visivel) {
+          estado.animBarra.pause();
+          estado.animFundoDegrau.pause();
+        }
+      }
+    }
+
+    /* ---------------- CENAS ---------------- */
+
+    async function cenaOrganico1(v) {
+      const tela = criarEl(`
+        <div class="tela">
+          <div class="app-topo">
+            <span class="app-marca">${SVG.instagram}<span>Instagram</span></span>
+            <span class="app-sub">Para você</span>
+          </div>
+          <div class="feed-lista">
+            <div class="feed-trilho">
+              <div class="post-anterior">
+                <div class="post-anterior-foto"></div>
+                <strong>@luzia.casa</strong> · Manhã tranquila na varanda
+              </div>
+              <article class="post-card">
+                <div class="post-cabecalho">
+                  <div class="post-autor">
+                    <img class="post-avatar" src="/demo/sites/cafe/img/o4.webp" alt="Café Serra Clara">
+                    <div>
+                      <div class="post-nome">cafeserraclara</div>
+                      <div class="post-local">Cafeteria artesanal</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="post-foto-wrap">
+                  <img src="/demo/sites/cafe/img/coando.webp" alt="Café sendo coado na hora">
+                </div>
+                <div class="post-acoes">
+                  <div class="post-acoes-esq">
+                    <span class="icon-btn btn-curtir">${SVG.coracao}<span class="qtd-curtidas">141</span></span>
+                  </div>
+                  <span class="icon-btn btn-salvar">${SVG.salvar}<span>Salvar</span></span>
+                </div>
+                <div class="post-texto">
+                  <h4 class="post-titulo">3 erros que deixam seu café amargo</h4>
+                  <p class="post-legenda">Água fervendo demais, moagem errada e filtro sem escaldar.</p>
+                </div>
+              </article>
+            </div>
+            <div class="toast-salvo"><span>Salvo na sua coleção</span><span>✓</span></div>
+          </div>
+        </div>
+      `);
+
+      montarTela(tela, false);
+      const trilho = tela.querySelector('.feed-trilho');
+      const btnCurtir = tela.querySelector('.btn-curtir');
+      const qtd = tela.querySelector('.qtd-curtidas');
+      const btnSalvar = tela.querySelector('.btn-salvar');
+      const toast = tela.querySelector('.toast-salvo');
+
+      if (estado.rapido || reduzMovimento) {
+        trilho.style.transform = 'translateY(-136px)';
+        btnCurtir.classList.add('curtido');
+        qtd.textContent = '142';
+        btnSalvar.classList.add('salvo');
+        toast.classList.add('visivel');
+        return;
+      }
+
+      await esperar(550, v);
+      trilho.style.transform = 'translateY(-136px)';
+      await esperar(1850, v);
+
+      await tocarEm(btnCurtir, v, 500);
+      btnCurtir.classList.add('curtido');
+      qtd.textContent = '142';
+      await esperar(950, v);
+
+      await tocarEm(btnSalvar, v, 500);
+      btnSalvar.classList.add('salvo');
+      toast.classList.add('visivel');
+      await esperar(1400, v);
+    }
+
+    async function cenaOrganico2(v) {
+      const tela = criarEl(`
+        <div class="tela">
+          <div class="app-topo">
+            <span class="app-marca">${SVG.instagram}<span>Instagram</span></span>
+            <span class="app-sub">@cafeserraclara</span>
+          </div>
+          <div class="perfil-corpo">
+            <div class="perfil-cabecalho">
+              <img class="perfil-avatar" src="/demo/sites/cafe/img/o4.webp" alt="Café Serra Clara">
+              <div class="perfil-dados">
+                <h4>Café Serra Clara</h4>
+                <p>Cafés especiais e brunch · Centro</p>
+              </div>
+            </div>
+            <p class="perfil-bio">Coado na hora, grãos da serra e pão quente.<br>Terça a domingo, 8h às 19h.</p>
+            <div class="perfil-botoes">
+              <span class="btn-seguir">Seguir</span>
+              <span class="btn-bio-zap">${SVG.whatsapp}<span>WhatsApp</span></span>
+            </div>
+            <div class="destaques">
+              <div class="destaque-item"><img src="/demo/sites/cafe/img/o1.webp" alt="Origem"><span>Origem</span></div>
+              <div class="destaque-item"><img src="/demo/sites/cafe/img/o2.webp" alt="Serra"><span>Serra</span></div>
+              <div class="destaque-item"><img src="/demo/sites/cafe/img/o3.webp" alt="Torra"><span>Torra</span></div>
+            </div>
+            <div class="grade-fotos">
+              <img src="/demo/sites/cafe/img/coando.webp" alt="Coado">
+              <img src="/demo/sites/cafe/img/o4.webp" alt="Xícara">
+              <img src="/demo/sites/cafe/img/o2.webp" alt="Secagem">
+            </div>
+            <div class="comentario-prova">
+              <strong>@juliana.m:</strong> Melhor coado e pão de queijo da cidade. Atendimento sempre acolhedor.
+            </div>
+          </div>
+        </div>
+      `);
+
+      montarTela(tela, true);
+      const btnSeguir = tela.querySelector('.btn-seguir');
+
+      if (estado.rapido || reduzMovimento) {
+        btnSeguir.classList.add('seguindo');
+        btnSeguir.textContent = 'Seguindo ✓';
+        return;
+      }
+
+      await esperar(2700, v);
+      await tocarEm(btnSeguir, v, 550);
+      btnSeguir.classList.add('seguindo');
+      btnSeguir.textContent = 'Seguindo ✓';
+      await esperar(2100, v);
+    }
+
+    async function cenaOrganico3(v) {
+      if (!estado.rapido && !reduzMovimento) {
+        const perfilBtn = criarEl(`
+          <div class="tela">
+            <div class="app-topo">
+              <span class="app-marca">${SVG.instagram}<span>Instagram</span></span>
+              <span class="app-sub">@cafeserraclara</span>
+            </div>
+            <div class="perfil-corpo">
+              <div class="perfil-cabecalho">
+                <img class="perfil-avatar" src="/demo/sites/cafe/img/o4.webp" alt="Café Serra Clara">
+                <div class="perfil-dados">
+                  <h4>Café Serra Clara</h4>
+                  <p>Cafés especiais e brunch · Centro</p>
+                </div>
+              </div>
+              <p class="perfil-bio">Coado na hora, grãos da serra e pão quente.<br>Terça a domingo, 8h às 19h.</p>
+              <div class="perfil-botoes">
+                <span class="btn-seguir seguindo">Seguindo ✓</span>
+                <span class="btn-bio-zap">${SVG.whatsapp}<span>WhatsApp</span></span>
+              </div>
+              <div class="destaques">
+                <div class="destaque-item"><img src="/demo/sites/cafe/img/o1.webp" alt="Origem"><span>Origem</span></div>
+                <div class="destaque-item"><img src="/demo/sites/cafe/img/o2.webp" alt="Serra"><span>Serra</span></div>
+                <div class="destaque-item"><img src="/demo/sites/cafe/img/o3.webp" alt="Torra"><span>Torra</span></div>
+              </div>
+              <div class="grade-fotos">
+                <img src="/demo/sites/cafe/img/coando.webp" alt="Coado">
+                <img src="/demo/sites/cafe/img/o4.webp" alt="Xícara">
+                <img src="/demo/sites/cafe/img/o2.webp" alt="Secagem">
+              </div>
+            </div>
+          </div>
+        `);
+        montarTela(perfilBtn, false);
+        await esperar(400, v);
+        await tocarEm(perfilBtn.querySelector('.btn-bio-zap'), v, 500);
+      }
+      await cenaWhatsApp(v, 'Oi! Vi o post de vocês. Têm mesa para sábado?', 'Oi, Camila! Temos mesa sim para sábado de manhã. Posso reservar para vocês?', true);
+    }
+
+    async function cenaPago1(v) {
+      const tela = criarEl(`
+        <div class="tela">
+          <div class="app-topo">
+            <span class="app-marca">${SVG.instagram}<span>Anúncio</span></span>
+            <span class="tag-patrocinado">Patrocinado</span>
+          </div>
+          <div class="origens-ad">
+            <span class="origens-label">Pode chegar por estas redes:</span>
+            <div class="origens-lista">
+              <span class="origem-chip ativa">${SVG.instagram}<span>Instagram</span></span>
+              <span class="origem-chip">${SVG.facebook}<span>Facebook</span></span>
+              <span class="origem-chip">${SVG.google}<span>Google</span></span>
+            </div>
+          </div>
+          <div class="feed-lista">
+            <div class="post-card">
+              <div class="post-cabecalho">
+                <div class="post-autor">
+                  <img class="post-avatar" src="/demo/sites/cafe/img/o4.webp" alt="Café Serra Clara">
+                  <div>
+                    <div class="post-nome">Café Serra Clara</div>
+                    <div class="post-local">Patrocinado · Perto de você</div>
+                  </div>
+                </div>
+              </div>
+              <div class="post-foto-wrap" style="height: 158px;">
+                <img src="/demo/sites/cafe/img/o4.webp" alt="Café da manhã na mesa de madeira">
+              </div>
+              <div class="post-texto" style="padding-top: 10px;">
+                <h4 class="post-titulo">Café da manhã completo perto de você</h4>
+                <p class="post-legenda">Coado na hora, pão artesanal e ambiente tranquilo para começar o dia.</p>
+              </div>
+              <div class="cta-ad">
+                <span>Ver cardápio e local</span>
+                <span>→</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      `);
+
+      montarTela(tela, false);
+      const chips = Array.from(tela.querySelectorAll('.origem-chip'));
+      const cta = tela.querySelector('.cta-ad');
+
+      if (estado.rapido || reduzMovimento) {
+        chips.forEach((c) => c.classList.add('ativa'));
+        return;
+      }
+
+      await esperar(1350, v);
+      chips[0].classList.remove('ativa');
+      chips[1].classList.add('ativa');
+      await esperar(1350, v);
+      chips[1].classList.remove('ativa');
+      chips[2].classList.add('ativa');
+      await esperar(1250, v);
+      chips.forEach((c) => c.classList.add('ativa'));
+      await tocarEm(cta, v, 550);
+      await esperar(1100, v);
+    }
+
+    async function cenaPago2(v) {
+      const tela = criarEl(`
+        <div class="tela">
+          <div class="browser-bar">
+            <div class="url-pill">${SVG.google}<span>cafeserraclara.com.br</span></div>
+          </div>
+          <div class="site-janela">
+            <div class="site-trilho">
+              <div class="site-hero">
+                <img src="/demo/sites/cafe/img/coando.webp" alt="Café Serra Clara">
+              </div>
+              <div class="site-hero-faixa">
+                <h4>Café Serra Clara</h4>
+                <p>Cafeteria artesanal no Centro · Ter a dom, 8h às 19h</p>
+              </div>
+              <div class="site-sec">
+                <h5 class="site-sec-titulo">Cardápio</h5>
+                <div class="cardapio-lista">
+                  <div class="cardapio-item">
+                    <img src="/demo/sites/cafe/img/o4.webp" alt="Café da manhã completo">
+                    <div class="cardapio-item-txt">
+                      <strong>Café da manhã completo</strong>
+                      <span>Coado, pão na chapa e frutas · R$ 38</span>
+                    </div>
+                  </div>
+                  <div class="cardapio-item">
+                    <img src="/demo/sites/cafe/img/p1.webp" alt="Pacote café serra" style="object-fit: contain; background: #fff;">
+                    <div class="cardapio-item-txt">
+                      <strong>Grãos da Serra · 250 g</strong>
+                      <span>Torra média doce para levar · R$ 42</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="site-sec">
+                <h5 class="site-sec-titulo">Avaliações</h5>
+                <div class="avaliacao-card">
+                  <div class="estrelas" aria-label="Cinco estrelas">★★★★★</div>
+                  "Café cheiroso, mesa confortável e atendimento muito atencioso." Por Marcos R.
+                </div>
+              </div>
+              <div class="site-sec">
+                <h5 class="site-sec-titulo">Endereço</h5>
+                <div class="endereco-card">Rua das Palmeiras, 184 · Centro</div>
+              </div>
+            </div>
+            <div class="site-cta-fixo">${SVG.whatsapp}<span>Chamar no WhatsApp</span></div>
+          </div>
+        </div>
+      `);
+
+      montarTela(tela, true);
+      const trilho = tela.querySelector('.site-trilho');
+      const cta = tela.querySelector('.site-cta-fixo');
+
+      if (estado.rapido || reduzMovimento) {
+        trilho.style.transform = 'translateY(-195px)';
+        return;
+      }
+
+      await esperar(1350, v);
+      trilho.style.transform = 'translateY(-195px)';
+      await esperar(2400, v);
+      await tocarEm(cta, v, 550);
+      await esperar(1150, v);
+    }
+
+    async function cenaPago3(v) {
+      await cenaWhatsApp(v, 'Oi! Vi o anúncio de vocês. Têm mesa para sábado?', 'Oi, Camila! Temos mesa disponível sim. Prefere às 9h30 ou às 10h30?', false);
+    }
+
+    async function cenaWhatsApp(v, msgCamila, msgLoja, compacto = false) {
+      const tela = criarEl(`
+        <div class="tela zap-tela">
+          <div class="zap-topo">
+            <img src="/demo/sites/cafe/img/o4.webp" alt="Café Serra Clara">
+            <div class="zap-topo-info">
+              <strong>Café Serra Clara</strong>
+              <span>responde na hora</span>
+            </div>
+            <span class="zap-marca">${SVG.whatsapp}<span>WhatsApp</span></span>
+          </div>
+          <div class="zap-conversa"></div>
+          <div class="zap-rodape">
+            <div class="zap-input">Mensagem</div>
+            <div class="zap-enviar">${SVG.enviar}</div>
+          </div>
+        </div>
+      `);
+
+      montarTela(tela, true);
+      const conversa = tela.querySelector('.zap-conversa');
+      const input = tela.querySelector('.zap-input');
+      const btnEnviar = tela.querySelector('.zap-enviar');
+
+      if (estado.rapido || reduzMovimento) {
+        conversa.appendChild(criarEl(`<p class="bolha cliente">${msgCamila}<span class="zap-check">✓✓</span></p>`));
+        conversa.appendChild(criarEl(`<p class="bolha loja">${msgLoja}</p>`));
+        return;
+      }
+
+      await esperar(compacto ? 500 : 750, v);
+      input.classList.add('ativo');
+      await digitarTexto(input, msgCamila, v, compacto ? 28 : 34);
+      await tocarEm(btnEnviar, v, 320);
+      input.classList.remove('ativo');
+      input.textContent = 'Mensagem';
+
+      conversa.appendChild(criarEl(`<p class="bolha cliente">${msgCamila}<span class="zap-check">✓✓</span></p>`));
+      await esperar(480, v);
+
+      const dots = criarEl('<div class="digitando-dots"><i></i><i></i><i></i></div>');
+      conversa.appendChild(dots);
+      await esperar(1000, v);
+      dots.remove();
+
+      conversa.appendChild(criarEl(`<p class="bolha loja">${msgLoja}</p>`));
+      await esperar(1600, v);
+    }
+
+    async function cenaCompra(v, horarioMesa = 'Sábado, 10h') {
+      const tela = criarEl(`
+        <div class="tela balcao-tela">
+          <div class="balcao-etiqueta">
+            <span>Mesa confirmada · ${horarioMesa}</span>
+          </div>
+          <div class="balcao-foto">
+            <img src="/demo/sites/cafe/img/o4.webp" alt="Xícara de café na mesa">
+          </div>
+          <div class="balcao-recibo">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <h4>Pedido pago no balcão</h4>
+              <div class="quads-marca" id="quads-tela">
+                <i class="quad-marca"></i>
+                <i class="quad-marca"></i>
+                <i class="quad-marca"></i>
+              </div>
+            </div>
+            <div class="recibo-linha"><span>2 cafés coados da serra</span><span>R$ 24,00</span></div>
+            <div class="recibo-linha"><span>2 pães de queijo na chapa</span><span>R$ 24,00</span></div>
+            <div class="recibo-total"><span>Total pago no balcão</span><span>R$ 48,00</span></div>
+          </div>
+          <div class="selo-pago">
+            <span>Bom café, Camila!</span>
+            <span class="quads-marca visivel">
+              <i class="quad-marca"></i>
+              <i class="quad-marca"></i>
+              <i class="quad-marca"></i>
+            </span>
+          </div>
+        </div>
+      `);
+
+      montarTela(tela, true);
+      const selo = tela.querySelector('.selo-pago');
+      const quadsTela = tela.querySelector('#quads-tela');
+
+      if (estado.rapido || reduzMovimento) {
+        selo.classList.add('visivel');
+        quadsTela.classList.add('visivel');
+        return;
+      }
+
+      await esperar(1600, v);
+      quadsTela.classList.add('visivel');
+      await esperar(650, v);
+      selo.classList.add('visivel');
+      await esperar(2800, v);
+    }
+
+    async function cenaOrganico5(v) {
+      const tela = criarEl(`
+        <div class="tela story-tela">
+          <img class="story-fundo" src="/demo/sites/cafe/img/o3.webp" alt="Torra fresca de café">
+          <div class="story-grad"></div>
+          <div class="story-topo">
+            <div class="story-progresso"><i></i></div>
+            <div class="story-autor-linha">
+              <div class="story-autor">
+                <img src="/demo/sites/cafe/img/o4.webp" alt="Café Serra Clara">
+                <span>cafeserraclara</span>
+              </div>
+              <span class="dias-depois">Dias depois</span>
+            </div>
+            <span class="rede-pill" style="align-self:flex-start;">${SVG.instagram}<span>Instagram Story</span></span>
+          </div>
+
+          <div class="story-cartao">
+            <h4>Torra fresca chegou hoje</h4>
+            <p>Lote novo da serra no balcão e em pacotes para casa.</p>
+            <div class="story-produtos">
+              <img src="/demo/sites/cafe/img/p3.webp" alt="Pacote verde">
+              <img src="/demo/sites/cafe/img/p1.webp" alt="Pacote amarelo">
+            </div>
+          </div>
+
+          <div class="story-resposta-box">
+            <div class="story-input-row">
+              <div class="story-input">Responder ao story...</div>
+              <div class="story-enviar">Enviar</div>
+            </div>
+            <div class="retorno-chip">@bianca.s foi marcada e começou o mesmo caminho.</div>
+          </div>
+        </div>
+      `);
+
+      montarTela(tela, true);
+      const prog = tela.querySelector('.story-progresso');
+      const input = tela.querySelector('.story-input');
+      const btnEnviar = tela.querySelector('.story-enviar');
+      const chip = tela.querySelector('.retorno-chip');
+
+      if (estado.rapido || reduzMovimento) {
+        prog.classList.add('cheio');
+        input.textContent = 'Amei sábado! @bianca.s vamos nesse fim de semana?';
+        chip.classList.add('visivel');
+        return;
+      }
+
+      await esperar(550, v);
+      prog.classList.add('cheio');
+      await esperar(1250, v);
+      await digitarTexto(input, 'Amei sábado! @bianca.s vamos nesse fim de semana?', v, 32);
+      await tocarEm(btnEnviar, v, 400);
+      chip.classList.add('visivel');
+      await esperar(2100, v);
+    }
+
+    async function cenaPago5(v) {
+      const tela = criarEl(`
+        <div class="tela story-tela">
+          <img class="story-fundo" src="/demo/sites/cafe/img/coando.webp" alt="Café coado">
+          <div class="story-grad"></div>
+          <div class="story-topo">
+            <div class="story-progresso"><i></i></div>
+            <div class="story-autor-linha">
+              <div class="story-autor">
+                <img src="/demo/sites/cafe/img/o4.webp" alt="Café Serra Clara">
+                <span>Café Serra Clara</span>
+              </div>
+              <span class="dias-depois">Dias depois</span>
+            </div>
+            <span class="tag-patrocinado" style="align-self:flex-start;">Oferta para quem já comprou</span>
+          </div>
+
+          <div class="story-cartao">
+            <h4>Volte com uma amiga no sábado</h4>
+            <p>Convite especial para quem já conhece a casa: dois coados especiais e bolo da serra.</p>
+            <div class="story-produtos">
+              <img src="/demo/sites/cafe/img/p2.webp" alt="Pacote vermelho">
+              <img src="/demo/sites/cafe/img/p3.webp" alt="Pacote verde">
+            </div>
+          </div>
+
+          <div class="story-resposta-box">
+            <div class="story-input-row">
+              <div class="story-input">Chamar alguém para ir junto...</div>
+              <div class="story-enviar">Convidar</div>
+            </div>
+            <div class="retorno-chip">Camila voltou ao balcão e trouxe a Bianca junto.</div>
+          </div>
+        </div>
+      `);
+
+      montarTela(tela, true);
+      const prog = tela.querySelector('.story-progresso');
+      const input = tela.querySelector('.story-input');
+      const btnEnviar = tela.querySelector('.story-enviar');
+      const chip = tela.querySelector('.retorno-chip');
+
+      if (estado.rapido || reduzMovimento) {
+        prog.classList.add('cheio');
+        input.textContent = 'Bora sábado, @bianca.s? Tem convite para duas.';
+        chip.classList.add('visivel');
+        return;
+      }
+
+      await esperar(550, v);
+      prog.classList.add('cheio');
+      await esperar(1250, v);
+      await digitarTexto(input, 'Bora sábado, @bianca.s? Tem convite para duas.', v, 34);
+      await tocarEm(btnEnviar, v, 400);
+      chip.classList.add('visivel');
+      await esperar(2200, v);
+    }
+
+    /* ---------------- CONTROLADOR ---------------- */
+
+    async function executarDe(indiceInicial, { paradoNoFim = false } = {}) {
+      const v = ++estado.vez;
+      limparDedo();
+      CAMADA.innerHTML = '';
+
+      if (paradoNoFim || reduzMovimento) {
+        estado.etapa = indiceInicial;
+        estado.pausa = paradoNoFim;
+        estado.rapido = true;
+        atualizarUIControles();
+        atualizarPainelEEtapa(indiceInicial, true);
+        await HISTORIAS[estado.modo].etapas[indiceInicial].rodar(v);
+        estado.rapido = false;
+        return;
+      }
+
+      estado.rapido = false;
+      atualizarUIControles();
+
+      try {
+        let i = indiceInicial;
+        while (true) {
+          estado.etapa = i;
+          atualizarPainelEEtapa(i, false);
+          await HISTORIAS[estado.modo].etapas[i].rodar(v);
+          DEGRAUS[i].dataset.estado = 'concluido';
+          DEGRAUS[i].querySelector('.degrau-fill').style.transform = 'scaleX(1)';
+          if (i === 4) {
+            await esperar(2200, v);
+            i = 0;
+          } else {
+            i += 1;
+          }
+        }
+      } catch (err) {
+        if (err !== FIM) throw err;
+      }
+    }
+
+    BTN_ORG.addEventListener('click', () => {
+      estado.modo = 'organico';
+      estado.pausa = false;
+      executarDe(0, { paradoNoFim: false });
+    });
+
+    BTN_PAGO.addEventListener('click', () => {
+      estado.modo = 'pago';
+      estado.pausa = false;
+      executarDe(0, { paradoNoFim: false });
+    });
+
+    BTN_PAUSAR.addEventListener('click', () => {
+      if (reduzMovimento) return;
+      estado.pausa = !estado.pausa;
+      atualizarUIControles();
+      atualizarAnimacoesPausa();
+    });
+
+    BTN_RECOMECAR.addEventListener('click', () => {
+      estado.pausa = false;
+      executarDe(0, { paradoNoFim: false });
+    });
+
+    DEGRAUS.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.etapa);
+        estado.pausa = false;
+        executarDe(idx, { paradoNoFim: false });
+      });
+    });
+
+    // so anda quando esta na tela e com a aba aberta
+    let naTela = false;
+    const confereTela = () => {
+      const v = naTela && !document.hidden;
+      if (v === estado.visivel) return;
+      estado.visivel = v;
+      atualizarAnimacoesPausa();
+    };
+    new IntersectionObserver((es) => { naTela = es[es.length - 1].isIntersecting; confereTela(); }, { threshold: 0.35 }).observe(MOLDURA);
+    document.addEventListener('visibilitychange', confereTela);
+    // no celular, os botoes flutuantes saem da frente enquanto a animacao esta na tela
+    new IntersectionObserver((es) => document.body.classList.toggle('dm-vendo', es[es.length - 1].isIntersecting), { rootMargin: '-25% 0px -25% 0px' }).observe(RAIZ);
+    executarDe(0, { paradoNoFim: false });
+  })();
+</script>
+<style is:global>
+  .jc {
+      --verde: #2BE38A;
+      --verde-escuro: #0F7A4A;
+      --preto: #0E1116;
+      --superficie: #1A1F25;
+      --superficie-2: #12161C;
+      --branco: #F4F4EF;
+      --cinza: #9CA3AF;
+      --borda: rgba(244, 244, 239, 0.11);
+      --ease-calmo: cubic-bezier(0.22, 1, 0.36, 1);
+    .controles-topo { margin-bottom: 16px; }
+    @media (max-width: 479px) { .modos { width: 100%; } .modos .btn-modo, .controles-topo > .btn-acao { flex: 1; } }
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+
+
+
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    button:focus-visible {
+      outline: 2px solid var(--verde);
+      outline-offset: 3px;
+    }
+
+
+
+    /* Cabeçalho da seção */
+
+
+
+
+
+
+
+
+
+
+
+
+    .controles-topo {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .modos {
+      display: inline-flex;
+      padding: 4px;
+      border-radius: 999px;
+      background: var(--superficie);
+      border: 1px solid var(--borda);
+      gap: 4px;
+    }
+
+    .btn-modo {
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0 18px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--cinza);
+      transition: background-color 0.35s var(--ease-calmo), color 0.35s var(--ease-calmo);
+    }
+
+    .btn-modo[aria-pressed="true"] {
+      background: var(--verde);
+      color: var(--preto);
+    }
+
+    .btn-acao {
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0 16px;
+      border-radius: 999px;
+      background: var(--superficie);
+      border: 1px solid var(--borda);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--branco);
+      transition: background-color 0.3s var(--ease-calmo), border-color 0.3s var(--ease-calmo), color 0.3s var(--ease-calmo);
+    }
+
+    .btn-acao[aria-pressed="true"] {
+      background: var(--verde-escuro);
+      border-color: var(--verde);
+      color: var(--branco);
+    }
+
+    /* Palco principal em 3 colunas no desktop */
+    .palco {
+      background: var(--superficie);
+      border: 1px solid var(--borda);
+      border-radius: 26px;
+      padding: 22px 26px;
+      display: grid;
+      grid-template-columns: minmax(260px, 1fr) 316px minmax(260px, 1fr);
+      gap: 26px;
+      align-items: center;
+      box-shadow: 0 28px 60px -28px rgba(0, 0, 0, 0.7);
+    }
+
+    /* Coluna esquerda: explicação da etapa */
+    .col-info {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .etapa-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .etapa-numero {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(43, 227, 138, 0.14);
+      border: 1px solid rgba(43, 227, 138, 0.35);
+      color: var(--verde);
+      font-family: var(--font-titulo);
+      font-size: 0.875rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .etapa-redes {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .rede-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--superficie-2);
+      border: 1px solid var(--borda);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--branco);
+    }
+
+    .rede-pill svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .info-bloco {
+      min-height: 156px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      transition: opacity 0.4s var(--ease-calmo), transform 0.4s var(--ease-calmo);
+    }
+
+    .info-bloco.trocando {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+
+    .etapa-titulo {
+      margin: 0;
+      font-family: var(--font-titulo);
+      font-weight: 700;
+      font-size: clamp(1.75rem, 2.5vw, 2.25rem);
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      color: var(--branco);
+    }
+
+    .etapa-agencia {
+      margin: 12px 0 0;
+      font-size: 1.0625rem;
+      line-height: 1.55;
+      color: var(--branco);
+      font-weight: 500;
+    }
+
+    .camila-nota {
+      background: var(--superficie-2);
+      border: 1px solid var(--borda);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+    }
+
+    .camila-ponto {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--verde);
+      margin-top: 6px;
+      flex-shrink: 0;
+    }
+
+    .camila-nota p {
+      margin: 0;
+      font-size: 0.9375rem;
+      line-height: 1.5;
+      color: var(--cinza);
+    }
+
+    .camila-nota strong {
+      color: var(--branco);
+      font-weight: 600;
+    }
+
+    .barra-tempo {
+      height: 4px;
+      border-radius: 99px;
+      background: rgba(244, 244, 239, 0.12);
+      overflow: hidden;
+    }
+
+    .barra-tempo-fill {
+      height: 100%;
+      width: 100%;
+      background: var(--verde);
+      transform-origin: left center;
+      transform: scaleX(0);
+    }
+
+    /* Coluna central: celular da Camila */
+    .col-celular {
+      display: flex;
+      justify-content: center;
+    }
+
+    .celular {
+      width: 316px;
+      height: 592px;
+      border-radius: 44px;
+      background: #090B0E;
+      padding: 10px;
+      border: 2px solid #2C333D;
+      box-shadow: 0 36px 70px -24px rgba(0, 0, 0, 0.85);
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .tela-moldura {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 36px;
+      overflow: hidden;
+      background: #F8F8F5;
+      color: #11161D;
+      font-family: var(--font-texto);
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    .status-bar {
+      position: absolute;
+      inset: 0 0 auto;
+      z-index: 20;
+      height: 36px;
+      padding: 10px 20px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+      color: #11161D;
+      pointer-events: none;
+    }
+
+    .tela-moldura.topo-escuro .status-bar {
+      color: #F4F4EF;
+    }
+
+    .ilha {
+      position: absolute;
+      left: 50%;
+      top: 8px;
+      width: 82px;
+      height: 22px;
+      margin-left: -41px;
+      border-radius: 99px;
+      background: #090B0E;
+    }
+
+    .status-icones {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .telas-camada {
+      position: absolute;
+      inset: 0;
+    }
+
+    .tela {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      background: #FFFFFF;
+      color: #11161D;
+      overflow: hidden;
+    }
+
+    .tela img {
+      display: block;
+      object-fit: cover;
+    }
+
+    /* Dedo tocando na tela (apenas transform e opacity) */
+    .dedo {
+      position: absolute;
+      left: -20px;
+      top: -20px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(14, 17, 22, 0.28);
+      border: 2.5px solid #FFFFFF;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+      z-index: 30;
+      opacity: 0;
+      transform: translate(160px, 520px);
+      pointer-events: none;
+      transition: transform 0.85s var(--ease-calmo), opacity 0.35s var(--ease-calmo);
+    }
+
+    .dedo.visivel {
+      opacity: 1;
+    }
+
+    .dedo::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 2.5px solid var(--verde);
+      opacity: 0;
+      transform: scale(0.7);
+    }
+
+    .dedo.tocando::after {
+      animation: pulso-toque 0.55s var(--ease-calmo) forwards;
+    }
+
+
+
+    .apertado {
+      transform: scale(0.95);
+    }
+
+    /* Telas internas do celular: mínimo 13px em tudo */
+    .app-topo {
+      padding: 42px 14px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #E5E7EB;
+      background: #FFFFFF;
+      flex-shrink: 0;
+    }
+
+    .app-marca {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-titulo);
+      font-weight: 700;
+      font-size: 16px;
+      color: #11161D;
+    }
+
+    .app-marca svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    .app-sub {
+      font-size: 13px;
+      font-weight: 600;
+      color: #4B5563;
+    }
+
+    /* Feed Instagram (Orgânico 1 e Pago 1) */
+    .feed-lista {
+      flex: 1;
+      overflow: hidden;
+      position: relative;
+      background: #FFFFFF;
+    }
+
+    .feed-trilho {
+      display: flex;
+      flex-direction: column;
+      transition: transform 1.25s var(--ease-calmo);
+    }
+
+    .post-anterior {
+      padding: 12px 14px;
+      border-bottom: 8px solid #F3F4F6;
+      color: #4B5563;
+    }
+
+    .post-anterior-foto {
+      height: 92px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #E5E7EB, #D1D5DB);
+      margin-bottom: 8px;
+    }
+
+    .post-card {
+      padding-bottom: 64px;
+    }
+
+    .post-cabecalho {
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .post-autor {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .post-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .post-nome {
+      font-size: 14px;
+      font-weight: 700;
+      color: #11161D;
+      line-height: 1.2;
+    }
+
+    .post-local {
+      font-size: 13px;
+      color: #4B5563;
+      line-height: 1.2;
+    }
+
+    .tag-patrocinado {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #EEF2F6;
+      color: #1F2937;
+      font-size: 13px;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .post-foto-wrap {
+      position: relative;
+      width: 100%;
+      height: 174px;
+      background: #1A1F25;
+      overflow: hidden;
+    }
+
+    .post-foto-wrap img {
+      width: 100%;
+      height: 100%;
+    }
+
+    .post-acoes {
+      padding: 10px 14px 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .post-acoes-esq {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #11161D;
+      padding: 4px 6px;
+      border-radius: 8px;
+      transition: transform 0.2s var(--ease-calmo), color 0.25s var(--ease-calmo);
+    }
+
+    .icon-btn svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .icon-btn.curtido {
+      color: #DC2626;
+    }
+
+    .icon-btn.curtido svg {
+      fill: #DC2626;
+      stroke: #DC2626;
+    }
+
+    .icon-btn.salvo {
+      color: #0F7A4A;
+    }
+
+    .icon-btn.salvo svg {
+      fill: #0F7A4A;
+      stroke: #0F7A4A;
+    }
+
+    .post-texto {
+      padding: 4px 14px 0;
+    }
+
+    .post-titulo {
+      margin: 0;
+      font-family: var(--font-titulo);
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: #11161D;
+    }
+
+    .post-legenda {
+      margin: 5px 0 0;
+      font-size: 13.5px;
+      line-height: 1.4;
+      color: #374151;
+    }
+
+    .toast-salvo {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 14px;
+      background: #0E1116;
+      color: #F4F4EF;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.4s var(--ease-calmo), transform 0.4s var(--ease-calmo);
+    }
+
+    .toast-salvo.visivel {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Faixa das 3 redes no anúncio (Tráfego pago 1) */
+    .origens-ad {
+      padding: 8px 12px;
+      background: #F3F4F6;
+      border-bottom: 1px solid #E5E7EB;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .origens-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #374151;
+    }
+
+    .origens-lista {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .origem-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 1px solid #D1D5DB;
+      font-size: 13px;
+      font-weight: 600;
+      color: #374151;
+      transition: background-color 0.35s var(--ease-calmo), border-color 0.35s var(--ease-calmo), color 0.35s var(--ease-calmo);
+    }
+
+    .origem-chip.ativa {
+      background: #0E1116;
+      border-color: #0E1116;
+      color: #2BE38A;
+    }
+
+    .origem-chip svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    .cta-ad {
+      margin: 10px 14px 0;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: var(--verde-escuro);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: transform 0.2s var(--ease-calmo);
+    }
+
+    /* Perfil Instagram (Orgânico 2) */
+    .perfil-corpo {
+      padding: 10px 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    .perfil-cabecalho {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .perfil-avatar {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      border: 2px solid var(--verde);
+      flex-shrink: 0;
+    }
+
+    .perfil-dados h4 {
+      margin: 0;
+      font-family: var(--font-titulo);
+      font-size: 16px;
+      font-weight: 700;
+      color: #11161D;
+    }
+
+    .perfil-dados p {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: #4B5563;
+    }
+
+    .perfil-bio {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.4;
+      color: #1F2937;
+    }
+
+    .perfil-botoes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-seguir {
+      padding: 9px 10px;
+      border-radius: 10px;
+      background: #0E1116;
+      color: #FFFFFF;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-align: center;
+      transition: background-color 0.35s var(--ease-calmo), color 0.35s var(--ease-calmo), transform 0.2s var(--ease-calmo);
+    }
+
+    .btn-seguir.seguindo {
+      background: var(--verde);
+      color: #0E1116;
+    }
+
+    .btn-bio-zap {
+      padding: 9px 10px;
+      border-radius: 10px;
+      background: #E8F7EF;
+      border: 1px solid #A7E5C4;
+      color: #0B5D38;
+      font-size: 13.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: transform 0.2s var(--ease-calmo), background-color 0.3s var(--ease-calmo);
+    }
+
+    .btn-bio-zap svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .destaques {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .destaque-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #1F2937;
+    }
+
+    .destaque-item img {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 2px solid #D1D5DB;
+    }
+
+    .grade-fotos {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+    }
+
+    .grade-fotos img {
+      width: 100%;
+      height: 66px;
+      border-radius: 6px;
+    }
+
+    .comentario-prova {
+      background: #F3F4F6;
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 13px;
+      line-height: 1.35;
+      color: #1F2937;
+      transition: transform 0.4s var(--ease-calmo), opacity 0.4s var(--ease-calmo);
+    }
+
+    .comentario-prova strong {
+      color: #0E1116;
+    }
+
+    /* Site da cafeteria (Tráfego pago 2) */
+    .browser-bar {
+      padding: 42px 14px 10px;
+      background: #F3F4F6;
+      border-bottom: 1px solid #E5E7EB;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .url-pill {
+      flex: 1;
+      background: #FFFFFF;
+      border: 1px solid #D1D5DB;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #1F2937;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .url-pill svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    .site-janela {
+      flex: 1;
+      overflow: hidden;
+      position: relative;
+      background: #FFFFFF;
+    }
+
+    .site-trilho {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-bottom: 72px;
+      transition: transform 1.4s var(--ease-calmo);
+    }
+
+    .site-hero {
+      position: relative;
+      height: 150px;
+      overflow: hidden;
+    }
+
+    .site-hero img {
+      width: 100%;
+      height: 100%;
+    }
+
+    .site-hero-faixa {
+      padding: 10px 14px 0;
+    }
+
+    .site-hero-faixa h4 {
+      margin: 0;
+      font-family: var(--font-titulo);
+      font-size: 18px;
+      font-weight: 700;
+      color: #11161D;
+    }
+
+    .site-hero-faixa p {
+      margin: 3px 0 0;
+      font-size: 13px;
+      color: #4B5563;
+    }
+
+    .site-sec {
+      padding: 0 14px;
+    }
+
+    .site-sec-titulo {
+      margin: 0 0 8px;
+      font-family: var(--font-titulo);
+      font-size: 14px;
+      font-weight: 700;
+      color: #0F7A4A;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .cardapio-lista {
+      display: grid;
+      gap: 8px;
+    }
+
+    .cardapio-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px;
+      border-radius: 12px;
+      background: #F8F8F5;
+      border: 1px solid #E5E7EB;
+    }
+
+    .cardapio-item img {
+      width: 48px;
+      height: 48px;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+
+    .cardapio-item-txt {
+      flex: 1;
+      font-size: 13px;
+      line-height: 1.3;
+    }
+
+    .cardapio-item-txt strong {
+      display: block;
+      color: #11161D;
+      font-size: 13.5px;
+    }
+
+    .avaliacao-card {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #F3F8F5;
+      border: 1px solid #CBEAD9;
+      font-size: 13px;
+      line-height: 1.4;
+      color: #1F2937;
+    }
+
+    .estrelas {
+      color: #D97706;
+      font-size: 14px;
+      margin-bottom: 3px;
+      letter-spacing: 1px;
+    }
+
+    .endereco-card {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #F8F8F5;
+      border: 1px solid #E5E7EB;
+      font-size: 13px;
+      color: #1F2937;
+    }
+
+    .site-cta-fixo {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 14px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--verde-escuro);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 10px 24px rgba(15, 122, 74, 0.35);
+      transition: transform 0.2s var(--ease-calmo);
+    }
+
+    .site-cta-fixo svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* WhatsApp (Etapa 3 e início da Etapa 4) */
+    .zap-tela {
+      background: #EFE9DF;
+    }
+
+    .zap-topo {
+      padding: 40px 12px 10px;
+      background: #0F7A4A;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .zap-topo img {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .zap-topo-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .zap-topo-info strong {
+      display: block;
+      font-size: 14px;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .zap-topo-info span {
+      display: block;
+      font-size: 13px;
+      opacity: 0.9;
+    }
+
+    .zap-marca {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 13px;
+      font-weight: 600;
+      background: rgba(14, 17, 22, 0.22);
+      padding: 4px 8px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .zap-marca svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .zap-conversa {
+      flex: 1;
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      overflow: hidden;
+    }
+
+    .zap-conversa > :first-child {
+      margin-top: auto;
+    }
+
+    .bolha {
+      max-width: 86%;
+      padding: 9px 12px;
+      font-size: 13.5px;
+      line-height: 1.4;
+      border-radius: 14px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+      animation: bolha-entra 0.38s var(--ease-calmo) backwards;
+    }
+
+
+
+    .bolha.cliente {
+      align-self: flex-end;
+      background: #D3F7DD;
+      color: #11161D;
+      border-bottom-right-radius: 4px;
+    }
+
+    .bolha.loja {
+      align-self: flex-start;
+      background: #FFFFFF;
+      color: #11161D;
+      border-bottom-left-radius: 4px;
+    }
+
+    .bolha.confirmacao {
+      align-self: flex-start;
+      background: #FFF8DC;
+      border: 1px solid #F3DF98;
+      color: #11161D;
+      width: 88%;
+    }
+
+    .zap-check {
+      display: inline-block;
+      margin-left: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #0284C7;
+    }
+
+    .digitando-dots {
+      align-self: flex-start;
+      background: #FFFFFF;
+      border-radius: 14px;
+      padding: 10px 14px;
+      display: inline-flex;
+      gap: 5px;
+    }
+
+    .digitando-dots i {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #6B7280;
+      animation: ponto-pula 1.1s infinite ease-in-out;
+    }
+
+    .digitando-dots i:nth-child(2) { animation-delay: 0.18s; }
+    .digitando-dots i:nth-child(3) { animation-delay: 0.36s; }
+
+
+
+    .zap-rodape {
+      padding: 8px 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .zap-input {
+      flex: 1;
+      min-height: 40px;
+      border-radius: 20px;
+      background: #FFFFFF;
+      padding: 9px 14px;
+      font-size: 13.5px;
+      color: #4B5563;
+      line-height: 1.35;
+    }
+
+    .zap-input.ativo {
+      color: #11161D;
+    }
+
+    .zap-enviar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #0F7A4A;
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: transform 0.2s var(--ease-calmo);
+    }
+
+    .zap-enviar svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* Etapa 4: Comprar no balcão */
+    .balcao-tela {
+      background: #0E1116;
+      color: #F4F4EF;
+      padding: 44px 16px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .balcao-etiqueta {
+      display: inline-flex;
+      align-self: flex-start;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(43, 227, 138, 0.14);
+      border: 1px solid rgba(43, 227, 138, 0.4);
+      color: var(--verde);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .balcao-foto {
+      width: 100%;
+      height: 136px;
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+      border: 1px solid rgba(244, 244, 239, 0.12);
+    }
+
+    .balcao-foto img {
+      width: 100%;
+      height: 100%;
+    }
+
+    .balcao-recibo {
+      background: #1A1F25;
+      border: 1px solid rgba(244, 244, 239, 0.12);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: relative;
+    }
+
+    .balcao-recibo h4 {
+      margin: 0;
+      font-family: var(--font-titulo);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--branco);
+    }
+
+    .recibo-linha {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13.5px;
+      color: #D1D5DB;
+    }
+
+    .recibo-linha span:last-child {
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .recibo-total {
+      border-top: 1px solid rgba(244, 244, 239, 0.14);
+      padding-top: 8px;
+      margin-top: 2px;
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-titulo);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--verde);
+    }
+
+    .selo-pago {
+      margin-top: auto;
+      background: var(--verde);
+      color: var(--preto);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-family: var(--font-titulo);
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.45s var(--ease-calmo), transform 0.45s var(--ease-calmo);
+    }
+
+    .selo-pago.visivel {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Quadradinhos verdes da marca na etapa de compra */
+    .quads-marca {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+    }
+
+    .quad-marca {
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
+      background: var(--verde);
+      opacity: 0;
+      transform: scale(0.4);
+      transition: opacity 0.4s var(--ease-calmo), transform 0.4s var(--ease-calmo);
+    }
+
+    .quads-marca.visivel .quad-marca {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .quads-marca.visivel .quad-marca:nth-child(2) { transition-delay: 0.1s; }
+    .quads-marca.visivel .quad-marca:nth-child(3) { transition-delay: 0.2s; }
+
+    .selo-pago .quad-marca {
+      background: var(--preto);
+    }
+
+    /* Etapa 5: Story / Voltar */
+    .story-tela {
+      background: #11161D;
+      color: #F4F4EF;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 44px 14px 16px;
+    }
+
+    .story-fundo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.45;
+    }
+
+    .story-grad {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(14, 17, 22, 0.85) 0%, rgba(14, 17, 22, 0.25) 45%, rgba(14, 17, 22, 0.92) 100%);
+    }
+
+    .story-topo {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .story-progresso {
+      height: 3px;
+      border-radius: 99px;
+      background: rgba(244, 244, 239, 0.3);
+      overflow: hidden;
+    }
+
+    .story-progresso i {
+      display: block;
+      height: 100%;
+      width: 100%;
+      background: var(--verde);
+      transform-origin: left center;
+      transform: scaleX(0.3);
+      transition: transform 3.5s linear;
+    }
+
+    .story-progresso.cheio i {
+      transform: scaleX(1);
+    }
+
+    .story-autor-linha {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .story-autor {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .story-autor img {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 2px solid var(--verde);
+    }
+
+    .dias-depois {
+      display: inline-flex;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--verde);
+      color: var(--preto);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .story-cartao {
+      position: relative;
+      z-index: 2;
+      margin-top: auto;
+      margin-bottom: 12px;
+      background: rgba(14, 17, 22, 0.88);
+      border: 1px solid rgba(244, 244, 239, 0.16);
+      border-radius: 16px;
+      padding: 13px 14px;
+    }
+
+    .story-cartao h4 {
+      margin: 0;
+      font-family: var(--font-titulo);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--branco);
+    }
+
+    .story-cartao p {
+      margin: 5px 0 0;
+      font-size: 13.5px;
+      color: #D1D5DB;
+    }
+
+    .story-produtos {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .story-produtos img {
+      width: 44px;
+      height: 54px;
+      object-fit: contain;
+      background: rgba(244, 244, 239, 0.08);
+      border-radius: 8px;
+      padding: 3px;
+    }
+
+    .story-resposta-box {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .story-input-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .story-input {
+      flex: 1;
+      min-height: 42px;
+      border-radius: 999px;
+      border: 1px solid rgba(244, 244, 239, 0.35);
+      background: rgba(14, 17, 22, 0.72);
+      padding: 10px 14px;
+      font-size: 13.5px;
+      color: #F4F4EF;
+      line-height: 1.3;
+    }
+
+    .story-enviar {
+      min-height: 42px;
+      padding: 0 14px;
+      border-radius: 999px;
+      background: var(--verde);
+      color: var(--preto);
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.2s var(--ease-calmo);
+    }
+
+    .retorno-chip {
+      background: #0F7A4A;
+      color: #F4F4EF;
+      border: 1px solid var(--verde);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.45s var(--ease-calmo), transform 0.45s var(--ease-calmo);
+    }
+
+    .retorno-chip.visivel {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Coluna direita: Funil vertical de 5 degraus */
+    .col-funil {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .funil-cabecalho {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .funil-titulo {
+      margin: 0;
+      font-family: var(--font-titulo);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--branco);
+    }
+
+    .funil-sub {
+      font-size: 0.8125rem;
+      color: var(--cinza);
+    }
+
+    .funil-lista {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      position: relative;
+    }
+
+    .funil-item {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+    }
+
+    .degrau {
+      position: relative;
+      width: var(--largura, 100%);
+      min-height: 58px;
+      border-radius: 14px;
+      background: var(--superficie-2);
+      border: 1px solid var(--borda);
+      overflow: hidden;
+      text-align: left;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: border-color 0.4s var(--ease-calmo), transform 0.4s var(--ease-calmo);
+    }
+
+    .degrau-fill {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(15, 122, 74, 0.85), rgba(43, 227, 138, 0.25));
+      transform-origin: left center;
+      transform: scaleX(0);
+      pointer-events: none;
+    }
+
+    .degrau[data-estado="concluido"] .degrau-fill {
+      transform: scaleX(1);
+      transition: transform 0.5s var(--ease-calmo);
+    }
+
+    .degrau[data-estado="concluido"] {
+      border-color: rgba(43, 227, 138, 0.45);
+    }
+
+    .degrau[data-estado="ativo"] {
+      border-color: var(--verde);
+    }
+
+    .degrau-conteudo {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .degrau-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: rgba(244, 244, 239, 0.08);
+      border: 1px solid rgba(244, 244, 239, 0.14);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-titulo);
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--cinza);
+      flex-shrink: 0;
+      transition: background-color 0.35s var(--ease-calmo), color 0.35s var(--ease-calmo), border-color 0.35s var(--ease-calmo);
+    }
+
+    .degrau[data-estado="ativo"] .degrau-num,
+    .degrau[data-estado="concluido"] .degrau-num {
+      background: var(--verde);
+      border-color: var(--verde);
+      color: var(--preto);
+    }
+
+    .degrau-texto {
+      min-width: 0;
+    }
+
+    .degrau-nome {
+      display: block;
+      font-family: var(--font-titulo);
+      font-size: 0.9375rem;
+      font-weight: 700;
+      color: var(--branco);
+      line-height: 1.2;
+    }
+
+    .degrau-sub {
+      display: block;
+      font-size: 0.8125rem;
+      color: var(--cinza);
+      line-height: 1.25;
+      margin-top: 2px;
+    }
+
+    .degrau[data-estado="ativo"] .degrau-sub,
+    .degrau[data-estado="concluido"] .degrau-sub {
+      color: #E5E7EB;
+    }
+
+    .degrau-lado {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .degrau-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(244, 244, 239, 0.08);
+      display: grid;
+      place-items: center;
+      opacity: 0.45;
+      transition: opacity 0.35s var(--ease-calmo), background-color 0.35s var(--ease-calmo);
+    }
+
+    .degrau[data-estado="concluido"] .degrau-check {
+      opacity: 1;
+      background: var(--verde);
+      color: var(--preto);
+    }
+
+    .degrau[data-estado="ativo"] .degrau-check {
+      opacity: 1;
+      background: rgba(43, 227, 138, 0.22);
+      color: var(--verde);
+    }
+
+    .funil-retorno {
+      margin-top: 4px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--superficie-2);
+      border: 1px solid var(--borda);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.875rem;
+      color: var(--cinza);
+      transition: border-color 0.4s var(--ease-calmo), color 0.4s var(--ease-calmo);
+    }
+
+    .funil-retorno.ativo {
+      border-color: var(--verde);
+      color: var(--branco);
+    }
+
+    .funil-retorno svg {
+      width: 18px;
+      height: 18px;
+      color: var(--verde);
+      flex-shrink: 0;
+    }
+
+    .aviso-rodape {
+      margin: 16px 0 0;
+      font-size: 0.875rem;
+      color: var(--cinza);
+      text-align: center;
+    }
+
+    /* Transições entre telas dentro do celular (só transform e opacity) */
+    .tela-entra {
+      animation: tela-slide-in 0.48s var(--ease-calmo) forwards;
+    }
+
+
+
+    /* Responsivo: tablet e celular (390px) */
+    @media (max-width: 1023px) {
+
+
+      .palco {
+        grid-template-columns: 1fr;
+        padding: 20px 16px;
+        gap: 22px;
+        border-radius: 22px;
+      }
+
+      .info-bloco {
+        min-height: 0;
+      }
+
+      .celular {
+        width: 316px;
+        height: 610px;
+        border-radius: 42px;
+        padding: 9px;
+      }
+
+      .tela-moldura {
+        border-radius: 34px;
+      }
+    }
+
+    /* Reduced motion: exibe etapas paradas, troca por clique */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+
+      .dedo {
+        display: none !important;
+      }
+    }
+  
+  }
+  @keyframes pulso-toque {
+      0% { opacity: 0.95; transform: scale(0.75); }
+      100% { opacity: 0; transform: scale(1.75); }
+    }
+  @keyframes bolha-entra {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  @keyframes ponto-pula {
+      0%, 60%, 100% { transform: translateY(0); opacity: 0.55; }
+      30% { transform: translateY(-4px); opacity: 1; }
+    }
+  @keyframes tela-slide-in {
+      from {
+        opacity: 0;
+        transform: translateX(28px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+</style>

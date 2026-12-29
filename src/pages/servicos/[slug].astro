@@ -10,7 +10,7 @@ import NotaPerfil from '../../components/NotaPerfil.astro';
 import DemoApp from '../../components/DemoApp.astro';
 import GaleriaDemos from '../../components/GaleriaDemos.astro';
 import Caminho from '../../components/Caminho.astro';
-import Funil from '../../components/Funil.astro';
+import Jornada from '../../components/Jornada.astro';
 import { servicos } from '../../data/servicos';
 import { LINK_CONTATO } from '../../config';
 export function getStaticPaths() { return servicos.map((s) => ({ params: { slug: s.slug }, props: { s } })); }
@@ -96,8 +96,8 @@ const apps = [['Cardápio e pedidos', 'Restaurante, lanchonete, bar, cafeteria']
     </section>
   )}
 
-  {s.slug === 'social' && <Funil modo="organico" />}
-  {s.slug === 'ads' && <Funil modo="pago" />}
+  {s.slug === 'social' && <Jornada modo="organico" />}
+  {s.slug === 'ads' && <Jornada modo="pago" />}
   {s.slug === 'ads' && <Conta tipo="anuncio" />}
   {s.slug === 'aplicativos' && <Conta tipo="comissao" />}
   {s.slug === 'local' && <NotaPerfil />}
