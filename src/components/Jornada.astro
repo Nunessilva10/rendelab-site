@@ -1,5 +1,5 @@
 ---
-// O caminho de quem vira cliente: a Camila conhece, confia, chama, compra e volta, vista pela tela do celular dela.
+// O caminho de quem vira cliente: a Camila conhece, confia, chama, compra, volta e indica, vista pela tela do celular dela.
 // Usado em /servicos/social/ (modo="organico") e /servicos/ads/ (modo="pago"). As cenas estao no script. Negocio inventado.
 import Titulo from './Titulo.astro';
 const { modo = 'organico' } = Astro.props;
@@ -8,7 +8,7 @@ const { modo = 'organico' } = Astro.props;
   <div class="mx-auto max-w-6xl px-5 py-16 md:py-24">
     <div class="grid lg:grid-cols-[1.25fr_.75fr] gap-6 items-end">
       <Titulo olho="Funil de vendas" linha="O caminho de quem" verde="vira cliente." />
-      <p class="text-lg text-cinza leading-relaxed" data-reveal>Acompanhe a Camila do primeiro contato até a volta com uma amiga. Troque entre orgânico e tráfego pago, ou toque em qualquer etapa.</p>
+      <p class="text-lg text-cinza leading-relaxed" data-reveal>Acompanhe a Camila do primeiro contato até ela indicar uma amiga. Troque entre orgânico e tráfego pago, ou toque em qualquer etapa.</p>
     </div>
     <div class="jc mt-10" id="jc" data-modo={modo}>
       <div class="controles-topo">
@@ -23,7 +23,7 @@ const { modo = 'organico' } = Astro.props;
       <!-- Lado esquerdo: etapa e explicação -->
       <div class="col-info">
         <div class="etapa-meta">
-          <span class="etapa-numero" id="etapa-numero">Etapa 1 de 5</span>
+          <span class="etapa-numero" id="etapa-numero">Etapa 1 de 6</span>
           <div class="etapa-redes" id="etapa-redes"></div>
         </div>
 
@@ -60,14 +60,18 @@ const { modo = 'organico' } = Astro.props;
         </div>
       </div>
 
-      <!-- Lado direito: funil vertical de 5 degraus -->
+      <!-- Lado direito: funil vertical de 6 degraus -->
       <div class="col-funil">
         <div class="funil-cabecalho">
-          <h3 class="funil-titulo">Funil em 5 degraus</h3>
+          <h3 class="funil-titulo">Funil em 6 degraus</h3>
           <span class="funil-sub">Toque em qualquer etapa</span>
         </div>
 
         <ol class="funil-lista" id="funil-lista">
+          <li class="funil-volta" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m14 6-6 6 6 6"/></svg>
+            <i></i>
+          </li>
           <li class="funil-item">
             <button type="button" class="degrau" style="--largura: 100%" data-etapa="0" aria-pressed="true">
               <span class="degrau-fill" aria-hidden="true"></span>
@@ -84,7 +88,7 @@ const { modo = 'organico' } = Astro.props;
             </button>
           </li>
           <li class="funil-item">
-            <button type="button" class="degrau" style="--largura: 94%" data-etapa="1" aria-pressed="false">
+            <button type="button" class="degrau" style="--largura: 96%" data-etapa="1" aria-pressed="false">
               <span class="degrau-fill" aria-hidden="true"></span>
               <span class="degrau-conteudo">
                 <span class="degrau-num">2</span>
@@ -99,7 +103,7 @@ const { modo = 'organico' } = Astro.props;
             </button>
           </li>
           <li class="funil-item">
-            <button type="button" class="degrau" style="--largura: 88%" data-etapa="2" aria-pressed="false">
+            <button type="button" class="degrau" style="--largura: 92%" data-etapa="2" aria-pressed="false">
               <span class="degrau-fill" aria-hidden="true"></span>
               <span class="degrau-conteudo">
                 <span class="degrau-num">3</span>
@@ -114,7 +118,7 @@ const { modo = 'organico' } = Astro.props;
             </button>
           </li>
           <li class="funil-item">
-            <button type="button" class="degrau" style="--largura: 82%" data-etapa="3" aria-pressed="false">
+            <button type="button" class="degrau" style="--largura: 88%" data-etapa="3" aria-pressed="false">
               <span class="degrau-fill" aria-hidden="true"></span>
               <span class="degrau-conteudo">
                 <span class="degrau-num">4</span>
@@ -134,13 +138,28 @@ const { modo = 'organico' } = Astro.props;
             </button>
           </li>
           <li class="funil-item">
-            <button type="button" class="degrau" style="--largura: 76%" data-etapa="4" aria-pressed="false">
+            <button type="button" class="degrau" style="--largura: 84%" data-etapa="4" aria-pressed="false">
               <span class="degrau-fill" aria-hidden="true"></span>
               <span class="degrau-conteudo">
                 <span class="degrau-num">5</span>
                 <span class="degrau-texto">
                   <span class="degrau-nome">Voltar</span>
-                  <span class="degrau-sub" id="sub-4">Indica uma amiga</span>
+                  <span class="degrau-sub" id="sub-4">Compra de novo</span>
+                </span>
+              </span>
+              <span class="degrau-lado">
+                <span class="degrau-check" aria-hidden="true">✓</span>
+              </span>
+            </button>
+          </li>
+          <li class="funil-item">
+            <button type="button" class="degrau" style="--largura: 80%" data-etapa="5" aria-pressed="false">
+              <span class="degrau-fill" aria-hidden="true"></span>
+              <span class="degrau-conteudo">
+                <span class="degrau-num">6</span>
+                <span class="degrau-texto">
+                  <span class="degrau-nome">Indicar</span>
+                  <span class="degrau-sub" id="sub-5">Traz uma amiga</span>
                 </span>
               </span>
               <span class="degrau-lado">
@@ -155,7 +174,7 @@ const { modo = 'organico' } = Astro.props;
             <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
             <path d="M3 3v5h5" />
           </svg>
-          <span id="funil-retorno-txt">Quando ela volta, traz uma amiga para o começo do caminho.</span>
+          <span id="funil-retorno-txt">A Bianca entra no começo do caminho, já confiando em quem indicou.</span>
         </div>
       </div>
     </div>
@@ -181,7 +200,7 @@ const { modo = 'organico' } = Astro.props;
 
     const HISTORIAS = {
       organico: {
-        subEtapas: ['Descobre no feed', 'Olha o perfil', 'Chama no WhatsApp', 'Paga no balcão', 'Indica uma amiga'],
+        subEtapas: ['Descobre no feed', 'Olha o perfil', 'Chama no WhatsApp', 'Paga no balcão', 'Compra de novo', 'Traz uma amiga'],
         etapas: [
           {
             titulo: '1. Conhecer',
@@ -225,18 +244,28 @@ const { modo = 'organico' } = Astro.props;
           },
           {
             titulo: '5. Voltar',
-            agencia: 'Conteúdo frequente que traz quem já comprou de volta com indicação.',
-            camila: '<strong>Dias depois:</strong> Camila vê um story de lote novo, responde e marca uma amiga para começar o mesmo caminho.',
+            agencia: 'Conteúdo frequente que lembra quem já comprou de voltar.',
+            camila: '<strong>Dias depois:</strong> Camila vê um story de lote novo, responde na hora e volta à cafeteria.',
             redes: [['instagram', 'Instagram']],
             hora: '16:40',
             topoEscuro: true,
             duracao: 6400,
             rodar: cenaOrganico5
+          },
+          {
+            titulo: '6. Indicar',
+            agencia: 'Pedido de avaliação na hora certa e um motivo para chamar os amigos.',
+            camila: '<strong>No dia seguinte:</strong> a cafeteria pede uma avaliação. Camila dá a nota no Google e indica o café para a Bianca.',
+            redes: [['google', 'Google'], ['whatsapp', 'WhatsApp']],
+            hora: '18:05',
+            topoEscuro: false,
+            duracao: 11200,
+            rodar: cenaIndicar
           }
         ]
       },
       pago: {
-        subEtapas: ['Vê o anúncio', 'Entra no site', 'Chama no WhatsApp', 'Paga no balcão', 'Volta com amiga'],
+        subEtapas: ['Vê o anúncio', 'Entra no site', 'Chama no WhatsApp', 'Paga no balcão', 'Compra de novo', 'Traz uma amiga'],
         etapas: [
           {
             titulo: '1. Conhecer',
@@ -280,13 +309,23 @@ const { modo = 'organico' } = Astro.props;
           },
           {
             titulo: '5. Voltar',
-            agencia: 'Campanha para quem já comprou voltar e trazer mais gente junto.',
-            camila: '<strong>Dias depois:</strong> Camila recebe uma oferta para quem já comprou, chama a amiga e volta com ela.',
+            agencia: 'Campanha só para quem já comprou, com um motivo para voltar.',
+            camila: '<strong>Dias depois:</strong> Camila recebe uma oferta para quem já comprou, responde e volta à cafeteria.',
             redes: [['instagram', 'Instagram'], ['facebook', 'Facebook'], ['google', 'Google']],
             hora: '11:15',
             topoEscuro: true,
             duracao: 6400,
             rodar: cenaPago5
+          },
+          {
+            titulo: '6. Indicar',
+            agencia: 'Pedido de avaliação na hora certa e um motivo para chamar os amigos.',
+            camila: '<strong>No dia seguinte:</strong> a cafeteria pede uma avaliação. Camila dá a nota no Google e indica o café para a Bianca.',
+            redes: [['google', 'Google'], ['whatsapp', 'WhatsApp']],
+            hora: '18:05',
+            topoEscuro: false,
+            duracao: 11200,
+            rodar: cenaIndicar
           }
         ]
       }
@@ -308,6 +347,7 @@ const { modo = 'organico' } = Astro.props;
     const EL_CAMILA = document.getElementById('camila-nota');
     const BARRA_TEMPO = document.getElementById('barra-tempo-fill');
     const QUADS_FUNIL = document.getElementById('quads-funil');
+    const FUNIL_LISTA = document.getElementById('funil-lista');
     const FUNIL_RETORNO = document.getElementById('funil-retorno');
     const DEGRAUS = Array.from(document.querySelectorAll('.degrau'));
 
@@ -438,7 +478,7 @@ const { modo = 'organico' } = Astro.props;
       RELOGIO.textContent = etapa.hora;
       MOLDURA.classList.toggle('topo-escuro', etapa.topoEscuro);
 
-      EL_NUM.textContent = `Etapa ${indice + 1} de 5`;
+      EL_NUM.textContent = `Etapa ${indice + 1} de 6`;
       EL_REDES.innerHTML = etapa.redes
         .map(([ic, nome]) => `<span class="rede-pill">${SVG[ic]}<span>${nome}</span></span>`)
         .join('');
@@ -485,7 +525,8 @@ const { modo = 'organico' } = Astro.props;
       });
 
       QUADS_FUNIL.classList.toggle('visivel', indice >= 3);
-      FUNIL_RETORNO.classList.toggle('ativo', indice === 4);
+      FUNIL_RETORNO.classList.toggle('ativo', indice === 5);
+      FUNIL_LISTA.classList.toggle('volta-ativa', indice === 5);
 
       if (completoInstantaneo || reduzMovimento) {
         BARRA_TEMPO.style.transform = 'scaleX(1)';
@@ -941,7 +982,7 @@ const { modo = 'organico' } = Astro.props;
               <div class="story-input">Responder ao story...</div>
               <div class="story-enviar">Enviar</div>
             </div>
-            <div class="retorno-chip">@bianca.s foi marcada e começou o mesmo caminho.</div>
+            <div class="retorno-chip">Camila voltou ao balcão no sábado.</div>
           </div>
         </div>
       `);
@@ -954,7 +995,7 @@ const { modo = 'organico' } = Astro.props;
 
       if (estado.rapido || reduzMovimento) {
         prog.classList.add('cheio');
-        input.textContent = 'Amei sábado! @bianca.s vamos nesse fim de semana?';
+        input.textContent = 'Quero! Guarda um pacote, passo aí sábado.';
         chip.classList.add('visivel');
         return;
       }
@@ -962,7 +1003,7 @@ const { modo = 'organico' } = Astro.props;
       await esperar(550, v);
       prog.classList.add('cheio');
       await esperar(1250, v);
-      await digitarTexto(input, 'Amei sábado! @bianca.s vamos nesse fim de semana?', v, 32);
+      await digitarTexto(input, 'Quero! Guarda um pacote, passo aí sábado.', v, 32);
       await tocarEm(btnEnviar, v, 400);
       chip.classList.add('visivel');
       await esperar(2100, v);
@@ -986,8 +1027,8 @@ const { modo = 'organico' } = Astro.props;
           </div>
 
           <div class="story-cartao">
-            <h4>Volte com uma amiga no sábado</h4>
-            <p>Convite especial para quem já conhece a casa: dois coados especiais e bolo da serra.</p>
+            <h4>Volte neste sábado</h4>
+            <p>Para quem já conhece a casa: bolo da serra junto com o seu coado.</p>
             <div class="story-produtos">
               <img src="/demo/sites/cafe/img/p2.webp" alt="Pacote vermelho">
               <img src="/demo/sites/cafe/img/p3.webp" alt="Pacote verde">
@@ -996,10 +1037,10 @@ const { modo = 'organico' } = Astro.props;
 
           <div class="story-resposta-box">
             <div class="story-input-row">
-              <div class="story-input">Chamar alguém para ir junto...</div>
-              <div class="story-enviar">Convidar</div>
+              <div class="story-input">Responder à oferta...</div>
+              <div class="story-enviar">Enviar</div>
             </div>
-            <div class="retorno-chip">Camila voltou ao balcão e trouxe a Bianca junto.</div>
+            <div class="retorno-chip">Camila voltou ao balcão no sábado.</div>
           </div>
         </div>
       `);
@@ -1012,7 +1053,7 @@ const { modo = 'organico' } = Astro.props;
 
       if (estado.rapido || reduzMovimento) {
         prog.classList.add('cheio');
-        input.textContent = 'Bora sábado, @bianca.s? Tem convite para duas.';
+        input.textContent = 'Quero! Reserva uma mesa para sábado?';
         chip.classList.add('visivel');
         return;
       }
@@ -1020,10 +1061,97 @@ const { modo = 'organico' } = Astro.props;
       await esperar(550, v);
       prog.classList.add('cheio');
       await esperar(1250, v);
-      await digitarTexto(input, 'Bora sábado, @bianca.s? Tem convite para duas.', v, 34);
+      await digitarTexto(input, 'Quero! Reserva uma mesa para sábado?', v, 34);
       await tocarEm(btnEnviar, v, 400);
       chip.classList.add('visivel');
       await esperar(2200, v);
+    }
+
+    // o brinde e so pela indicacao, nunca pela avaliacao (o Google proibe)
+    async function cenaIndicar(v) {
+      const msg = 'Bi, você precisa conhecer esse café! Diz que fui eu que indiquei e nós duas ganhamos um coado.';
+      const resposta = 'Já quero! Vou no sábado.';
+      const parado = estado.rapido || reduzMovimento;
+
+      if (!parado) {
+        const nota = criarEl(`
+          <div class="tela">
+            <div class="app-topo">
+              <span class="app-marca">${SVG.google}<span>Google</span></span>
+              <span class="app-sub">Avaliar</span>
+            </div>
+            <div class="nota-corpo">
+              <div class="nota-pedido"><strong>Café Serra Clara no WhatsApp</strong>Camila, gostou da visita? Conta pra gente no Google, leva 1 minuto.</div>
+              <div class="nota-loja">
+                <img src="/demo/sites/cafe/img/o4.webp" alt="Café Serra Clara">
+                <div><strong>Café Serra Clara</strong><span>Sua avaliação</span></div>
+              </div>
+              <div class="nota-estrelas"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></div>
+              <div class="nota-texto">Conte como foi...</div>
+              <div class="nota-publicar">Publicar</div>
+            </div>
+            <div class="toast-salvo"><span>Avaliação publicada</span><span>✓</span></div>
+          </div>
+        `);
+        montarTela(nota, true);
+        const estrelas = nota.querySelector('.nota-estrelas');
+        await esperar(1000, v);
+        await tocarEm(estrelas.lastElementChild, v, 500);
+        estrelas.classList.add('cheias');
+        await esperar(350, v);
+        const texto = nota.querySelector('.nota-texto');
+        texto.classList.add('ativo');
+        await digitarTexto(texto, 'Já voltei duas vezes. Atendimento ótimo!', v, 28);
+        await tocarEm(nota.querySelector('.nota-publicar'), v, 400);
+        nota.querySelector('.toast-salvo').classList.add('visivel');
+        await esperar(1000, v);
+      }
+
+      const zap = criarEl(`
+        <div class="tela zap-tela">
+          <div class="zap-topo">
+            <span class="zap-inicial" aria-hidden="true">B</span>
+            <div class="zap-topo-info"><strong>Bianca</strong><span>online</span></div>
+            <span class="zap-marca">${SVG.whatsapp}<span>WhatsApp</span></span>
+          </div>
+          <div class="zap-conversa"></div>
+          <div class="zap-chip"><div class="retorno-chip">A Bianca acabou de conhecer o café.</div></div>
+          <div class="zap-rodape">
+            <div class="zap-input">Mensagem</div>
+            <div class="zap-enviar">${SVG.enviar}</div>
+          </div>
+        </div>
+      `);
+      montarTela(zap, true);
+      MOLDURA.classList.add('topo-escuro');
+      const conversa = zap.querySelector('.zap-conversa');
+      const input = zap.querySelector('.zap-input');
+      const chip = zap.querySelector('.retorno-chip');
+      const enviada = `<p class="bolha cliente">${msg}<span class="zap-check">✓✓</span></p>`;
+
+      if (parado) {
+        conversa.appendChild(criarEl(enviada));
+        conversa.appendChild(criarEl(`<p class="bolha loja">${resposta}</p>`));
+        chip.classList.add('visivel');
+        return;
+      }
+
+      await esperar(450, v);
+      input.classList.add('ativo');
+      await digitarTexto(input, msg, v, 24);
+      await tocarEm(zap.querySelector('.zap-enviar'), v, 320);
+      input.classList.remove('ativo');
+      input.textContent = 'Mensagem';
+      conversa.appendChild(criarEl(enviada));
+      await esperar(400, v);
+      const dots = criarEl('<div class="digitando-dots"><i></i><i></i><i></i></div>');
+      conversa.appendChild(dots);
+      await esperar(700, v);
+      dots.remove();
+      conversa.appendChild(criarEl(`<p class="bolha loja">${resposta}</p>`));
+      await esperar(450, v);
+      chip.classList.add('visivel');
+      await esperar(1500, v);
     }
 
     /* ---------------- CONTROLADOR ---------------- */
@@ -1055,7 +1183,7 @@ const { modo = 'organico' } = Astro.props;
           await HISTORIAS[estado.modo].etapas[i].rodar(v);
           DEGRAUS[i].dataset.estado = 'concluido';
           DEGRAUS[i].querySelector('.degrau-fill').style.transform = 'scaleX(1)';
-          if (i === 4) {
+          if (i === DEGRAUS.length - 1) {
             await esperar(2200, v);
             i = 0;
           } else {
@@ -2571,7 +2699,48 @@ const { modo = 'organico' } = Astro.props;
       transform: translateY(0);
     }
 
-    /* Coluna direita: Funil vertical de 5 degraus */
+    /* Etapa 6: Indicar (nota no Google e conversa com a amiga) */
+    .nota-corpo { padding: 12px 14px; display: flex; flex-direction: column; gap: 12px; }
+    .nota-pedido { padding: 10px 12px; border-radius: 12px; background: #E7F8EE; border: 1px solid #BFE8D0; font-size: 13px; color: #1F2937; }
+    .nota-pedido strong { display: block; color: #0F7A4A; margin-bottom: 2px; }
+    .nota-loja { display: flex; align-items: center; gap: 10px; }
+    .nota-loja img { width: 42px; height: 42px; border-radius: 50%; }
+    .nota-loja strong { display: block; font-family: var(--font-titulo); font-size: 15px; }
+    .nota-loja span { font-size: 13px; color: #4B5563; }
+    .nota-estrelas { display: flex; justify-content: space-between; padding: 0 8px; }
+    .nota-estrelas i { font-style: normal; font-size: 38px; line-height: 1; color: #D1D5DB; transition: color 0.3s var(--ease-calmo), transform 0.3s var(--ease-calmo); }
+    .nota-estrelas i:nth-child(2) { transition-delay: 50ms; }
+    .nota-estrelas i:nth-child(3) { transition-delay: 100ms; }
+    .nota-estrelas i:nth-child(4) { transition-delay: 150ms; }
+    .nota-estrelas i:nth-child(5) { transition-delay: 200ms; }
+    .nota-estrelas.cheias i { color: #F5A300; transform: scale(1.08); }
+    .nota-texto { min-height: 74px; padding: 10px 12px; border-radius: 12px; border: 1px solid #D1D5DB; font-size: 13.5px; color: #4B5563; }
+    .nota-texto.ativo { color: #11161D; border-color: #0F7A4A; }
+    .nota-publicar { padding: 12px; border-radius: 12px; background: #0F7A4A; color: #FFFFFF; font-weight: 700; text-align: center; transition: transform 0.2s var(--ease-calmo); }
+    .nota-publicar.apertado { transform: scale(0.96); }
+    .zap-inicial { width: 34px; height: 34px; border-radius: 50%; background: #F4F4EF; color: #0F7A4A; display: grid; place-items: center; font-weight: 700; flex-shrink: 0; }
+    .zap-chip { padding: 0 12px 4px; }
+
+    /* Seta que sai de Indicar e volta para Conhecer */
+    .funil-volta {
+      position: absolute;
+      left: 50%;
+      right: 6px;
+      top: 29px;
+      bottom: 29px;
+      border: 2px dashed rgba(244, 244, 239, 0.22);
+      border-left: 0;
+      border-radius: 0 14px 14px 0;
+      color: #6B7280;
+      transition: border-color 0.4s var(--ease-calmo), color 0.4s var(--ease-calmo);
+    }
+    .funil-volta svg { position: absolute; right: 3px; top: -11px; width: 20px; height: 20px; }
+    .funil-volta i { position: absolute; right: -7px; top: 100%; width: 12px; height: 12px; border-radius: 50%; background: var(--verde); opacity: 0; }
+    .volta-ativa .funil-volta { border-color: var(--verde); color: var(--verde); }
+    .volta-ativa .funil-volta i { animation: volta-sobe 2.6s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) { .funil-volta i { display: none; } }
+
+    /* Coluna direita: Funil vertical de 6 degraus */
     .col-funil {
       display: flex;
       flex-direction: column;
@@ -2607,6 +2776,7 @@ const { modo = 'organico' } = Astro.props;
       align-items: center;
       gap: 10px;
       position: relative;
+      padding-right: 32px;
     }
 
     .funil-item {
@@ -2825,6 +2995,11 @@ const { modo = 'organico' } = Astro.props;
     }
   
   }
+  @keyframes volta-sobe {
+      0% { top: calc(100% - 14px); opacity: 0; }
+      15%, 85% { opacity: 1; }
+      100% { top: 6px; opacity: 0; }
+    }
   @keyframes pulso-toque {
       0% { opacity: 0.95; transform: scale(0.75); }
       100% { opacity: 0; transform: scale(1.75); }
