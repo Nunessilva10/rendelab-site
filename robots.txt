@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /demo/
+Disallow: /proposta/
+
+Sitemap: https://rendelab.com/sitemap.xml
